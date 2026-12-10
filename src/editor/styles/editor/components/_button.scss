@@ -1,0 +1,43 @@
+.block-animator {
+
+	.components-button {
+
+		&.delete {
+			color: #de3163;
+		}
+
+		&:focus {
+			box-shadow: unset;
+		}
+
+		&:hover {
+			text-decoration: underline;
+		}
+
+		&.components-panel-body-title {
+			flex-direction: row;
+		}
+
+		&.flex-direction-row {
+			flex-direction: row;
+		}
+
+		&.flex-direction-row-reverse {
+			flex-direction: row-reverse;
+		}
+
+		&.has-icon {
+			justify-content: space-between;
+		}
+
+		.text-icon-button {
+			display: flex;
+			align-items: center;
+			gap: 0.2rem;
+
+			svg {
+				fill: transparent;
+			}
+		}
+	}
+}

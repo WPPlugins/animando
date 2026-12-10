@@ -1,0 +1,49 @@
+.block-animator {
+
+	.subpanel {
+		border-top: dotted 1px #cdcdcd;
+		padding: 1rem;
+
+		// Repeat and trigger options (0.6.4): the whole title is the button,
+		// chevron at the right like the keyframe panels.
+		.panel-title.section-title {
+			width: 100%;
+			height: auto;
+			padding: 0;
+			justify-content: space-between;
+			color: #1e1e1e;
+
+			&[aria-expanded="true"] {
+				margin-bottom: 1rem;
+			}
+
+			&:hover {
+				text-decoration: none;
+				color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+			}
+
+			.text-icon-button svg {
+				margin-left: -0.2rem;
+			}
+		}
+
+		// Like `.text-icon-button`: the editor's default weight.
+		.panel-title-text {
+			font-size: 13px;
+			// The fallback stays: this build doesn't inject the Design
+			// System's fallbacks (@wordpress/theme).
+			// stylelint-disable-next-line plugin-wpds/no-token-fallback-values
+			font-weight: var(--wpds-typography-font-weight-default, 400);
+		}
+
+		// Collapsed with custom values: one muted line ("3× · back and forth").
+		.section-summary {
+			margin: 0.25rem 0 0;
+			color: #707070;
+			font-size: 12px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+}

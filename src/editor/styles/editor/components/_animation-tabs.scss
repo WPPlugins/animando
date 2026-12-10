@@ -1,0 +1,195 @@
+// Presets / Keyframes tabs (0.5.0; AnimationTabs.js) and the full-width
+// Preview below them. Each tab's content is made of `.subpanel`s (dotted
+// separators, `.panel-title` headings), like the trigger options above.
+
+.block-animator {
+
+	.animation-tabs {
+
+		.components-tab-panel__tabs {
+			gap: 4px;
+			padding: 1rem 1rem 0 1rem; // 2026-11-11
+		}
+
+		// The trigger options are the last section: a border before the
+		// Preview button.
+		.event-subpanel {
+			border-bottom: dotted 1px #cdcdcd;
+		}
+
+		// "● Plays on the site" above the label of the tab that plays.
+		.tab-title {
+			display: inline-flex;
+			flex-direction: column-reverse;
+			align-items: flex-start;
+			gap: 2px;
+
+			.text-icon-button {
+				white-space: nowrap;
+			}
+		}
+
+		// Tabs aren't links: no underline in any state (our buttons are
+		// underlined on hover, _button.scss); the title takes the accent
+		// colour on hover.
+		.components-tab-panel__tabs-item {
+			align-items: end;
+			padding-bottom: 8px;
+
+			&,
+			&:hover,
+			&:focus,
+			&:active {
+				text-decoration: none;
+			}
+
+			&:hover .text-icon-button {
+				color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+			}
+		}
+
+		.plays-on-site {
+
+			&,
+			.components-tab-panel__tabs-item:hover &,
+			.components-tab-panel__tabs-item:focus & {
+				font-size: 11px;
+				font-weight: 400;
+				color: #00a32a;
+				text-decoration: none;
+				white-space: nowrap; // always one line
+			}
+		}
+	}
+
+	.not-playing-notice {
+		margin: 0 0 1rem;
+	}
+
+	.presets-subpanel {
+
+		.components-base-control,
+		.components-panel__row {
+			margin-bottom: 1rem;
+		}
+
+		.edit-as-keyframes {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+
+	// The preset list (0.6.5): a label over a full-width button that looks
+	// like the fields below it, and opens the grouped menu.
+	.preset-picker {
+		margin-bottom: 1rem;
+	}
+
+	.preset-picker-label {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.preset-picker-toggle {
+		width: 100%;
+		justify-content: space-between;
+		border: 1px solid #949494;
+		border-radius: 2px;
+		background: #fff; // 2026-11-11
+		color: #1e1e1e;
+	}
+
+	// "Select a preset" (0.6.5): a placeholder, greyed like one.
+	.preset-picker-toggle.is-placeholder {
+		color: #757575;
+	}
+
+	// Under a disabled Preview: why ("Select a preset first").
+	.preview-hint {
+		margin: -0.5rem 1rem 1rem;
+		text-align: center;
+		color: #707070;
+		font-size: 12px;
+	}
+
+	// "Add Keyframe": full width, transparent, the same dotted border as
+	// the keyframe list above it, and the size and colour of a
+	// "Keyframe #n" row (.subtitle-keyframe, _keyframes-subpanel.scss).
+	.add-keyframe {
+		width: 100%;
+		justify-content: space-between;
+		padding: 1.4rem 0.6rem;
+		background: transparent;
+		border: dotted 1px #999;
+		border-top: none;
+		color: #888;
+
+		&:hover {
+			text-decoration: none;
+			color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+		}
+	}
+
+	// Playback row: "Repeat" and "Pause(s)" side by side,
+	// equal widths, controls on one line.
+	.playback-subpanel {
+
+		.has-cols {
+			align-items: end;
+
+			> * {
+				flex: 1 1 0;
+				min-width: 0;
+			}
+		}
+
+		.components-checkbox-control {
+			margin-top: 0.75rem;
+		}
+	}
+
+	.action-preview {
+		width: calc(100% - 2rem);
+		margin: 1rem;
+		justify-content: center;
+		gap: 8px;
+	}
+}
+
+// The preset menu is a popover, outside the sidebar.
+.preset-picker-menu {
+
+	.components-popover__content {
+		min-width: 240px;
+		max-height: 60vh;
+		overflow-y: auto;
+	}
+
+	.preset-group-heading {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		color: #1e1e1e;
+	}
+
+	// The hidden preset in use (the only hidden one listed): as Settings' tag.
+	.preset-hidden-tag {
+		margin-left: 8px;
+		padding: 0 6px;
+		border-radius: 2px;
+		background: #f0f0f1;
+		color: #50575e;
+		font-size: 12px;
+	}
+
+	// Entrance / Attention under "Presets": smaller, indented.
+	.preset-kind .components-menu-group__label {
+		padding-left: 12px;
+		font-size: 11px;
+		color: #757575;
+	}
+}

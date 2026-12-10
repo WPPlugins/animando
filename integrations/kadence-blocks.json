@@ -1,0 +1,202 @@
+{
+	"slug": "kadence-blocks",
+	"name": "Kadence Blocks",
+	"namespaces": [
+		"kadence"
+	],
+	"testedVersion": "3.8.1.1",
+	"blockTriggers": {
+		"kadence/accordion": [
+			"load",
+			"hover"
+		],
+		"kadence/tabs": [
+			"load",
+			"hover"
+		],
+		"kadence/show-more": [
+			"load",
+			"hover"
+		],
+		"kadence/videopopup": [
+			"load",
+			"hover"
+		],
+		"kadence/googlemaps": [
+			"load",
+			"hover"
+		],
+		"kadence/tableofcontents": [
+			"load",
+			"hover"
+		],
+		"kadence/search": [
+			"load",
+			"hover"
+		],
+		"kadence/off-canvas": [
+			"load",
+			"hover"
+		],
+		"kadence/off-canvas-trigger": [
+			"load",
+			"hover"
+		],
+		"kadence/form": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-accept": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-captcha": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-checkbox": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-date": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-email": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-file": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-hidden": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-number": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-radio": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-select": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-submit": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-telephone": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-text": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-textarea": [
+			"load",
+			"hover"
+		],
+		"kadence/advanced-form-time": [
+			"load",
+			"hover"
+		],
+		"kadence/navigation": [
+			"load"
+		],
+		"kadence/navigation-link": [
+			"load"
+		],
+		"kadence/pane": [
+			"load",
+			"hover"
+		],
+		"kadence/tab": [
+			"load",
+			"hover"
+		]
+	},
+	"jsOnlyBlocks": {
+		"kadence/pane": "Pane",
+		"kadence/tab": "Tab",
+		"kadence/countdown-inner": "Countdown Content",
+		"kadence/countdown-timer": "Countdown Timer"
+	},
+	"otherAnimationBlockAttributes": [
+		"kadenceAnimation"
+	],
+	"blockStatus": {
+		"kadence/accordion": {"status": "compatible"},
+		"kadence/advanced-form": {"status": "untested"},
+		"kadence/advanced-form-accept": {"status": "untested"},
+		"kadence/advanced-form-captcha": {"status": "untested"},
+		"kadence/advanced-form-checkbox": {"status": "untested"},
+		"kadence/advanced-form-date": {"status": "untested"},
+		"kadence/advanced-form-email": {"status": "untested"},
+		"kadence/advanced-form-file": {"status": "untested"},
+		"kadence/advanced-form-hidden": {"status": "untested"},
+		"kadence/advanced-form-number": {"status": "untested"},
+		"kadence/advanced-form-radio": {"status": "untested"},
+		"kadence/advanced-form-select": {"status": "untested"},
+		"kadence/advanced-form-submit": {"status": "untested"},
+		"kadence/advanced-form-telephone": {"status": "untested"},
+		"kadence/advanced-form-text": {"status": "untested"},
+		"kadence/advanced-form-textarea": {"status": "untested"},
+		"kadence/advanced-form-time": {"status": "untested"},
+		"kadence/advancedbtn": {"status": "compatible"},
+		"kadence/advancedgallery": {"status": "compatible"},
+		"kadence/advancedheading": {"status": "compatible"},
+		"kadence/column": {"status": "compatible"},
+		"kadence/countdown": {"status": "compatible"},
+		"kadence/countdown-inner": {"status": "untested"},
+		"kadence/countdown-timer": {"status": "compatible"},
+		"kadence/countup": {"status": "compatible"},
+		"kadence/form": {"status": "compatible"},
+		"kadence/googlemaps": {"status": "compatible"},
+		"kadence/header": {"status": "untested"},
+		"kadence/header-column": {"status": "untested"},
+		"kadence/header-container-desktop": {"status": "untested"},
+		"kadence/header-container-tablet": {"status": "untested"},
+		"kadence/header-row": {"status": "untested"},
+		"kadence/header-section": {"status": "untested"},
+		"kadence/icon": {"status": "compatible"},
+		"kadence/iconlist": {"status": "compatible"},
+		"kadence/identity": {"status": "compatible"},
+		"kadence/image": {"status": "compatible"},
+		"kadence/infobox": {"status": "compatible"},
+		"kadence/listitem": {"status": "compatible"},
+		"kadence/lottie": {"status": "compatible"},
+		"kadence/navigation": {"status": "untested"},
+		"kadence/navigation-link": {"status": "untested"},
+		"kadence/off-canvas": {"status": "untested"},
+		"kadence/off-canvas-trigger": {"status": "untested"},
+		"kadence/pane": {"status": "untested"},
+		"kadence/posts": {"status": "compatible"},
+		"kadence/progress-bar": {"status": "compatible"},
+		"kadence/rowlayout": {"status": "compatible"},
+		"kadence/search": {"status": "untested"},
+		"kadence/show-more": {"status": "compatible"},
+		"kadence/single-icon": {"status": "compatible"},
+		"kadence/singlebtn": {"status": "compatible"},
+		"kadence/spacer": {"status": "compatible"},
+		"kadence/tab": {"status": "untested"},
+		"kadence/table": {"status": "untested"},
+		"kadence/table-data": {"status": "untested"},
+		"kadence/table-row": {"status": "untested"},
+		"kadence/tableofcontents": {"status": "untested"},
+		"kadence/tabs": {"status": "compatible"},
+		"kadence/testimonial": {"status": "compatible"},
+		"kadence/testimonials": {"status": "compatible"},
+		"kadence/vector": {"status": "compatible"},
+		"kadence/videopopup": {"status": "compatible"}
+	}
+}

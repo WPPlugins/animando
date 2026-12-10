@@ -1,0 +1,152 @@
+{
+	"slug": "coblocks",
+	"name": "CoBlocks",
+	"namespaces": [
+		"coblocks"
+	],
+	"testedVersion": "3.1.17",
+	"blockTriggers": {
+		"coblocks/accordion": [
+			"load",
+			"hover"
+		],
+		"coblocks/accordion-item": [
+			"load",
+			"hover"
+		],
+		"coblocks/event-item": [
+			"load",
+			"hover"
+		],
+		"coblocks/faq": [
+			"load",
+			"hover"
+		],
+		"coblocks/faq-item": [
+			"load",
+			"hover"
+		],
+		"coblocks/form": [
+			"load",
+			"hover"
+		],
+		"coblocks/map": [
+			"load",
+			"hover"
+		],
+		"coblocks/opentable": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-checkbox": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-date": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-email": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-hidden": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-name": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-phone": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-radio": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-select": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-submit-button": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-text": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-textarea": [
+			"load",
+			"hover"
+		],
+		"coblocks/field-website": [
+			"load",
+			"hover"
+		]
+	},
+	"otherAnimationBlockAttributes": [
+		"animation"
+	],
+	"otherAnimationTurnOff": "choose Remove animation under Add animation in the block toolbar",
+	"blockStatus": {
+		"coblocks/accordion": {"status": "compatible"},
+		"coblocks/accordion-item": {"status": "compatible"},
+		"coblocks/alert": {"status": "untested"},
+		"coblocks/author": {"status": "untested"},
+		"coblocks/buttons": {"status": "untested"},
+		"coblocks/click-to-tweet": {"status": "compatible"},
+		"coblocks/column": {"status": "untested"},
+		"coblocks/counter": {"status": "compatible"},
+		"coblocks/dynamic-separator": {"status": "compatible"},
+		"coblocks/event-item": {"status": "untested"},
+		"coblocks/events": {"status": "compatible"},
+		"coblocks/faq": {"status": "compatible"},
+		"coblocks/faq-item": {"status": "untested"},
+		"coblocks/feature": {"status": "compatible"},
+		"coblocks/features": {"status": "compatible"},
+		"coblocks/field-checkbox": {"status": "untested"},
+		"coblocks/field-date": {"status": "untested"},
+		"coblocks/field-email": {"status": "untested"},
+		"coblocks/field-hidden": {"status": "untested"},
+		"coblocks/field-name": {"status": "untested"},
+		"coblocks/field-phone": {"status": "untested"},
+		"coblocks/field-radio": {"status": "untested"},
+		"coblocks/field-select": {"status": "untested"},
+		"coblocks/field-submit-button": {"status": "untested"},
+		"coblocks/field-text": {"status": "untested"},
+		"coblocks/field-textarea": {"status": "untested"},
+		"coblocks/field-website": {"status": "untested"},
+		"coblocks/food-and-drinks": {"status": "compatible"},
+		"coblocks/food-item": {"status": "untested"},
+		"coblocks/form": {"status": "compatible"},
+		"coblocks/gallery-carousel": {"status": "compatible"},
+		"coblocks/gallery-collage": {"status": "compatible"},
+		"coblocks/gallery-masonry": {"status": "compatible"},
+		"coblocks/gallery-offset": {"status": "compatible"},
+		"coblocks/gallery-stacked": {"status": "compatible"},
+		"coblocks/gif": {"status": "compatible"},
+		"coblocks/gist": {"status": "untested"},
+		"coblocks/hero": {"status": "compatible"},
+		"coblocks/highlight": {"status": "compatible"},
+		"coblocks/icon": {"status": "compatible"},
+		"coblocks/logos": {"status": "untested"},
+		"coblocks/map": {"status": "compatible"},
+		"coblocks/media-card": {"status": "compatible"},
+		"coblocks/opentable": {"status": "untested"},
+		"coblocks/post-carousel": {"status": "compatible"},
+		"coblocks/posts": {"status": "compatible"},
+		"coblocks/pricing-table": {"status": "compatible"},
+		"coblocks/pricing-table-item": {"status": "untested"},
+		"coblocks/row": {"status": "untested"},
+		"coblocks/service": {"status": "untested"},
+		"coblocks/services": {"status": "compatible"},
+		"coblocks/shape-divider": {"status": "compatible"},
+		"coblocks/social": {"status": "untested"},
+		"coblocks/social-profiles": {"status": "compatible"},
+		"coblocks/testimonial": {"status": "untested"},
+		"coblocks/testimonials": {"status": "untested"}
+	}
+}

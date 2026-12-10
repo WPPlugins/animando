@@ -1,0 +1,108 @@
+{
+	"slug": "spectra-blocks",
+	"name": "Spectra Blocks",
+	"namespaces": [
+		"spectra"
+	],
+	"testedVersion": "1.0.13",
+	"blockTriggers": {
+		"spectra/accordion-child-header": [
+			"load",
+			"hover"
+		],
+		"spectra/accordion-child-item": [
+			"load",
+			"hover"
+		],
+		"spectra/google-map": [
+			"load",
+			"hover"
+		],
+		"spectra/modal-child-button": [
+			"load",
+			"hover"
+		],
+		"spectra/modal-child-content": [
+			"load",
+			"hover"
+		],
+		"spectra/modal-child-icon": [
+			"load",
+			"hover"
+		],
+		"spectra/slider-child": [
+			"load",
+			"hover"
+		],
+		"spectra/tabs-child-tab-button": [
+			"load",
+			"hover"
+		],
+		"spectra/tabs-child-tab-trigger": [
+			"load",
+			"hover"
+		],
+		"spectra/tabs-child-tab-wrapper": [
+			"load",
+			"hover"
+		]
+	},
+	"hardDenyBlocks": [
+		"spectra/modal-popup-content",
+		"spectra/modal-child-popup-close-icon"
+	],
+	"otherAnimationBlockAttributes": [
+		"spectraAnimationType"
+	],
+	"otherAnimationTurnOff": "set Animation Type to None in the block’s Animation panel",
+	"blockStatus": {
+		"spectra/accordion": {"status": "compatible"},
+		"spectra/accordion-child-details": {"status": "compatible"},
+		"spectra/accordion-child-header": {"status": "compatible"},
+		"spectra/accordion-child-header-content": {"status": "compatible"},
+		"spectra/accordion-child-header-icon": {"status": "compatible"},
+		"spectra/accordion-child-item": {"status": "compatible"},
+		"spectra/button": {"status": "compatible"},
+		"spectra/buttons": {"status": "compatible"},
+		"spectra/container": {"status": "compatible"},
+		"spectra/content": {"status": "compatible"},
+		"spectra/countdown": {"status": "compatible"},
+		"spectra/countdown-child-day": {"status": "compatible"},
+		"spectra/countdown-child-hour": {"status": "compatible"},
+		"spectra/countdown-child-label": {"status": "compatible"},
+		"spectra/countdown-child-minute": {"status": "compatible"},
+		"spectra/countdown-child-number": {"status": "compatible"},
+		"spectra/countdown-child-second": {"status": "compatible"},
+		"spectra/countdown-child-separator": {"status": "compatible"},
+		"spectra/counter": {"status": "compatible"},
+		"spectra/counter-child-number": {"status": "compatible"},
+		"spectra/counter-child-progress-bar": {"status": "compatible"},
+		"spectra/counter-child-wrapper": {"status": "compatible"},
+		"spectra/google-map": {"status": "compatible"},
+		"spectra/icon": {"status": "compatible"},
+		"spectra/icons": {"status": "compatible"},
+		"spectra/list": {"status": "compatible"},
+		"spectra/list-child-icon": {"status": "compatible"},
+		"spectra/list-child-item": {"status": "compatible"},
+		"spectra/modal": {"status": "compatible"},
+		"spectra/modal-child-button": {"status": "compatible"},
+		"spectra/modal-child-content": {"status": "compatible"},
+		"spectra/modal-child-icon": {"status": "compatible"},
+		"spectra/modal-child-popup-close-icon": {"status": "incompatible", "note": "Not available: with “Animate on view” it can stay invisible when the popup opens."},
+		"spectra/modal-child-trigger": {"status": "compatible"},
+		"spectra/modal-popup": {"status": "compatible", "note": "Don’t use “Animate on view” for blocks inside the popup: they can stay at their start when it opens."},
+		"spectra/modal-popup-content": {"status": "incompatible", "note": "Not available: with “Animate on view” it can stay invisible when the popup opens."},
+		"spectra/popup-builder": {"status": "untested", "note": "The editor shows this block as missing, so it could not be tested."},
+		"spectra/post": {"status": "compatible"},
+		"spectra/post-no-results": {"status": "compatible"},
+		"spectra/post-template": {"status": "compatible"},
+		"spectra/separator": {"status": "compatible"},
+		"spectra/slider": {"status": "compatible"},
+		"spectra/slider-child": {"status": "compatible"},
+		"spectra/tabs": {"status": "compatible"},
+		"spectra/tabs-child-tab-button": {"status": "compatible"},
+		"spectra/tabs-child-tab-trigger": {"status": "compatible"},
+		"spectra/tabs-child-tab-wrapper": {"status": "compatible"},
+		"spectra/tabs-child-tabpanel": {"status": "compatible"}
+	}
+}

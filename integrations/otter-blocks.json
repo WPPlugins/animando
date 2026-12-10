@@ -1,0 +1,111 @@
+{
+	"slug": "otter-blocks",
+	"name": "Otter Blocks",
+	"namespaces": [
+		"themeisle-blocks"
+	],
+	"testedVersion": "3.2.8",
+	"blockTriggers": {
+		"themeisle-blocks/accordion": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/accordion-item": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/tabs": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/flip": [
+			"load",
+			"click"
+		],
+		"themeisle-blocks/slider": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/content-slider": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/google-map": [
+			"load"
+		],
+		"themeisle-blocks/leaflet-map": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/popup": [
+			"load"
+		],
+		"themeisle-blocks/modal": [
+			"load",
+			"hover"
+		],
+		"themeisle-blocks/tabs-item": [
+			"load",
+			"hover"
+		]
+	},
+	"hardDenyBlocks": [
+		"themeisle-blocks/form-nonce",
+		"themeisle-blocks/form-hidden-field",
+		"themeisle-blocks/importer",
+		"themeisle-blocks/plugin-cards"
+	],
+	"otherAnimationClasses": [
+		"animated",
+		"o-anim-"
+	],
+	"otherAnimationAttributes": [],
+	"otherAnimationTurnOff": "set it to None in the block’s Animations panel",
+	"otherAnimationSharedMarkers": [
+		"animated"
+	],
+	"blockStatus": {
+		"themeisle-blocks/about-author": {"status": "compatible"},
+		"themeisle-blocks/accordion": {"status": "compatible", "note": "Click is off. Don't combine with Otter's own animations; wrap it in a Group instead."},
+		"themeisle-blocks/accordion-item": {"status": "untested", "note": "Click is off: the item opens and closes on click itself."},
+		"themeisle-blocks/advanced-column": {"status": "compatible"},
+		"themeisle-blocks/advanced-columns": {"status": "compatible", "note": "Otter's Section eases every change over 0.3 s: short, quick animations such as a shake look smaller; animate a block inside it, or use longer steps."},
+		"themeisle-blocks/advanced-heading": {"status": "compatible"},
+		"themeisle-blocks/button": {"status": "compatible"},
+		"themeisle-blocks/button-group": {"status": "compatible"},
+		"themeisle-blocks/circle-counter": {"status": "compatible"},
+		"themeisle-blocks/content-slider": {"status": "untested", "note": "Click is off: the slider's arrows and dots react to clicks."},
+		"themeisle-blocks/countdown": {"status": "compatible"},
+		"themeisle-blocks/flip": {"status": "compatible", "note": "Hover is off: the card flips on hover itself; avoid Rotate Y / Rotate X animations: they fight the card's own flip."},
+		"themeisle-blocks/font-awesome-icons": {"status": "compatible"},
+		"themeisle-blocks/form": {"status": "compatible"},
+		"themeisle-blocks/form-captcha": {"status": "compatible"},
+		"themeisle-blocks/form-hidden-field": {"status": "incompatible", "note": "Not available: a hidden form field, nothing to animate."},
+		"themeisle-blocks/form-input": {"status": "compatible"},
+		"themeisle-blocks/form-multiple-choice": {"status": "compatible"},
+		"themeisle-blocks/form-nonce": {"status": "incompatible", "note": "Not available: a hidden form field, nothing to animate."},
+		"themeisle-blocks/form-textarea": {"status": "compatible"},
+		"themeisle-blocks/google-map": {"status": "untested", "note": "Click and Hover are off: the map reacts to the pointer. Needs a Google Maps API key in Otter's settings; not tested with Block Animator."},
+		"themeisle-blocks/icon-list": {"status": "compatible"},
+		"themeisle-blocks/icon-list-item": {"status": "compatible"},
+		"themeisle-blocks/importer": {"status": "incompatible", "note": "Not available: an editor tool that replaces itself with the imported blocks."},
+		"themeisle-blocks/leaflet-map": {"status": "compatible", "note": "Click is off: the map reacts to clicks and dragging."},
+		"themeisle-blocks/lottie": {"status": "compatible"},
+		"themeisle-blocks/modal": {"status": "untested", "note": "Click is off: the modal opens and closes on click."},
+		"themeisle-blocks/plugin-cards": {"status": "incompatible", "note": "Not available: Otter's Plugin Card is deprecated and shows nothing."},
+		"themeisle-blocks/popup": {"status": "untested", "note": "Click and Hover are off: the popup reacts to the pointer itself."},
+		"themeisle-blocks/posts-grid": {"status": "compatible"},
+		"themeisle-blocks/pricing": {"status": "compatible"},
+		"themeisle-blocks/progress-bar": {"status": "compatible"},
+		"themeisle-blocks/review": {"status": "compatible"},
+		"themeisle-blocks/service": {"status": "compatible"},
+		"themeisle-blocks/sharing-icons": {"status": "compatible"},
+		"themeisle-blocks/slider": {"status": "compatible", "note": "Click is off: the slider's arrows and dots react to clicks."},
+		"themeisle-blocks/stripe-checkout": {"status": "untested"},
+		"themeisle-blocks/tabs": {"status": "compatible", "note": "Click is off: clicking a tab switches the content."},
+		"themeisle-blocks/tabs-item": {"status": "untested", "note": "Click is off: clicking a tab switches the content."},
+		"themeisle-blocks/testimonials": {"status": "compatible"},
+		"themeisle-blocks/timeline": {"status": "compatible"},
+		"themeisle-blocks/timeline-item": {"status": "compatible"}
+	}
+}

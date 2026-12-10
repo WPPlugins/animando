@@ -1,0 +1,22 @@
+// Sidebar styles (admin document). Block/canvas styles: src/frontend/style.scss
+
+// Global
+
+@use "styles/editor/utilities" as *;
+
+// Components
+
+@use "styles/editor/components/button" as *;
+@use "styles/editor/components/animator-toggler" as *;
+@use "styles/editor/components/radio-units" as *;
+
+// Panel styles
+
+@use "styles/editor/components/panel-toggler" as *;
+@use "styles/editor/components/new-animation-panel" as *;
+@use "styles/editor/components/animation-panel" as *;
+@use "styles/editor/components/subpanel" as *;
+@use "styles/editor/components/keyframes-subpanel" as *;
+@use "styles/editor/components/actions-subpanel" as *;
+@use "styles/editor/components/animation-tabs" as *;
+@use "styles/editor/components/panel-field" as *;

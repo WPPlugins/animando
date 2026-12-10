@@ -1,0 +1,188 @@
+{
+	"blockTriggers": {
+		"core/accordion": [
+			"load",
+			"hover"
+		],
+		"core/accordion-item": [
+			"load",
+			"hover"
+		],
+		"core/accordion-heading": [
+			"load",
+			"hover"
+		],
+		"core/details": [
+			"load",
+			"hover"
+		],
+		"core/tabs": [
+			"load",
+			"hover"
+		],
+		"core/tab-list": [
+			"load",
+			"hover"
+		],
+		"core/audio": [
+			"load",
+			"hover"
+		],
+		"core/video": [
+			"load",
+			"hover"
+		],
+		"core/playlist": [
+			"load",
+			"hover"
+		],
+		"core/playlist-track": [
+			"load",
+			"hover"
+		]
+	},
+	"blockStatus": {
+		"core/accordion": {"status": "compatible", "note": "Click is off: the accordion opens and closes on click itself."},
+		"core/accordion-heading": {"status": "untested", "note": "Click is off: clicking the heading opens and closes its item."},
+		"core/accordion-item": {"status": "untested", "note": "Click is off: the item opens and closes on click itself."},
+		"core/accordion-panel": {"status": "compatible"},
+		"core/archives": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/audio": {"status": "compatible", "note": "Click is off: the player's controls take the click."},
+		"core/avatar": {"status": "compatible"},
+		"core/block": {"status": "compatible", "note": "Animates only the first element of its content: wrap it in a Group and animate the Group."},
+		"core/breadcrumbs": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/button": {"status": "compatible"},
+		"core/buttons": {"status": "compatible"},
+		"core/calendar": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/categories": {"status": "compatible"},
+		"core/code": {"status": "compatible"},
+		"core/column": {"status": "compatible"},
+		"core/columns": {"status": "compatible"},
+		"core/comment-author-name": {"status": "compatible"},
+		"core/comment-content": {"status": "compatible"},
+		"core/comment-date": {"status": "compatible"},
+		"core/comment-edit-link": {"status": "compatible"},
+		"core/comment-reply-link": {"status": "compatible"},
+		"core/comment-template": {"status": "compatible"},
+		"core/comments": {"status": "compatible"},
+		"core/comments-pagination": {"status": "compatible"},
+		"core/comments-pagination-next": {"status": "untested"},
+		"core/comments-pagination-numbers": {"status": "compatible"},
+		"core/comments-pagination-previous": {"status": "compatible"},
+		"core/comments-title": {"status": "compatible"},
+		"core/cover": {"status": "compatible"},
+		"core/details": {"status": "compatible", "note": "Click is off: the block opens and closes on click itself."},
+		"core/embed": {"status": "untested"},
+		"core/file": {"status": "compatible"},
+		"core/footnotes": {"status": "untested"},
+		"core/freeform": {"status": "incompatible", "note": "Not available: Classic content cannot store an animation."},
+		"core/gallery": {"status": "compatible"},
+		"core/group": {"status": "compatible"},
+		"core/heading": {"status": "compatible"},
+		"core/home-link": {"status": "incompatible", "note": "Not available: Block Animator excludes navigation items."},
+		"core/html": {"status": "compatible", "note": "Block Animator moves the first element of the HTML: start it with a block element such as <div>…</div>; an inline element (<span>, <a>) can't move."},
+		"core/icon": {"status": "compatible"},
+		"core/image": {"status": "compatible"},
+		"core/latest-comments": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/latest-posts": {"status": "compatible"},
+		"core/legacy-widget": {"status": "untested"},
+		"core/list": {"status": "compatible"},
+		"core/list-item": {"status": "compatible"},
+		"core/loginout": {"status": "compatible"},
+		"core/math": {"status": "compatible"},
+		"core/media-text": {"status": "compatible"},
+		"core/missing": {"status": "incompatible", "note": "Not available: placeholder for a missing block."},
+		"core/more": {"status": "incompatible", "note": "Not available: it shows nothing on the site to animate."},
+		"core/navigation": {"status": "compatible"},
+		"core/navigation-link": {"status": "incompatible", "note": "Not available: Block Animator excludes navigation items."},
+		"core/navigation-overlay-close": {"status": "incompatible", "note": "Not available: Block Animator excludes navigation items."},
+		"core/navigation-submenu": {"status": "incompatible", "note": "Not available: Block Animator excludes navigation items."},
+		"core/nextpage": {"status": "incompatible", "note": "Not available: it shows nothing on the site to animate."},
+		"core/page-list": {"status": "compatible"},
+		"core/page-list-item": {"status": "incompatible", "note": "Not available: generated from the pages list."},
+		"core/paragraph": {"status": "compatible"},
+		"core/pattern": {"status": "untested", "note": "Animates only the first element of its content: wrap it in a Group and animate the Group."},
+		"core/playlist": {"status": "untested", "note": "Click is off: clicking a track plays it."},
+		"core/playlist-track": {"status": "untested", "note": "Click is off: clicking the track plays it."},
+		"core/post-author": {"status": "compatible"},
+		"core/post-author-biography": {"status": "compatible"},
+		"core/post-author-name": {"status": "compatible"},
+		"core/post-comments": {"status": "untested", "note": "Deprecated block: not testable."},
+		"core/post-comments-count": {"status": "compatible"},
+		"core/post-comments-form": {"status": "compatible"},
+		"core/post-comments-link": {"status": "compatible"},
+		"core/post-content": {"status": "untested"},
+		"core/post-date": {"status": "compatible"},
+		"core/post-excerpt": {"status": "compatible"},
+		"core/post-featured-image": {"status": "compatible"},
+		"core/post-navigation-link": {"status": "compatible"},
+		"core/post-template": {"status": "compatible"},
+		"core/post-terms": {"status": "compatible"},
+		"core/post-time-to-read": {"status": "compatible"},
+		"core/post-title": {"status": "compatible"},
+		"core/preformatted": {"status": "compatible"},
+		"core/pullquote": {"status": "compatible"},
+		"core/query": {"status": "compatible"},
+		"core/query-no-results": {"status": "untested"},
+		"core/query-pagination": {"status": "compatible"},
+		"core/query-pagination-next": {"status": "compatible"},
+		"core/query-pagination-numbers": {"status": "compatible"},
+		"core/query-pagination-previous": {"status": "untested"},
+		"core/query-title": {"status": "untested"},
+		"core/query-total": {"status": "compatible"},
+		"core/quote": {"status": "compatible"},
+		"core/read-more": {"status": "compatible"},
+		"core/rss": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/search": {"status": "compatible"},
+		"core/separator": {"status": "compatible", "note": "Click: the line is thin and hard to click; set a Trigger element, e.g. a Group around it."},
+		"core/shortcode": {"status": "incompatible", "note": "Not available: the animation would never be visible; wrap the shortcode in a Group and animate the Group."},
+		"core/site-logo": {"status": "compatible"},
+		"core/site-tagline": {"status": "compatible"},
+		"core/site-title": {"status": "compatible"},
+		"core/social-link": {"status": "compatible"},
+		"core/social-links": {"status": "compatible"},
+		"core/spacer": {"status": "incompatible", "note": "Not available: it shows nothing on the site to animate."},
+		"core/tab-list": {"status": "untested", "note": "Click is off: clicking a tab switches the panel."},
+		"core/tab-panel": {"status": "compatible"},
+		"core/tab-panels": {"status": "compatible"},
+		"core/table": {"status": "compatible"},
+		"core/tabs": {"status": "untested", "note": "Click is off: clicking a tab switches the panel."},
+		"core/tag-cloud": {"status": "limited", "note": "Preview doesn't play in the editor; check on the site."},
+		"core/template-part": {"status": "compatible"},
+		"core/term-count": {"status": "untested"},
+		"core/term-description": {"status": "compatible"},
+		"core/term-name": {"status": "compatible"},
+		"core/term-template": {"status": "compatible"},
+		"core/terms-query": {"status": "compatible"},
+		"core/text-columns": {"status": "compatible"},
+		"core/verse": {"status": "compatible"},
+		"core/video": {"status": "compatible", "note": "Click is off: the player's controls take the click."},
+		"core/widget-group": {"status": "compatible"}
+	},
+	"clipContainers": [
+		"core/post-content",
+		"core/template-part"
+	],
+	"preventOverflow": "content",
+	"otherAnimationClasses": [
+		"animated"
+	],
+	"otherAnimationAttributes": [
+		"data-aos"
+	],
+	"hardDenyBlocks": [
+		"core/navigation-link",
+		"core/navigation-submenu",
+		"core/home-link",
+		"core/page-list-item",
+		"core/freeform",
+		"core/missing",
+		"core/spacer",
+		"core/nextpage",
+		"core/more",
+		"core/shortcode"
+	],
+	"hardDenyPrefixes": [
+		"core/navigation-"
+	]
+}

@@ -1,0 +1,26 @@
+{
+	"slug": "generateblocks",
+	"name": "GenerateBlocks",
+	"namespaces": [
+		"generateblocks"
+	],
+	"testedVersion": "2.5.0",
+	"blockStatus": {
+		"generateblocks/button": {"status": "compatible"},
+		"generateblocks/button-container": {"status": "compatible"},
+		"generateblocks/container": {"status": "compatible"},
+		"generateblocks/element": {"status": "compatible"},
+		"generateblocks/grid": {"status": "untested"},
+		"generateblocks/headline": {"status": "compatible"},
+		"generateblocks/image": {"status": "compatible"},
+		"generateblocks/loop-item": {"status": "untested"},
+		"generateblocks/looper": {"status": "untested"},
+		"generateblocks/media": {"status": "compatible"},
+		"generateblocks/query": {"status": "untested"},
+		"generateblocks/query-loop": {"status": "untested"},
+		"generateblocks/query-no-results": {"status": "untested"},
+		"generateblocks/query-page-numbers": {"status": "compatible"},
+		"generateblocks/shape": {"status": "incompatible", "note": "Doesn't move: the shape is an inline element. Put it in an Element block and animate that."},
+		"generateblocks/text": {"status": "compatible"}
+	}
+}

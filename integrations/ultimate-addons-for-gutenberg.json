@@ -1,0 +1,225 @@
+{
+	"slug": "ultimate-addons-for-gutenberg",
+	"name": "Spectra Legacy",
+	"namespaces": [
+		"uagb"
+	],
+	"testedVersion": "2.20.6",
+	"blockTriggers": {
+		"uagb/faq": [
+			"load",
+			"hover"
+		],
+		"uagb/faq-child": [
+			"load",
+			"hover"
+		],
+		"uagb/google-map": [
+			"load",
+			"hover"
+		],
+		"uagb/post-carousel": [
+			"load",
+			"hover"
+		],
+		"uagb/forms": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-accept": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-checkbox": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-date": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-email": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-hidden": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-name": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-phone": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-radio": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-select": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-textarea": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-toggle": [
+			"load",
+			"hover"
+		],
+		"uagb/forms-url": [
+			"load",
+			"hover"
+		],
+		"uagb/modal": [
+			"load",
+			"hover"
+		],
+		"uagb/slider": [
+			"load",
+			"hover"
+		],
+		"uagb/slider-child": [
+			"load",
+			"hover"
+		],
+		"uagb/tabs": [
+			"load",
+			"hover"
+		],
+		"uagb/tabs-child": [
+			"load",
+			"hover"
+		]
+	},
+	"jsOnlyBlocks": {
+		"uagb/advanced-heading": "Heading",
+		"uagb/blockquote": "Blockquote",
+		"uagb/buttons": "Buttons",
+		"uagb/call-to-action": "Call To Action",
+		"uagb/column": "Column",
+		"uagb/container": "Container",
+		"uagb/content-timeline": "Content Timeline",
+		"uagb/content-timeline-child": "Content Timeline Child",
+		"uagb/countdown": "Countdown",
+		"uagb/counter": "Counter",
+		"uagb/forms": "Form",
+		"uagb/forms-accept": "Accept",
+		"uagb/forms-checkbox": "Checkbox",
+		"uagb/forms-date": "Datepicker",
+		"uagb/forms-email": "Email",
+		"uagb/forms-hidden": "Hidden",
+		"uagb/forms-name": "Name",
+		"uagb/forms-phone": "Phone",
+		"uagb/forms-radio": "Radio",
+		"uagb/forms-select": "Select",
+		"uagb/forms-textarea": "Textarea",
+		"uagb/forms-toggle": "Toggle",
+		"uagb/forms-url": "URL",
+		"uagb/how-to": "How To",
+		"uagb/how-to-step": "Step",
+		"uagb/icon-list": "Icon List",
+		"uagb/icon-list-child": "Icon",
+		"uagb/info-box": "Info Box",
+		"uagb/inline-notice": "Inline Notice",
+		"uagb/marketing-button": "Marketing Button",
+		"uagb/modal": "Modal",
+		"uagb/post-button": "Post Button",
+		"uagb/post-excerpt": "Post Excerpt",
+		"uagb/post-image": "Post Image",
+		"uagb/post-meta": "Post Meta",
+		"uagb/post-taxonomy": "Post Taxonomy",
+		"uagb/post-title": "Post Title",
+		"uagb/restaurant-menu": "Price List",
+		"uagb/restaurant-menu-child": "Price List-Child",
+		"uagb/review": "Review",
+		"uagb/separator": "Separator",
+		"uagb/slider": "Slider",
+		"uagb/slider-child": "Slider",
+		"uagb/social-share": "Social Share",
+		"uagb/social-share-child": "Social Share Child",
+		"uagb/star-rating": "Star Ratings",
+		"uagb/sure-cart-checkout": "SureCart - Checkout",
+		"uagb/sure-cart-product": "SureCart - Product List",
+		"uagb/sure-forms": "SureForms - Create Forms",
+		"uagb/tabs": "Tabs",
+		"uagb/tabs-child": "Tabs child",
+		"uagb/team": "Team",
+		"uagb/testimonial": "Testimonials"
+	},
+	"otherAnimationBlockAttributes": [
+		"UAGAnimationType"
+	],
+	"otherAnimationTurnOff": "set Animations to None in the block’s Advanced tab",
+	"blockStatus": {
+		"uagb/advanced-heading": {"status": "compatible"},
+		"uagb/blockquote": {"status": "compatible"},
+		"uagb/buttons": {"status": "compatible"},
+		"uagb/buttons-child": {"status": "compatible"},
+		"uagb/call-to-action": {"status": "compatible"},
+		"uagb/column": {"status": "untested"},
+		"uagb/container": {"status": "compatible"},
+		"uagb/content-timeline": {"status": "compatible"},
+		"uagb/content-timeline-child": {"status": "compatible"},
+		"uagb/countdown": {"status": "compatible"},
+		"uagb/counter": {"status": "compatible"},
+		"uagb/faq": {"status": "compatible"},
+		"uagb/faq-child": {"status": "untested"},
+		"uagb/forms": {"status": "untested"},
+		"uagb/forms-accept": {"status": "untested"},
+		"uagb/forms-checkbox": {"status": "untested"},
+		"uagb/forms-date": {"status": "untested"},
+		"uagb/forms-email": {"status": "untested"},
+		"uagb/forms-hidden": {"status": "untested"},
+		"uagb/forms-name": {"status": "untested"},
+		"uagb/forms-phone": {"status": "untested"},
+		"uagb/forms-radio": {"status": "untested"},
+		"uagb/forms-select": {"status": "untested"},
+		"uagb/forms-textarea": {"status": "untested"},
+		"uagb/forms-toggle": {"status": "untested"},
+		"uagb/forms-url": {"status": "untested"},
+		"uagb/google-map": {"status": "compatible"},
+		"uagb/how-to": {"status": "compatible"},
+		"uagb/how-to-step": {"status": "compatible"},
+		"uagb/icon": {"status": "compatible"},
+		"uagb/icon-list": {"status": "compatible"},
+		"uagb/icon-list-child": {"status": "compatible"},
+		"uagb/image": {"status": "untested"},
+		"uagb/image-gallery": {"status": "untested"},
+		"uagb/info-box": {"status": "compatible"},
+		"uagb/inline-notice": {"status": "compatible"},
+		"uagb/lottie": {"status": "untested"},
+		"uagb/marketing-button": {"status": "compatible"},
+		"uagb/modal": {"status": "compatible"},
+		"uagb/post-button": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/post-carousel": {"status": "compatible"},
+		"uagb/post-excerpt": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/post-grid": {"status": "compatible"},
+		"uagb/post-image": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/post-meta": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/post-taxonomy": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/post-timeline": {"status": "compatible"},
+		"uagb/post-title": {"status": "incompatible", "note": "Not available inside Spectra's post blocks: Spectra doesn't save their inner blocks, so the animation is lost. Animate the Post Grid or Post Carousel itself."},
+		"uagb/restaurant-menu": {"status": "compatible"},
+		"uagb/restaurant-menu-child": {"status": "compatible"},
+		"uagb/review": {"status": "compatible"},
+		"uagb/separator": {"status": "compatible"},
+		"uagb/slider": {"status": "compatible"},
+		"uagb/slider-child": {"status": "incompatible", "note": "Don't animate a single slide: its copy in the slider's loop stays at the animation's start. Animate the whole Slider instead."},
+		"uagb/social-share": {"status": "compatible"},
+		"uagb/social-share-child": {"status": "compatible"},
+		"uagb/star-rating": {"status": "compatible"},
+		"uagb/sure-cart-checkout": {"status": "untested"},
+		"uagb/sure-cart-product": {"status": "untested"},
+		"uagb/sure-forms": {"status": "untested"},
+		"uagb/table-of-contents": {"status": "compatible"},
+		"uagb/tabs": {"status": "compatible"},
+		"uagb/tabs-child": {"status": "untested"},
+		"uagb/taxonomy-list": {"status": "compatible"},
+		"uagb/team": {"status": "compatible"},
+		"uagb/testimonial": {"status": "compatible"}
+	}
+}

@@ -1,0 +1,106 @@
+{
+	"name": "animando",
+	"version": "1.0.3",
+	"description": "Keyframe animations for blocks, edited in a block editor sidebar.",
+	"author": "Pedro",
+	"license": "GPL-2.0-or-later",
+	"main": "build/editor.js",
+	"files": [
+		"animando.php",
+		"uninstall.php",
+		"readme.txt",
+		"THIRD-PARTY-LICENSES.txt",
+		"assets",
+		"build",
+		"config",
+		"includes",
+		"integrations",
+		"languages",
+		"renders",
+		"src",
+		"package.json",
+		"package-lock.json",
+		"webpack.config.js"
+	],
+	"scripts": {
+		"build": "wp-scripts build",
+		"format": "prettier --write \"**/*.{js,jsx,cjs,json,ts,tsx,yml,yaml}\" && stylelint \"src/**/*.scss\" --fix",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"lint:php": "composer run lint",
+		"make-pot": "wp i18n make-pot . languages/animando.pot --slug=animando --domain=animando --exclude=node_modules,vendor,tests,src,docs,bin,languages",
+		"check:types": "tsc -p tsconfig.json",
+		"format:php": "composer run format",
+		"packages-update": "wp-scripts packages-update",
+		"preplugin-zip": "npm run build",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"postplugin-zip": "node bin/zip-add-lockfile.js",
+		"check:release": "npm run plugin-zip && node bin/check-zip.js && node bin/licences.js --check && npm audit --omit=dev && composer run lint:security && node bin/check-i18n.js",
+		"check:plugin": "bin/plugin-check.sh",
+		"check:plugin-active": "bin/plugin-check-active.sh",
+		"start": "wp-scripts start",
+		"test:unit": "wp-scripts test-unit-js tests/unit",
+		"test:php": "composer run test",
+		"test:e2e": "playwright test -c tests/e2e/playwright.config.js",
+		"perf:runtime": "node tests/perf/measure-runtime.js",
+		"perf:engine": "node tests/perf/measure-engine.js",
+		"perf:view": "node tests/perf/measure-view.js",
+		"prepare": "husky",
+		"sync:status": "node bin/sync-block-status.js"
+	},
+	"prettier": "@wordpress/prettier-config",
+	"stylelint": {
+		"extends": "@wordpress/stylelint-config/scss-stylistic",
+		"rules": {
+			"selector-class-pattern": null
+		}
+	},
+	"lint-staged": {
+		"*.js": [
+			"wp-scripts lint-js",
+			"prettier --write"
+		],
+		"*.scss": [
+			"stylelint --fix --allow-empty-input"
+		],
+		"*.php": [
+			"vendor/bin/phpcs -q"
+		]
+	},
+	"overrides": {
+		"webpack-dev-server": "5.2.1"
+	},
+	"devDependencies": {
+		"@eslint/compat": "^2.1.1",
+		"@playwright/test": "^1.64.1",
+		"@wordpress/api-fetch": "^7.34.0",
+		"@wordpress/block-editor": "^15.7.0",
+		"@wordpress/blocks": "^15.7.0",
+		"@wordpress/components": "^30.7.0",
+		"@wordpress/compose": "^7.34.0",
+		"@wordpress/data": "^10.34.0",
+		"@wordpress/element": "^6.34.0",
+		"@wordpress/env": "^12.0.0",
+		"@wordpress/eslint-plugin": "^26.0.0",
+		"@wordpress/hooks": "^4.34.0",
+		"@wordpress/i18n": "^6.30.0",
+		"@wordpress/icons": "^11.1.0",
+		"@wordpress/notices": "^5.34.0",
+		"@wordpress/prettier-config": "^4.57.0",
+		"@wordpress/scripts": "^35.0.0",
+		"@wordpress/stylelint-config": "^25.0.0",
+		"baseline-browser-mapping": "^2.9.14",
+		"eslint-config-prettier": "^10.1.8",
+		"exceljs": "^4.4.0",
+		"globals": "^16.5.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.2.6",
+		"prettier": "^3.9.10",
+		"react-icons": "^5.5.0",
+		"stylelint": "^17.16.0",
+		"typescript": "5.9.3"
+	},
+	"dependencies": {
+		"motion": "^14.6.0"
+	}
+}

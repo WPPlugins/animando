@@ -1,0 +1,599 @@
+// Settings › Block Animator (renders/settings-page.php).
+
+.ba-block-list {
+	border: 1px solid #ccd0d4;
+	padding: 16px;
+}
+
+// Lists of the Blocks and Presets tabs (0.6.5): one layout, a status (or
+// type) column, the name and its details, the buttons / checkboxes on the
+// right. Styled as WordPress' list tables (`.wp-list-table.widefat.striped`,
+// manager, 2026-11-11): a header row naming the columns, a border, rows
+// shaded in turn, and rows that stack on a phone.
+.ba-list-head,
+.ba-list-row {
+	display: grid;
+	grid-template-columns: 52px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+// Its "select all" box (0.6.8) sits above the rows' enable boxes.
+.ba-list-head .ba-list-main {
+	gap: 4px;
+}
+
+// As `.widefat thead th`.
+.ba-list-head {
+	padding: 8px 10px;
+	border-bottom: 1px solid #c3c4c7;
+	color: #2c3338;
+	font-size: 14px;
+	line-height: 1.4;
+
+	.ba-list-icon {
+		justify-content: flex-start;
+	}
+}
+
+// As `.widefat`.
+.ba-list {
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+	background: #fff;
+}
+
+// Rows align to the top (user, 2026-11-11): a row whose name wraps, or
+// has "Tested with" below it, keeps its icon and boxes on the first line.
+// Shaded in turn as `.striped`, counting only the rows the search shows.
+.ba-list-row {
+	align-items: start;
+	padding: 8px 10px;
+
+	&:nth-child(odd of :not([hidden])) {
+		background: #f6f7f7;
+	}
+}
+
+.ba-list-icon {
+	display: inline-flex;
+	justify-content: center;
+}
+
+.ba-list-main {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 16px;
+	min-width: 0;
+}
+
+.ba-list-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 4px 12px;
+	text-align: right;
+}
+
+// Phones (WordPress' list-table breakpoint, 782 px): each row stacks, the
+// status and name first, then its boxes or buttons below, after their
+// column's name (`data-colname`, as WordPress' stacked cells); the header
+// row names only the first columns. Nothing scrolls sideways.
+@media (max-width: 782px) {
+
+	.ba-list-head,
+	.ba-list-row {
+		grid-template-columns: 52px minmax(0, 1fr);
+	}
+
+	.ba-list-head .ba-list-actions {
+		display: none;
+	}
+
+	.ba-list-actions {
+		grid-column: 2;
+		justify-content: flex-start;
+		text-align: left;
+
+		&:has(> *)::before {
+			content: attr(data-colname);
+			flex-basis: 100%;
+			color: #50575e;
+			font-weight: 600;
+		}
+	}
+
+	.ba-presets-list .ba-list-head,
+	.ba-presets-list .ba-list-row {
+		grid-template-columns: 24px 52px minmax(0, 1fr);
+	}
+
+	.ba-presets-list .ba-list-actions {
+		grid-column: 3;
+	}
+}
+
+// Each block group scrolls on its own; its title and column header stay
+// above the rows (outside the scroll area).
+.ba-block-group .ba-list-rows {
+	max-height: min(50vh, 420px);
+	overflow-y: auto;
+}
+
+.ba-presets-list {
+
+	// A checkbox column first, for the bulk actions.
+	.ba-list-head,
+	.ba-list-row {
+		grid-template-columns: 24px 52px minmax(0, 1fr) auto;
+	}
+
+	input[type="checkbox"] {
+		margin: 0;
+	}
+}
+
+// Above the list, as in WordPress' list tables. Its own height (not
+// .tablenav's 30px), so it must hold its floated .bulkactions itself.
+.ba-presets-bulk.tablenav {
+	display: flow-root;
+	height: auto;
+	margin: 0 0 8px;
+}
+
+.ba-preset-marker {
+	color: #50575e;
+}
+
+.ba-preset-row.is-hidden .ba-preset-name {
+	color: #757575;
+}
+
+.ba-preset-hidden-tag {
+	margin-left: 8px;
+	padding: 0 6px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.ba-preset-rename {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+// Page layout of core's Privacy and Site Health pages (0.6.8; their rules
+// are in wp-admin/css/edit.css): a white header across the page with the
+// title and the tabs centred, the content centred below. Our own classes,
+// core's values.
+.ba-settings-page #wpcontent {
+	padding-left: 0;
+}
+
+// Notices sit between the header and the content (core: the same margins).
+.ba-settings-page .notice {
+	margin: 25px 20px 15px 22px;
+}
+
+.ba-settings-page .notice ~ .notice {
+	margin-top: 5px;
+}
+
+.ba-settings-header {
+	margin: 0 0 1rem;
+	border-bottom: 1px solid #dcdcde;
+	background: #fff;
+	text-align: center;
+
+	// The logo is the title (user, 2026-11-11): 2rem above it, and about as
+	// much below, to the tabs' text (the tabs add 0.5rem of their own).
+	h1 {
+		display: block;
+		margin: 0 0 1.5rem;
+		padding: 0;
+		line-height: 0;
+	}
+}
+
+.ba-settings-logo {
+	display: block;
+	width: auto;
+	margin: 0 auto;
+	height: 90px;
+	color: #1e1e1e;
+}
+
+.ba-settings-title-section {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	clear: both;
+	padding-top: 2rem;
+}
+
+.ba-settings-tabs {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	vertical-align: top;
+}
+
+.ba-settings-tab {
+	display: block;
+	margin: 0 1rem;
+	padding: 0.5rem 1rem 1rem;
+	color: inherit;
+	text-decoration: none;
+	transition: box-shadow 0.5s ease-in-out;
+
+	&:focus {
+		outline: 1px solid #787c82;
+		box-shadow: none;
+		color: #1d2327;
+	}
+
+	&.is-active {
+		box-shadow: inset 0 -3px var(--wp-admin-theme-color, #3582c4);
+		font-weight: 600;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+// Notices: WordPress prints them at the top of the page, above the header,
+// and its script then moves them below it (after .wp-header-end), so they
+// jumped (user, 2026-11-10, note 7.13). Hidden until moved; only with
+// JavaScript, which moves them.
+.js.ba-settings-page #wpbody-content > :is(div.updated, div.error, div.notice):not(.inline, .below-h2):has(~ .ba-settings-header) {
+	display: none;
+}
+
+// `.wrap` keeps WordPress' own spacing; core's 800 px, centred, on every
+// tab (user, 2026-11-10, note 7.1): the lists' rows wrap to fit.
+.ba-settings-page .ba-settings-body {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.ba-block-row[hidden],
+.ba-block-group[hidden] {
+	display: none;
+}
+
+.ba-block-name {
+	color: #666;
+	overflow-wrap: anywhere; // long names wrap instead of widening the row
+}
+
+.ba-block-triggers {
+	display: inline-flex;
+	gap: 12px;
+	color: #50575e;
+
+	input[type="checkbox"] {
+		margin-right: 2px;
+	}
+}
+
+// Compatibility note: an info icon (text colour) with the note in a
+// balloon above it, centred, arrow pointing down at the icon. Shown on
+// hover, keyboard focus and tap (.is-open); Esc hides it (.is-dismissed).
+// The balloon is fixed to the window (admin.js places it, --ba-tip-top and
+// --ba-tip-left): each group's rows scroll and clip, so in a short group an
+// absolute balloon showed only its arrow (F4, full test 2026-11-10). Below
+// the icon when there is no room above (.is-below).
+.ba-tip {
+	position: relative;
+	display: inline-flex;
+	color: #50575e;
+
+	&::after {
+		content: "";
+		position: absolute;
+		bottom: calc(100% + 2px);
+		left: 50%;
+		z-index: 11;
+		transform: translateX(-50%);
+		border: 6px solid transparent;
+		border-top-color: #1e1e1e;
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&.is-below::after {
+		top: calc(100% + 2px);
+		bottom: auto;
+		border-top-color: transparent;
+		border-bottom-color: #1e1e1e;
+	}
+}
+
+.ba-tip-icon {
+	display: inline-flex;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: inherit; // currentColor in the SVG
+	cursor: help;
+
+	&:focus-visible {
+		outline: 2px solid #2271b1;
+		outline-offset: 1px;
+	}
+}
+
+.ba-block-note {
+	position: fixed;
+	top: var(--ba-tip-top, 0);
+	left: var(--ba-tip-left, 0);
+	z-index: 100000; // over the rows and WordPress' admin bar
+	width: max-content;
+	max-width: 280px;
+	padding: 6px 8px;
+	border-radius: 2px;
+	background: #1e1e1e;
+	color: #fff;
+	font-size: 12px;
+	line-height: 1.4;
+	white-space: normal;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.1s;
+	pointer-events: none;
+}
+
+.ba-tip:is(:hover, :focus-within, .is-open):not(.is-dismissed) > .ba-block-note,
+.ba-tip:is(:hover, :focus-within, .is-open):not(.is-dismissed)::after {
+	visibility: visible;
+	opacity: 1;
+}
+
+/* The icons' <symbol>s (includes/status-icons.php): takes no room. */
+.ba-icon-sprite {
+	position: absolute;
+	overflow: hidden;
+}
+
+.ba-status {
+	display: inline-flex;
+	vertical-align: -4px;
+}
+
+.ba-status--compatible {
+	color: #00a32a;
+}
+
+.ba-status--limited {
+	color: #dba617;
+}
+
+.ba-status--incompatible {
+	color: #d63638;
+}
+
+.ba-status--suggestion {
+	color: #2271b1;
+}
+
+.ba-status--untested {
+	color: #8c8f94;
+}
+
+.ba-status-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0 0 8px;
+
+	span {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+}
+
+.ba-block-search label {
+	margin-right: 8px;
+}
+
+.ba-block-group + .ba-block-group {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+}
+
+.ba-block-group-description {
+	margin: 0 0 4px;
+}
+
+.ba-block-group > summary {
+	cursor: pointer;
+	margin: 4px 0;
+}
+
+.ba-overflow-choice {
+	display: block;
+	margin-bottom: 8px;
+
+	.description {
+		display: block;
+		margin-left: 24px;
+	}
+}
+
+// After the rules it overrides (no-descending-specificity).
+.ba-block-row {
+
+	// The info icon right after the name (user, 2026-11-11).
+	.ba-list-main {
+		column-gap: 6px;
+	}
+
+	.ba-list-main > label {
+		cursor: pointer;
+	}
+
+	&.is-locked .ba-list-main > label {
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	// Trigger boxes hide as soon as the block is unticked.
+	&:has(.ba-block-allowed:not(:checked)) .ba-block-triggers {
+		display: none;
+	}
+}
+
+// General: the notes at the end of a section are in italics; each
+// option's own help text stays upright (tester, 9.4, 2026-11-13).
+.ba-tab-general .ba-note {
+	font-style: italic;
+}
+
+.ba-settings .form-table td fieldset label {
+	display: block; // WordPress: inline-block; one "Prevent scrollbars" option per line
+}
+
+// Lines between the sections of General and Advanced (user, 2026-11-11).
+.ba-settings hr.ba-section-rule,
+.ba-settings .ba-section-rule hr {
+	margin: 0;
+	border: 0;
+	border-top: 1px solid #dcdcde;
+}
+
+.ba-settings .form-table tr.ba-section-rule td {
+	padding: 0;
+}
+
+// Advanced, laid out as General's form table (user, 2026-11-11): the
+// title on the left with a table header's width and spacing, the content
+// on the right. Below 783 px, one column, as WordPress does with the table.
+.ba-section {
+	display: grid;
+	grid-template-columns: 210px minmax(0, 1fr);
+}
+
+.ba-section-title {
+	margin: 0;
+	padding: 20px 10px 20px 0;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.ba-section-content {
+	min-width: 0;
+	padding: 15px 10px;
+	line-height: 1.3;
+
+	// The first paragraph level with the title (forms start with hidden
+	// fields).
+	> p:first-of-type {
+		margin-top: 4px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+
+	.ba-section {
+		display: block;
+	}
+
+	.ba-section-title {
+		padding: 10px 0 0;
+	}
+
+	.ba-section-content {
+		padding: 8px 0 16px;
+	}
+}
+
+// Remove all animations (0.6.6).
+.ba-cleanup-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+// Its results (manager, 2026-11-11): lists laid out like Presets', with
+// no status column; the page and its number of animated blocks.
+.ba-cleanup-results {
+	overflow-wrap: anywhere; // long titles wrap in the right-hand column
+}
+
+.ba-cleanup-list {
+	margin: 8px 0 0;
+
+	.ba-list-head,
+	.ba-list-row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.ba-list-rows {
+		max-height: min(40vh, 320px);
+		overflow-y: auto;
+	}
+
+	@media (max-width: 782px) {
+
+		.ba-list-head,
+		.ba-list-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.ba-list-actions {
+			grid-column: 1;
+		}
+	}
+}
+
+// "Also: 3 drafts, 2 templates", opening to show them.
+.ba-cleanup-others {
+	margin-top: 12px;
+
+	.ba-cleanup-others-line {
+		margin: 0 0 8px;
+	}
+}
+
+// "Remove animations" on one item, and the row once it's done (0.6.11).
+.ba-cleanup-row-done {
+	color: #007017;
+	font-size: 12px;
+}
+
+// One accordion per kind (tester, 9.6, 2026-11-13).
+.ba-cleanup-kind {
+	margin-top: 4px;
+
+	summary {
+		cursor: pointer;
+		padding: 4px 0;
+	}
+
+	.ba-cleanup-list {
+		margin: 4px 0 8px;
+	}
+}
+
+.ba-cleanup-error {
+	color: #b32d2e;
+}
+
+// "Tested with", on its own line below the name (user, 2026-11-11).
+.ba-tested-with {
+	flex-basis: 100%;
+	color: #757575;
+	font-size: 12px;
+	font-style: italic;
+}

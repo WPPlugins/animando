@@ -1,0 +1,189 @@
+.block-animator {
+
+	.keyframes-subpanel {
+
+		.set-starting-point-toggler {
+			margin: 1rem 0;
+		}
+
+		.keyframes-list {
+			border: dotted 1px #999;
+		}
+
+		.keyframe-panel {
+			border-bottom: dotted 1px #999;
+			background: #fff;
+
+			&:last-child {
+				border-bottom: none;
+			}
+
+			&.bottom-sep {
+				border-bottom: none;
+			}
+
+			.subtitle-keyframe {
+				color: #888;
+				padding: 0.6rem;
+				width: 100%;
+
+				.el {
+					font-weight: 700;
+				}
+
+				// Closed: the properties it sets on their own line below
+				// "Keyframe #2", the icon on the left at the top (0.6.12).
+				height: auto;
+				align-items: flex-start;
+
+				.text-icon-button {
+					align-items: flex-start;
+				}
+
+				.keyframe-title {
+					display: flex;
+					flex-direction: column;
+					text-align: left;
+					min-height: 1.3rem;
+					justify-content: center;
+				}
+
+				.keyframe-sets {
+					font-weight: 400;
+				}
+			}
+
+			&:where(.is-selected) .subtitle-keyframe {
+				font-weight: 500;
+				color: #333;
+			}
+
+			// Hover: the accent colour, no underline (was nested in itself,
+			// `.keyframe-panel .keyframe-panel:hover`, so it never matched).
+			.subtitle-keyframe:hover {
+				text-decoration: none;
+				color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+			}
+
+			.keyframe-subpanel-toggle {
+				display: none;
+
+				&.panel-active {
+					display: block;
+				}
+
+				.keyframe-subpanel-content {
+					padding: 0.5rem;
+
+					.fields-keyframe-start-state {
+						display: none;
+
+						&.panel-active {
+							display: block;
+						}
+					}
+
+					.ui-fields {
+						padding: 0.5rem 0;
+
+						.no-properties {
+							color: #757575;
+							margin: 0 0 0.5rem;
+						}
+
+						.fields-wrapper {
+							padding: 0.5rem;
+						}
+
+						// One row per property the keyframe sets (0.6.12).
+						.ui-property {
+							border-top: 1px dotted #999;
+							margin: 0.4rem 0;
+
+							.components-input-base {
+
+								input {
+									font-weight: 300;
+								}
+							}
+						}
+
+						.ui-property-header {
+							display: flex;
+							align-items: center;
+							justify-content: space-between;
+							padding: 0.3rem 0.3rem 0;
+
+							.text-icon-button {
+								display: inline-flex;
+								align-items: center;
+								gap: 0.3rem;
+							}
+						}
+
+						// × of a row: its icon 16px wide, at the end.
+						.ba-remove-property {
+							justify-content: end;
+
+							svg {
+								width: 16px;
+							}
+						}
+
+						// Number with its unit, next to a slider (Styles'
+						// custom value): the slider on the left, by CSS only,
+						// so the markup and the keyboard order (number, then
+						// slider) stay.
+						.ba-unit-field {
+							display: flex;
+							flex-direction: row-reverse;
+							align-items: center;
+							gap: 8px;
+
+							.ba-unit-field-input {
+								flex-shrink: 0;
+								width: 80px;
+							}
+
+							.ba-unit-field-range {
+								flex: 1;
+							}
+						}
+
+						.add-property {
+							display: block;
+							margin-top: 0.5rem;
+						}
+
+						.ba-add-property-button {
+							width: 100%;
+							justify-content: center;
+						}
+					}
+				}
+			}
+
+			.keyframes-footer {
+				display: flex;
+				justify-content: end;
+			}
+		}
+	}
+
+	.block-animate-onload {
+
+		.keyframes-subpanel {
+
+			.start-from-keyframe {
+
+				.keyframe-subpanel-content {
+					padding-top: 0;
+
+					.ui-fields {
+						padding-top: 0;
+					}
+				}
+			}
+		}
+	}
+}

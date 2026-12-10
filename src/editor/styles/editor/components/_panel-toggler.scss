@@ -1,0 +1,227 @@
+.block-animator {
+
+	// Every toggler is white ("New animation" included); the open
+	// animation's is light grey with black content (below).
+	.panel-toggler {
+		padding: 0.5rem 0;
+		background: #fff;
+
+		.new-animation-panel & {
+			padding: 0.5rem !important;
+		}
+
+		&:hover {
+			text-decoration: none;
+		}
+
+		.confirm-msg {
+			background: #f1f1f1;
+			display: flex;
+			justify-content: space-between;
+			margin: 0 0.5rem;
+			padding: 0;
+		}
+
+		.panel-toggler-header {
+			display: flex;
+			align-items: center;
+		}
+
+		.controller-event {
+			padding: 0.5rem;
+		}
+
+		.components-button {
+			min-width: 1.5rem;
+
+			&.components-panel-body-title {
+				color: #777;
+				width: calc(100% - 0.5rem);
+				display: flex;
+				justify-content: space-between;
+				white-space: nowrap;
+
+				&:hover {
+					text-decoration: none;
+				}
+
+				span {
+					margin-right: 2rem;
+				}
+
+				strong {
+					font-weight: 500;
+					font-size: 13px;
+					text-align: left;
+					width: 11rem;
+				}
+			}
+
+			&:hover {
+				text-decoration: underline;
+				color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+			}
+
+			&.delete {
+				color: #de3163;
+			}
+		}
+	}
+
+	.animation-panel,
+	.new-animation-panel {
+
+		&.is-selected {
+
+			.components-panel-body-title {
+				color: #444;
+
+				&:hover {
+					color: var(--wp-components-color-accent, var(--wp-admin-theme-color, #3858e9));
+				}
+			}
+		}
+	}
+
+	// The open animation's header, and the open "New Animation" panel's:
+	// #f9f9f9, as the open panel's content (user, 2026-11-12).
+	.animation-panel.is-selected > .panel-toggler,
+	.new-animation-panel.is-selected > .panel-toggler {
+		background: #f9f9f9;
+
+		.panel-toggler-header .components-button {
+
+			&,
+			&.components-panel-body-title,
+			&:hover,
+			&.components-panel-body-title:hover {
+				color: #000;
+			}
+
+			svg {
+				fill: currentcolor;
+			}
+		}
+	}
+
+	// "Paste animation": the question, then Replace / Cancel.
+	.confirm-paste {
+		flex-wrap: wrap;
+
+		p {
+			width: 100%;
+			margin: 0.5rem 0.5rem 0;
+		}
+	}
+
+	// An open panel's content (an animation, "New Animation").
+	.panel-toggler-target {
+		display: none;
+		background: #f9f9f9;
+	}
+
+	// The trigger label next to the name ("onclick"): regular weight.
+	.toggle-animation-panel .trigger-tag {
+		font-weight: 400;
+	}
+
+	.float-menu {
+		position: relative;
+
+		.float-menu-more {
+			min-width: 1rem;
+			padding: 0;
+
+			svg {
+				right: unset;
+			}
+		}
+	}
+}
+
+// "Copy animation", "Paste animation", "Save as preset…", "Rename…" and
+// "Change trigger…" (0.6.7) in the ⋮ menu
+// (user, 2026-11-01): the default text colour, WordPress blue on hover
+// and keyboard focus; Delete stays red (WordPress' destructive item). The
+// menu is a popover, outside the sidebar. `:focus-visible`, not `:focus`:
+// WordPress focuses the first item when the menu opens, also with a mouse.
+// WordPress 7.2 and later fill the item under the mouse or the keyboard
+// focus themselves (brand blue, light text, `!important`), as in every menu
+// of the editor: that highlight wins there, on purpose (1.0.3).
+.components-menu-item__button.float-menu-copy,
+.components-menu-item__button.float-menu-paste,
+.components-menu-item__button.float-menu-save-preset,
+.components-menu-item__button.float-menu-rename,
+.components-menu-item__button.float-menu-change-trigger {
+	color: #1e1e1e;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+// The menu's icons are outline Tabler icons (`fill="none"`,
+// `stroke="currentColor"`; 0.6.5). WordPress' button styles fill every icon
+// in a menu item, which turns them into solid shapes: their fill is turned
+// off here, for every item of the menu.
+.float-menu-copy,
+.float-menu-paste,
+.float-menu-save-preset,
+.float-menu-rename,
+.float-menu-change-trigger,
+.float-menu-delete {
+
+	&.components-menu-item__button svg {
+		fill: none;
+	}
+}
+
+// "Add property" (0.6.12): the same outline icons; WordPress' button
+// styles would fill them.
+.ba-add-property-menu .components-menu-item__button svg {
+	fill: none;
+}
+
+// Rename… and Change trigger… dialogs (0.6.7).
+.rename-animation-modal,
+.change-trigger-modal {
+
+	.modal-actions {
+		margin-top: 16px;
+	}
+}
+
+.change-trigger-choices {
+	margin: 12px 0;
+	padding: 0;
+	border: 0;
+
+	.change-trigger-choice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 12px;
+		padding: 4px 0;
+
+		label {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		&.is-disabled label {
+			color: #757575;
+		}
+	}
+
+	.change-trigger-reason {
+		color: #757575;
+		font-size: 12px;
+	}
+}
+
+.change-trigger-effects ul {
+	margin: 4px 0 0 1.2em;
+	list-style: disc;
+}

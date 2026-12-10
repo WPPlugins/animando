@@ -1,0 +1,42 @@
+.block-animator {
+
+	.animator-toggler {
+		padding: 1rem;
+
+		// Playback toggle: the state ("Playing"), and on hover or keyboard
+		// focus the action a click does ("Pause").
+		.playback-toggle {
+
+			.playback-action {
+				display: none;
+			}
+
+			&:hover,
+			&:focus-visible {
+
+				.playback-state {
+					display: none;
+				}
+
+				.playback-action {
+					display: inline;
+				}
+			}
+		}
+
+		.two-cols {
+			justify-content: space-between;
+
+			> * {
+				width: fit-content;
+			}
+		}
+	}
+}
+
+// Notices above the animations: another plugin's animation on the block
+// (B22), Block Animator disabled in Settings.
+.block-animator .other-animation-notice,
+.interface-complementary-area .disabled-notice {
+	margin: 0.5rem 1rem;
+}

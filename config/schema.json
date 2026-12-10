@@ -1,0 +1,111 @@
+{
+	"devices": {
+		"desktop": { "min": 1025 },
+		"tablet": { "min": 768, "max": 1024.98 },
+		"mobile": { "max": 767.98 }
+	},
+	"transformPerspective": 800,
+	"nonRootTags": ["STYLE", "SCRIPT", "LINK", "META", "NOSCRIPT", "TEMPLATE"],
+	"limitsAtUse": { "factor": 10, "maxSeconds": 60 },
+	"properties": {
+		"x": {
+			"group": "position",
+			"default": { "value": 0, "unit": "%" },
+			"units": ["%", "px", "vw"],
+			"min": -200,
+			"max": 200,
+			"step": 1,
+			"pxLimit": 20000,
+			"kind": "transform",
+			"css": "translateX"
+		},
+		"y": {
+			"group": "position",
+			"default": { "value": 0, "unit": "%" },
+			"units": ["%", "px", "vh"],
+			"min": -200,
+			"max": 200,
+			"step": 1,
+			"pxLimit": 20000,
+			"kind": "transform",
+			"css": "translateY"
+		},
+		"rotation": {
+			"group": "rotate",
+			"default": { "value": 0, "unit": "deg" },
+			"units": ["deg"],
+			"min": -360,
+			"max": 360,
+			"step": 1,
+			"kind": "transform",
+			"css": "rotate"
+		},
+		"rotationY": {
+			"group": "rotate",
+			"default": { "value": 0, "unit": "deg" },
+			"units": ["deg"],
+			"min": -360,
+			"max": 360,
+			"step": 1,
+			"kind": "transform",
+			"css": "rotateY"
+		},
+		"rotationX": {
+			"group": "rotate",
+			"default": { "value": 0, "unit": "deg" },
+			"units": ["deg"],
+			"min": -360,
+			"max": 360,
+			"step": 1,
+			"kind": "transform",
+			"css": "rotateX"
+		},
+		"scale": {
+			"group": "scale",
+			"default": { "value": 1, "unit": "" },
+			"units": [""],
+			"min": 0,
+			"max": 10,
+			"step": 0.1,
+			"kind": "transform",
+			"css": "scale"
+		},
+		"opacity": {
+			"group": "opacity",
+			"default": { "value": 1, "unit": "" },
+			"units": [""],
+			"min": 0,
+			"max": 1,
+			"step": 0.1,
+			"kind": "style",
+			"css": "opacity"
+		},
+		"blur": {
+			"group": "effects",
+			"default": { "value": 0, "unit": "px" },
+			"units": ["px"],
+			"min": 0,
+			"max": 20,
+			"step": 1,
+			"kind": "filter",
+			"css": "blur"
+		}
+	},
+	"triggers": {
+		"load": {
+			"maxPerBlock": 1,
+			"allowPreviousStart": false,
+			"defaults": { "onView": false }
+		},
+		"click": {
+			"maxPerBlock": null,
+			"allowPreviousStart": true,
+			"defaults": { "target": "", "once": false }
+		},
+		"hover": {
+			"maxPerBlock": null,
+			"allowPreviousStart": true,
+			"defaults": { "target": "", "once": false, "whileOver": false }
+		}
+	}
+}

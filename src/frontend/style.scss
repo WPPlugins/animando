@@ -1,0 +1,78 @@
+.wp-block-cover {
+
+	p,
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+
+		// `ba-editor-block`: the same block in the editor canvas (canvasPreview.js).
+		&.block-animate--this,
+		&.ba-editor-block {
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}
+}
+
+// Starting styles (inline, printed by PHP with the class `ba-has-start`) only
+// make sense when the animation will play. Cancel them — the block then
+// stays where the Gutenberg layout puts it — when:
+// - the visitor prefers reduced motion (the player is off: motion.js), or
+// - the runtime is not running: `html.ba-js` is set by an inline <head>
+//   script and removed again if the runtime never starts (assets.php).
+// Also on the devices that are off ("Play animations on"): PHP prints that
+// rule only then, with these declarations (block_animator_device_css()).
+@mixin ba-cancel-start {
+	transform: none !important;
+	opacity: 1 !important;
+	filter: none !important; // also removes a filter of the block's own (rare)
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.ba-has-start {
+
+		@include ba-cancel-start;
+	}
+}
+
+html:not(.ba-js) .ba-has-start {
+
+	@include ba-cancel-start;
+}
+
+// "Prevent scrollbars caused by animations" (includes/render.php): blocks
+// animated from outside the screen must not widen the page. `clip` (not
+// `hidden`) creates no scroll container, so `position: sticky` keeps working.
+// Only the x axis: clipping y would cut content overlapping the next section.
+.ba-clip-x {
+	overflow-x: clip;
+}
+
+// On `<body>` alone the clip goes to the viewport as `hidden`, which scripts
+// and anchor links can still scroll sideways toward a block sliding in from
+// the side (F-7b, 0.6.11). Clipped on `<html>` too, html's value goes to the
+// viewport and the body keeps its own clip. `ba-clip-root` is set by the
+// runtime (clip.js), for *Whole page* and a theme's own body clip, and only
+// while the body isn't locked (B35: a modal's `body { overflow: hidden }`
+// must reach the viewport).
+body.ba-clip-page:has([data-block-animator]) {
+	overflow-x: clip;
+}
+
+html.ba-clip-root {
+	overflow-x: clip;
+}
+
+// While a block's own animation runs (0.6.7): the browser may prepare a
+// layer for what moves and fades, and lets it go when the animation ends
+// (player.js adds and removes `ba-animating-current`). Never on blocks at
+// rest: a lasting `will-change` keeps memory and a stacking context.
+.ba-animating-current {
+	will-change: transform, opacity;
+}

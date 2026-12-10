@@ -1,0 +1,50 @@
+.block-animator {
+
+	.new-animation-panel {
+		border-top: solid 1px #ccc;
+
+		&:has(.d-block) {
+			border-color: #555;
+		}
+
+		.panel-toggler {
+			padding: 0.5rem !important;
+		}
+
+		.new-animation-panel-toggler {
+
+			&.new-animation-panel-toggler {
+				width: 100%;
+			}
+		}
+
+		.create-new-animation {
+			width: 100%;
+			justify-content: center;
+		}
+
+		// Paste the copied animation (0.6.4); disabled with the reason.
+		// "— or —" between Create and Paste (the dashes are aria-hidden).
+		.paste-or {
+			margin: 0 0 0.5rem;
+			color: #707070;
+			text-align: center;
+		}
+
+		// Directly below Create, in the same section (the fields' own
+		// 0.5rem apart).
+		.paste-animation {
+
+			.paste-animation-button {
+				width: 100%;
+				justify-content: center;
+			}
+
+			.paste-animation-reason {
+				margin: 0.5rem 0 0;
+				color: #757575;
+				font-size: 12px;
+			}
+		}
+	}
+}

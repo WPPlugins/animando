@@ -1,0 +1,1525 @@
+# Copyright (C) 2026 Pedro
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Animando – The Block Animator 1.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animando\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T11:24:27+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: animando\n"
+
+#. Plugin Name of the plugin
+#: animando.php
+msgid "Animando – The Block Animator"
+msgstr ""
+
+#. Description of the plugin
+#: animando.php
+msgid "Animate blocks in the block editor: presets or your own keyframes, on load, view, click or hover."
+msgstr ""
+
+#. Author of the plugin
+#: animando.php
+msgid "Pedro"
+msgstr ""
+
+#: includes/blocks.php:83
+msgid "Click off by default: inferred from the block’s own scripts, not tested."
+msgstr ""
+
+#: includes/blocks.php:90
+msgid "Click is off: the block takes clicks itself."
+msgstr ""
+
+#: includes/blocks.php:91
+msgid "Hover is off: the block reacts to the pointer itself."
+msgstr ""
+
+#: includes/blocks.php:92
+msgid "Click and Hover are off: the block reacts to clicks and to the pointer itself."
+msgstr ""
+
+#: includes/cleanup.php:505
+msgid "This post has no animations to remove."
+msgstr ""
+
+#. translators: 1: plugin name, 2: version.
+#: includes/config.php:197
+#, php-format
+msgid "Tested with %1$s %2$s"
+msgstr ""
+
+#. translators: 1: "Tested with <plugin> <version>", 2: the installed version.
+#: includes/config.php:201
+#, php-format
+msgid "%1$s; you have %2$s"
+msgstr ""
+
+#. translators: 1: plugin name, e.g. "Kadence Blocks"; 2: number of blocks.
+#: includes/new-blocks.php:183
+#, php-format
+msgid "%1$s has %2$d compatible block that is off."
+msgid_plural "%1$s has %2$d compatible blocks that are off."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/new-blocks.php:195
+msgid "Turn it on"
+msgid_plural "Turn them on"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/new-blocks.php:196
+msgid "Keep it off"
+msgid_plural "Keep them off"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/new-blocks.php:230
+#: includes/settings.php:497
+msgid "You are not allowed to do this."
+msgstr ""
+
+#. translators: %1$s: page builder name(s), e.g. "Elementor" or "Elementor and Divi".
+#: includes/page-builders.php:59
+#, php-format
+msgid "%1$s is active. Animando animates blocks made in the block editor, not page-builder widgets. Posts and pages written in the block editor animate as usual. A page built with %1$s is made of its own widgets, so there’s nothing for Animando to animate there. With a classic or page-builder theme, choose “Whole page” under “Prevent scrollbars caused by animations”."
+msgid_plural "%1$s are active. Animando animates blocks made in the block editor, not page-builder widgets. Posts and pages written in the block editor animate as usual. A page built with %1$s is made of its own widgets, so there’s nothing for Animando to animate there. With a classic or page-builder theme, choose “Whole page” under “Prevent scrollbars caused by animations”."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/page-builders.php:84
+msgid "Read the FAQ"
+msgstr ""
+
+#: includes/page-builders.php:84
+#: build/admin.js:24
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/presets.php:318
+#: includes/presets.php:360
+msgid "Give the preset a name."
+msgstr ""
+
+#: includes/presets.php:321
+msgid "This animation has no keyframes to save."
+msgstr ""
+
+#: includes/presets.php:324
+#: includes/presets.php:363
+msgid "A preset with this name already exists."
+msgstr ""
+
+#. translators: %d: the most presets a site keeps.
+#: includes/presets.php:330
+#, php-format
+msgid "This site already has %d saved presets: delete one in Settings › Animando first."
+msgstr ""
+
+#: includes/presets.php:357
+#: includes/presets.php:408
+msgid "This preset no longer exists."
+msgstr ""
+
+#: includes/presets.php:412
+msgid "At least one preset must stay visible: show another preset first."
+msgstr ""
+
+#: includes/presets.php:601
+msgid "At least one preset must stay visible."
+msgstr ""
+
+#: includes/settings.php:183
+msgid "Settings not saved: the list of blocks could not be read. Reload the page and try again."
+msgstr ""
+
+#. translators: %d: the PHP setting max_input_vars.
+#: includes/settings.php:194
+#, php-format
+msgid "Settings not saved: the server received only part of the form. PHP accepts %d fields per request (max_input_vars) and this page has more. Allow fewer blocks, or ask your host to raise max_input_vars."
+msgstr ""
+
+#: includes/settings.php:207
+#: includes/settings.php:208
+#: build/editor.js:27
+msgid "Animando"
+msgstr ""
+
+#: includes/settings.php:229
+msgid "Settings"
+msgstr ""
+
+#: includes/settings.php:510
+msgid "Animando settings were reset to defaults."
+msgstr ""
+
+#: renders/settings-page.php:21
+msgid "Active blocks"
+msgstr ""
+
+#: renders/settings-page.php:22
+msgid "Tested blocks"
+msgstr ""
+
+#: renders/settings-page.php:23
+#: renders/settings-page.php:32
+msgid "Not tested"
+msgstr ""
+
+#: renders/settings-page.php:24
+#: renders/settings-page.php:31
+msgid "Incompatible"
+msgstr ""
+
+#: renders/settings-page.php:28
+msgid "Compatible"
+msgstr ""
+
+#: renders/settings-page.php:29
+msgid "Compatible, see the tip"
+msgstr ""
+
+#: renders/settings-page.php:30
+msgid "Limited"
+msgstr ""
+
+#: renders/settings-page.php:59
+msgid "Load"
+msgstr ""
+
+#: renders/settings-page.php:60
+msgid "Click"
+msgstr ""
+
+#: renders/settings-page.php:61
+msgid "Hover"
+msgstr ""
+
+#: renders/settings-page.php:103
+msgid "Compatibility note"
+msgstr ""
+
+#: renders/settings-page.php:115
+#: renders/settings-page.php:414
+msgid "Triggers"
+msgstr ""
+
+#. translators: %s: block title.
+#: renders/settings-page.php:117
+#, php-format
+msgid "Triggers for %s"
+msgstr ""
+
+#. translators: 1: block title, 2: trigger (Load, Click, Hover).
+#: renders/settings-page.php:125
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: renders/settings-page.php:141
+msgid "General"
+msgstr ""
+
+#: renders/settings-page.php:142
+msgid "Blocks"
+msgstr ""
+
+#: renders/settings-page.php:143
+#: renders/settings-page.php:459
+#: build/admin.js:13
+#: build/editor.js:7
+#: build/editor.js:22
+msgid "Presets"
+msgstr ""
+
+#: renders/settings-page.php:144
+msgid "Advanced"
+msgstr ""
+
+#: renders/settings-page.php:153
+msgid "Animando Settings"
+msgstr ""
+
+#: renders/settings-page.php:157
+msgid "Animando settings"
+msgstr ""
+
+#: renders/settings-page.php:181
+msgid "Disable Animando"
+msgstr ""
+
+#: renders/settings-page.php:190
+msgid "Turn off all animations on the site"
+msgstr ""
+
+#: renders/settings-page.php:192
+msgid "Animations and settings are kept; uncheck to turn them back on."
+msgstr ""
+
+#: renders/settings-page.php:199
+msgid "Content area (recommended)"
+msgstr ""
+
+#: renders/settings-page.php:200
+msgid "Hides what sticks out sideways of the post content or template part that contains animated blocks. Block themes only."
+msgstr ""
+
+#: renders/settings-page.php:203
+msgid "Whole page"
+msgstr ""
+
+#: renders/settings-page.php:204
+msgid "Hides what sticks out sideways of the page, on pages with animated blocks. Use it with classic themes (they show the content of posts and pages made in the block editor too, but have no block content area to clip), or when \"Content area\" is not enough."
+msgstr ""
+
+#: renders/settings-page.php:207
+#: renders/settings-page.php:220
+msgid "Off"
+msgstr ""
+
+#: renders/settings-page.php:208
+msgid "Blocks animated from outside the screen may add a horizontal scrollbar."
+msgstr ""
+
+#: renders/settings-page.php:216
+msgid "Play on tap (default)"
+msgstr ""
+
+#: renders/settings-page.php:217
+msgid "A tap plays the hover animation, unless the block also has a click animation: then the tap plays only the click."
+msgstr ""
+
+#: renders/settings-page.php:221
+msgid "Hover animations never play on touch screens. Load and click animations are unaffected."
+msgstr ""
+
+#: renders/settings-page.php:229
+msgid "Let it finish (default)"
+msgstr ""
+
+#: renders/settings-page.php:230
+msgid "The running animation completes and the new one is ignored, not queued. Exceptions: a load animation always plays, a click or hover stops a repeating load animation, and a click stops a hover animation."
+msgstr ""
+
+#: renders/settings-page.php:233
+msgid "Start immediately"
+msgstr ""
+
+#: renders/settings-page.php:234
+msgid "The running animation stops and the new one starts from its own starting point, so the block can jump. The same animation triggered again is still ignored while it runs."
+msgstr ""
+
+#: renders/settings-page.php:241
+#: renders/settings-page.php:244
+msgid "When a new animation triggers while one runs"
+msgstr ""
+
+#. translators: %d: screen width in pixels.
+#: renders/settings-page.php:265
+#, php-format
+msgid "Desktop (%d px and wider)"
+msgstr ""
+
+#. translators: 1: smallest screen width in pixels, 2: largest.
+#: renders/settings-page.php:270
+#, php-format
+msgid "Tablet (%1$d to %2$d px)"
+msgstr ""
+
+#. translators: %d: screen width in pixels.
+#: renders/settings-page.php:276
+#, php-format
+msgid "Mobile (up to %d px)"
+msgstr ""
+
+#: renders/settings-page.php:284
+#: renders/settings-page.php:287
+msgid "Play animations on"
+msgstr ""
+
+#: renders/settings-page.php:300
+msgid "By screen width, not by device: a large tablet held sideways counts as Desktop, and the setting follows when a device is rotated. On a device that is off, blocks stay in their normal position. The editor and Preview are not affected."
+msgstr ""
+
+#: renders/settings-page.php:302
+msgid "No device is selected: no animation plays on the site, and its script is not loaded."
+msgstr ""
+
+#: renders/settings-page.php:310
+#: renders/settings-page.php:313
+msgid "Hover animations on touch screens"
+msgstr ""
+
+#: renders/settings-page.php:325
+msgid "“Repeat while the pointer is over the block” plays one cycle per tap."
+msgstr ""
+
+#: renders/settings-page.php:326
+msgid "With Mobile off under “Play animations on”, this has no effect on phones."
+msgstr ""
+
+#: renders/settings-page.php:333
+#: renders/settings-page.php:336
+msgid "Prevent scrollbars caused by animations"
+msgstr ""
+
+#: renders/settings-page.php:369
+msgid "Animatable Block Types"
+msgstr ""
+
+#: renders/settings-page.php:382
+msgid "Find a block"
+msgstr ""
+
+#: renders/settings-page.php:383
+msgid "e.g. flip, core/, themeisle"
+msgstr ""
+
+#: renders/settings-page.php:398
+msgid "Not tested: if it misbehaves, wrap it in a Group and animate the Group."
+msgstr ""
+
+#: renders/settings-page.php:403
+msgid "Status"
+msgstr ""
+
+#. translators: %s: group name (Enabled, Tested, …).
+#: renders/settings-page.php:410
+#, php-format
+msgid "Select all shown blocks in %s"
+msgstr ""
+
+#: renders/settings-page.php:412
+msgid "Block"
+msgstr ""
+
+#: renders/settings-page.php:426
+msgid "No block matches."
+msgstr ""
+
+#: renders/settings-page.php:430
+msgid "On first use, the plugin uses its built-in defaults."
+msgstr ""
+
+#: renders/settings-page.php:432
+msgid "Load / Click / Hover (shown after saving): the triggers the editor offers for each block type. Blocks that react to clicks or hovers themselves (accordions, tabs, flip cards) start without them. Animations on a trigger you turn off are kept, but do not play on the site."
+msgstr ""
+
+#: renders/settings-page.php:445
+msgid "Allow blocks marked incompatible (advanced)"
+msgstr ""
+
+#: renders/settings-page.php:448
+msgid "Incompatible blocks were tested and break with Animando (see the note next to each). Enable them only if you know the limitation does not affect your site. Save to unlock them."
+msgstr ""
+
+#: renders/settings-page.php:461
+msgid "Save a preset from an animation’s Keyframes tab in the editor (⋮ › Save as preset…). Hidden presets leave the editor’s list, but keep playing in the animations that use them. Changes are saved at once."
+msgstr ""
+
+#: renders/settings-page.php:464
+#: renders/settings-page.php:478
+msgid "Loading…"
+msgstr ""
+
+#: renders/settings-page.php:472
+#: build/admin.js:27
+msgid "Remove all animations"
+msgstr ""
+
+#: renders/settings-page.php:475
+msgid "Removes every animation from the site’s posts, pages, patterns and templates, and the classes Animando added to their blocks. Nothing else in the content changes. Each changed post is saved as a new revision, so you can restore it. Settings and saved presets are kept. On large sites, the WP-CLI command wp animando cleanup does the same."
+msgstr ""
+
+#: renders/settings-page.php:484
+msgid "Uninstall"
+msgstr ""
+
+#: renders/settings-page.php:495
+msgid "Delete all animation data when the plugin is uninstalled"
+msgstr ""
+
+#: renders/settings-page.php:499
+msgid "When you delete the plugin, everything it saved is removed: the animations in your content (as with “Remove all animations”), the settings and the saved presets. Off, nothing is removed, and reinstalling the plugin finds everything as it was. Uninstalling runs in one request: on very large sites, remove the animations first with the button above or with WP-CLI."
+msgstr ""
+
+#: renders/settings-page.php:508
+msgid "Reset"
+msgstr ""
+
+#: renders/settings-page.php:511
+msgid "This will remove your saved settings (general options, allowed blocks, triggers, hidden presets, the uninstall option) and revert to the plugin defaults. Your saved presets are kept."
+msgstr ""
+
+#: renders/settings-page.php:518
+msgid "Reset to defaults"
+msgstr ""
+
+#: renders/settings-page.php:523
+msgid "Reset Animando settings to defaults?"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Fade in"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Fade in Up"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Fade in Down"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Fade in Left"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Fade in Right"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Zoom In"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Zoom Out"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Slide In Up"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Slide In Down"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Slide In Left"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Slide In Right"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Flip X"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Flip Y"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Bounce In"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Rotate In"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Spin"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Pulse"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Shake"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:5
+#: build/editor.js:6
+msgid "Bounce"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Entrance"
+msgstr ""
+
+#: build/admin.js:1
+#: build/editor.js:6
+msgid "Attention"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Dismiss this notice."
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:2
+#, js-format
+msgid "Show “%s”"
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:3
+#, js-format
+msgid "Hide “%s”"
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:4
+#, js-format
+msgid "Select “%s”"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Saved preset"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Built-in preset"
+msgstr ""
+
+#: build/admin.js:4
+#: build/editor.js:7
+msgid "Hidden"
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:5
+#, js-format
+msgid "New name for “%s”"
+msgstr ""
+
+#: build/admin.js:5
+msgid "Save"
+msgstr ""
+
+#: build/admin.js:5
+#: build/editor.js:22
+#: build/editor.js:23
+#: build/editor.js:24
+msgid "Cancel"
+msgstr ""
+
+#: build/admin.js:5
+#: build/admin.js:13
+msgid "Actions"
+msgstr ""
+
+#: build/admin.js:5
+#: build/admin.js:10
+msgid "Show"
+msgstr ""
+
+#: build/admin.js:5
+#: build/admin.js:10
+msgid "Hide"
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:6
+#, js-format
+msgid "Rename “%s”"
+msgstr ""
+
+#: build/admin.js:6
+#: build/editor.js:22
+msgid "Rename"
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:7
+#, js-format
+msgid "Delete “%s”"
+msgstr ""
+
+#: build/admin.js:7
+#: build/admin.js:10
+#: build/editor.js:18
+#: build/editor.js:25
+msgid "Delete"
+msgstr ""
+
+#: build/admin.js:7
+msgid "The change couldn’t be saved."
+msgstr ""
+
+#. translators: %s: preset name.
+#: build/admin.js:8
+#, js-format
+msgid "Delete “%s”? Animations that use this preset keep playing as they are, and become keyframe animations the next time their page is edited."
+msgstr ""
+
+#. translators: %d: number of presets.
+#: build/admin.js:9
+#, js-format
+msgid "Delete %d preset? Animations that use these presets keep playing as they are, and become keyframe animations the next time their page is edited."
+msgid_plural "Delete %d presets? Animations that use these presets keep playing as they are, and become keyframe animations the next time their page is edited."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:9
+msgid "Preset deleted."
+msgstr ""
+
+#. translators: %d: number of presets.
+#: build/admin.js:10
+#, js-format
+msgid "%d preset deleted."
+msgid_plural "%d presets deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:10
+msgid "At least one preset must stay visible: leave one unselected."
+msgstr ""
+
+#: build/admin.js:10
+msgid "Select bulk action"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Bulk actions"
+msgstr ""
+
+#. translators: %d: number of presets.
+#: build/admin.js:11
+#, js-format
+msgid "Built-in presets can’t be deleted: %d skipped."
+msgid_plural "Built-in presets can’t be deleted: %d skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of presets.
+#: build/admin.js:12
+#, js-format
+msgid "%d preset hidden."
+msgid_plural "%d presets hidden."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of presets.
+#: build/admin.js:13
+#, js-format
+msgid "%d preset shown."
+msgid_plural "%d presets shown."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:13
+msgid "Apply"
+msgstr ""
+
+#: build/admin.js:13
+msgid "Select all"
+msgstr ""
+
+#: build/admin.js:13
+msgid "Type"
+msgstr ""
+
+#: build/admin.js:13
+#: build/editor.js:7
+msgid "Preset"
+msgstr ""
+
+#: build/admin.js:13
+msgid "No saved presets yet: save one from an animation’s Keyframes tab in the editor (⋮ › Save as preset…)."
+msgstr ""
+
+#. translators: %d: number of drafts.
+#: build/admin.js:14
+#, js-format
+msgid "%d draft"
+msgid_plural "%d drafts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of scheduled posts.
+#: build/admin.js:15
+#, js-format
+msgid "%d scheduled"
+msgid_plural "%d scheduled"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of private posts or pages.
+#: build/admin.js:16
+#, js-format
+msgid "%d private"
+msgid_plural "%d private"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts in the trash.
+#: build/admin.js:17
+#, js-format
+msgid "%d in the trash"
+msgid_plural "%d in the trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of published posts.
+#: build/admin.js:18
+#, js-format
+msgid "%d post"
+msgid_plural "%d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of patterns.
+#: build/admin.js:19
+#, js-format
+msgid "%d pattern"
+msgid_plural "%d patterns"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of templates.
+#: build/admin.js:20
+#, js-format
+msgid "%d template"
+msgid_plural "%d templates"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of template parts.
+#: build/admin.js:21
+#, js-format
+msgid "%d template part"
+msgid_plural "%d template parts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of other items (navigation menus, custom post types…).
+#: build/admin.js:22
+#, js-format
+msgid "%d other"
+msgid_plural "%d others"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a list of counts, e.g. "3 drafts, 2 templates".
+#: build/admin.js:23
+#, js-format
+msgid "Also: %s"
+msgstr ""
+
+#: build/admin.js:23
+#: build/admin.js:29
+msgid "(no title)"
+msgstr ""
+
+#. translators: %d: post id. <title /> is the post's title.
+#: build/admin.js:24
+#, js-format
+msgid "<title /> (#%d)"
+msgstr ""
+
+#: build/admin.js:24
+#: build/admin.js:25
+msgid "Animations"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Removed, saved as a new revision"
+msgstr ""
+
+#. translators: %s: post title.
+#: build/admin.js:25
+#, js-format
+msgid "Remove animations from “%s”"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Remove animations"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Published pages"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Page"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Title"
+msgstr ""
+
+#: build/admin.js:25
+msgid "The request failed. Try again."
+msgstr ""
+
+#: build/admin.js:25
+msgid "Find animations"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Remove all animations from the site’s content? Each changed post is saved as a new revision, so you can restore it."
+msgstr ""
+
+#. translators: 1: posts saved, 2: posts not saved.
+#: build/admin.js:26
+#, js-format
+msgid "Animations removed from %1$d posts; %2$d could not be saved (listed below)."
+msgid_plural "Animations removed from %1$d posts; %2$d could not be saved (listed below)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of posts.
+#: build/admin.js:27
+#, js-format
+msgid "Animations removed from %d post."
+msgid_plural "Animations removed from %d posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:27
+msgid "Searching…"
+msgstr ""
+
+#. translators: 1: posts done, 2: posts in all.
+#: build/admin.js:28
+#, js-format
+msgid "Removing… %1$d of %2$d"
+msgstr ""
+
+#: build/admin.js:28
+msgid "No animations in the content."
+msgstr ""
+
+#. translators: 1: number of posts, pages, patterns or templates, 2: number of blocks.
+#: build/admin.js:29
+#, js-format
+msgid "Found %1$d post with animations (animated blocks: %2$d)."
+msgid_plural "Found %1$d posts with animations (animated blocks: %2$d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: post title.
+#: build/admin.js:30
+#, js-format
+msgid "Remove the animations from “%s”? It is saved as a new revision, so you can restore it."
+msgstr ""
+
+#. translators: %s: post title.
+#: build/admin.js:31
+#, js-format
+msgid "Animations removed from “%s”."
+msgstr ""
+
+#. translators: %s: CSS class name, e.g. "my-button".
+#: build/editor.js:2
+#, js-format
+msgid "Animation copied, with its trigger element (.%s). Select another block to paste it."
+msgstr ""
+
+#: build/editor.js:2
+msgid "Animation copied. Select another block to paste it."
+msgstr ""
+
+#. translators: %s: name of the saved preset.
+#: build/editor.js:3
+#, js-format
+msgid "Preset “%s” saved. It’s in “My presets” in the Presets tab."
+msgstr ""
+
+#: build/editor.js:3
+msgid "A preset this block used was deleted. Its animation plays as before, and is now a keyframe animation."
+msgstr ""
+
+#: build/editor.js:3
+msgid "Pause the animations on the site"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Play the animations on the site"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Playing"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Paused"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Pause"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Play"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Leave empty to trigger the animation from this block. Or enter a class from another block's Advanced panel > Additional CSS Class(es)."
+msgstr ""
+
+#: build/editor.js:3
+msgid "Trigger element"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Not one class name: ignored, this block triggers the animation. Enter a single class, without spaces or commas."
+msgstr ""
+
+#: build/editor.js:3
+msgid "Repeated triggers of the same event won’t replay the animation."
+msgstr ""
+
+#: build/editor.js:3
+msgid "Play only once"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Replays only after another animation on this block has played."
+msgstr ""
+
+#: build/editor.js:3
+msgid "On Page Load"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Load options"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Animate on view"
+msgstr ""
+
+#: build/editor.js:3
+msgid "On Click"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Click options"
+msgstr ""
+
+#: build/editor.js:3
+msgid "On Mouse Hover"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Hover options"
+msgstr ""
+
+#: build/editor.js:3
+msgid "New Animation"
+msgstr ""
+
+#: build/editor.js:3
+#: build/editor.js:23
+msgid "Trigger"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Select trigger"
+msgstr ""
+
+#: build/editor.js:3
+#: build/editor.js:22
+msgid "Name"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Add name"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Create"
+msgstr ""
+
+#: build/editor.js:3
+msgid "or"
+msgstr ""
+
+#. translators: %s: trigger name, e.g. "On Mouse Hover".
+#: build/editor.js:4
+#: build/editor.js:23
+#, js-format
+msgid "%s is turned off for this block type."
+msgstr ""
+
+#: build/editor.js:4
+#: build/editor.js:23
+msgid "This block already has its Load animation."
+msgstr ""
+
+#. translators: 1: animation name, 2: trigger name, e.g. "On Page Load".
+#: build/editor.js:5
+#, js-format
+msgid "Paste “%1$s” (%2$s)"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Power1"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Power2"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Power3"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Power4"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Back"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Circular"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Elastic"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Exponential"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Sine"
+msgstr ""
+
+#: build/editor.js:5
+msgid "Out"
+msgstr ""
+
+#: build/editor.js:5
+msgid "In"
+msgstr ""
+
+#: build/editor.js:5
+msgid "In-Out"
+msgstr ""
+
+#. translators: 1: ease family (e.g. "Bounce"), 2: direction ("In", "Out", "In-Out").
+#: build/editor.js:6
+#, js-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: build/editor.js:6
+msgid "None"
+msgstr ""
+
+#. translators: %s: preset name, e.g. "Bounce In".
+#: build/editor.js:7
+#, js-format
+msgid "%s (retired)"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Select a preset"
+msgstr ""
+
+#: build/editor.js:7
+msgid "My presets"
+msgstr ""
+
+#: build/editor.js:7
+#: build/editor.js:18
+msgid "Duration"
+msgstr ""
+
+#: build/editor.js:7
+#: build/editor.js:18
+msgid "Delay"
+msgstr ""
+
+#: build/editor.js:7
+#: build/editor.js:18
+msgid "Easing"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Preset default"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Distance"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Unit"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Replace the keyframes in the Keyframes tab with this preset?"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Edit as keyframes"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Move X"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Move Y"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Rotate"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Rotate X (3D)"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Rotate Y (3D)"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Size"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Opacity"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Blur"
+msgstr ""
+
+#: build/editor.js:7
+msgid "Every property starts at its default. Add the ones the animation starts from."
+msgstr ""
+
+#: build/editor.js:7
+msgid "This keyframe sets nothing: the block passes through it. Add the properties it sets."
+msgstr ""
+
+#. translators: %s: a property, e.g. "Move X".
+#: build/editor.js:10
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#: build/editor.js:10
+msgid "Add property"
+msgstr ""
+
+#: build/editor.js:10
+msgid "Start from…"
+msgstr ""
+
+#: build/editor.js:10
+msgid "Last animation"
+msgstr ""
+
+#: build/editor.js:10
+msgid "animate on view"
+msgstr ""
+
+#. translators: %s: the Trigger element as typed, e.g. ".cta-button".
+#: build/editor.js:12
+#, js-format
+msgid "trigger %s"
+msgstr ""
+
+#: build/editor.js:12
+msgid "play once"
+msgstr ""
+
+#. translators: %s: number of repeats, e.g. "3".
+#: build/editor.js:14
+#, js-format
+msgid "%s×"
+msgstr ""
+
+#. translators: %s: number of repeats, e.g. "3×" or "∞".
+#: build/editor.js:16
+#, js-format
+msgid "%s back and forth"
+msgstr ""
+
+#. translators: %s: pause between repeats in seconds, e.g. "0.5".
+#: build/editor.js:18
+#, js-format
+msgid "pause %s s"
+msgstr ""
+
+#: build/editor.js:18
+msgid "while over"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Keyframe"
+msgstr ""
+
+#: build/editor.js:18
+#: build/editor.js:20
+msgid "seconds"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Duplicate"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Set starting point"
+msgstr ""
+
+#: build/editor.js:18
+msgid "Add Keyframe"
+msgstr ""
+
+#: build/editor.js:18
+msgid "No repeat"
+msgstr ""
+
+#. translators: %d: number of repeats.
+#: build/editor.js:20
+#, js-format
+msgid "%d ×"
+msgstr ""
+
+#: build/editor.js:20
+msgid "Endless (∞)"
+msgstr ""
+
+#: build/editor.js:20
+msgid "Repeat"
+msgstr ""
+
+#: build/editor.js:20
+msgid "Pause(s)"
+msgstr ""
+
+#: build/editor.js:20
+msgid "Repeat while the pointer is over the block"
+msgstr ""
+
+#: build/editor.js:20
+msgid "Endless: it stops when the pointer leaves, after the current cycle."
+msgstr ""
+
+#: build/editor.js:20
+msgid "When the pointer leaves, it stops after the current cycle."
+msgstr ""
+
+#: build/editor.js:20
+msgid "Back and forth"
+msgstr ""
+
+#. translators: %s: the other animations' names, in quotes.
+#: build/editor.js:21
+#, js-format
+msgid "Another animation of this block, %s, also plays on a click of the same element: one click starts both, and only one of them plays. Choose another trigger element or trigger for one of them."
+msgid_plural "Other animations of this block, %s, also play on a click of the same element: one click starts them all, and only one of them plays. Choose another trigger element or trigger for them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the other animations' names, in quotes.
+#: build/editor.js:22
+#, js-format
+msgid "Another animation of this block, %s, also plays on hover of the same element: the pointer starts both, and only one of them plays. Choose another trigger element or trigger for one of them."
+msgid_plural "Other animations of this block, %s, also play on hover of the same element: the pointer starts them all, and only one of them plays. Choose another trigger element or trigger for them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/editor.js:22
+msgid "This block has its own clickable parts (toggles, tabs or form fields): clicking them also plays this animation."
+msgstr ""
+
+#: build/editor.js:22
+msgid "● Plays on the site"
+msgstr ""
+
+#: build/editor.js:22
+msgid "Keyframes"
+msgstr ""
+
+#: build/editor.js:22
+msgid "Use this one"
+msgstr ""
+
+#: build/editor.js:22
+msgid "This animation isn’t playing on the site."
+msgstr ""
+
+#: build/editor.js:22
+msgid "Save as preset"
+msgstr ""
+
+#: build/editor.js:22
+msgid "The preset couldn’t be saved."
+msgstr ""
+
+#: build/editor.js:22
+msgid "Saves the Keyframes tab (starting point and keyframes) as a preset of this site, in “My presets”."
+msgstr ""
+
+#: build/editor.js:22
+msgid "Preset name"
+msgstr ""
+
+#: build/editor.js:22
+msgid "Save preset"
+msgstr ""
+
+#: build/editor.js:22
+msgid "Rename animation"
+msgstr ""
+
+#: build/editor.js:22
+msgid "Current trigger"
+msgstr ""
+
+#: build/editor.js:23
+msgid "“Start from previous animation” becomes the default start: nothing plays before a Load animation."
+msgstr ""
+
+#: build/editor.js:23
+msgid "∞ (endless) becomes 10 repeats: this trigger can’t repeat endlessly."
+msgstr ""
+
+#: build/editor.js:23
+msgid "Change trigger"
+msgstr ""
+
+#: build/editor.js:23
+msgid "The name and the motion stay; the trigger options start at the new trigger’s defaults."
+msgstr ""
+
+#: build/editor.js:23
+msgid "This also changes:"
+msgstr ""
+
+#: build/editor.js:23
+msgid "off"
+msgstr ""
+
+#: build/editor.js:23
+msgid "Delete animation"
+msgstr ""
+
+#. translators: %s: name of the copied animation.
+#: build/editor.js:24
+#, js-format
+msgid "Replace this animation’s motion with “%s”?"
+msgstr ""
+
+#: build/editor.js:24
+msgid "Replace"
+msgstr ""
+
+#. translators: %s: trigger name, e.g. "On Mouse Hover".
+#: build/editor.js:25
+#, js-format
+msgid "%s is turned off for this block type (Settings › Animando). This animation is kept, but does not play on the site."
+msgstr ""
+
+#: build/editor.js:25
+msgid "Stop"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Preview"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Select a preset first"
+msgstr ""
+
+#: build/editor.js:25
+msgid "More"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Copy animation"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Paste animation"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Save as preset…"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Rename…"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Change trigger…"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Enabled"
+msgstr ""
+
+#: build/editor.js:25
+msgid "Disabled"
+msgstr ""
+
+#. translators: 1: plugin name, e.g. "Otter Blocks"; 2: where to turn its animation off, e.g. "set it to None in the block's Animations panel".
+#: build/editor.js:26
+#, js-format
+msgid "This block also has an animation, probably from %1$s. It overrides Animando on this block: %2$s, or put the block in a Group and animate the Group."
+msgstr ""
+
+#. translators: 1: plugin name, e.g. "Otter Blocks"; 2: where to turn its animation off, e.g. "set it to None in the block's Animations panel".
+#: build/editor.js:27
+#, js-format
+msgid "This block also has an animation from %1$s. It overrides Animando on this block: %2$s, or put the block in a Group and animate the Group."
+msgstr ""
+
+#: build/editor.js:27
+msgid "This block also has an animation from another plugin (e.g. Otter \"Animations\", AOS). It overrides Animando on this block: remove one of them, or put the block in a Group and animate the Group."
+msgstr ""
+
+#: build/editor.js:27
+msgid "Animations are off for this block type. Turn them on in <a>Settings › Animando</a>."
+msgstr ""
+
+#: build/editor.js:27
+msgid "This block can't be animated. Select another one."
+msgstr ""
+
+#: build/editor.js:27
+msgid "Select a block to animate it."
+msgstr ""
+
+#: build/editor.js:27
+msgid "No block types can be animated. Activate some at Settings › Animando."
+msgstr ""
+
+#: build/editor.js:27
+msgid "Animando is disabled in Settings › Animando: animations are kept, but none plays on the site."
+msgstr ""

@@ -1,0 +1,224 @@
+{
+	"slug": "essential-blocks",
+	"name": "Essential Blocks",
+	"namespaces": [
+		"essential-blocks"
+	],
+	"testedVersion": "6.5.3",
+	"blockTriggers": {
+		"essential-blocks/accordion": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/accordion-item": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/advanced-navigation": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/advanced-tabs": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/advanced-video": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-checkbox-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-email-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-number-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-radio-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-select-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-text-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/form-textarea-field": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/google-map": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/image-comparison": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/image-gallery": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/image-hotspots": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/parallax-slider": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/popup": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/post-carousel": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/slider": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/tab": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/table-of-contents": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/toggle-content": [
+			"load",
+			"hover"
+		],
+		"essential-blocks/flipbox": [
+			"load"
+		],
+		"essential-blocks/interactive-promo": [
+			"load"
+		]
+	},
+	"jsOnlyBlocks": {
+		"essential-blocks/add-to-cart": "Add To Cart",
+		"essential-blocks/fluent-forms": "Fluent Forms",
+		"essential-blocks/form-checkbox-field": "Checkbox Field",
+		"essential-blocks/form-email-field": "Email Field",
+		"essential-blocks/form-number-field": "Number Field",
+		"essential-blocks/form-radio-field": "Radio Field",
+		"essential-blocks/form-select-field": "Select Field",
+		"essential-blocks/form-textarea-field": "Textarea Field",
+		"essential-blocks/price": "Price",
+		"essential-blocks/product-details": "Product Details",
+		"essential-blocks/product-images": "Product Images",
+		"essential-blocks/product-price": "Product Price",
+		"essential-blocks/product-rating": "Product Rating",
+		"essential-blocks/wpforms": "WPForms"
+	},
+	"otherAnimationBlockAttributes": [
+		"animationData.style"
+	],
+	"otherAnimationTurnOff": "set Select Animation to None in the Animation panel of the block’s Advanced tab",
+	"blockStatus": {
+		"essential-blocks/accordion": {"status": "compatible"},
+		"essential-blocks/accordion-item": {"status": "compatible"},
+		"essential-blocks/add-to-cart": {"status": "untested"},
+		"essential-blocks/advanced-heading": {"status": "compatible"},
+		"essential-blocks/advanced-image": {"status": "compatible"},
+		"essential-blocks/advanced-navigation": {"status": "untested"},
+		"essential-blocks/advanced-tabs": {"status": "compatible"},
+		"essential-blocks/advanced-video": {"status": "untested"},
+		"essential-blocks/breadcrumbs": {"status": "compatible"},
+		"essential-blocks/button": {"status": "compatible"},
+		"essential-blocks/call-to-action": {"status": "compatible"},
+		"essential-blocks/column": {"status": "untested"},
+		"essential-blocks/countdown": {"status": "compatible"},
+		"essential-blocks/dual-button": {"status": "compatible"},
+		"essential-blocks/facebook-feed": {"status": "untested"},
+		"essential-blocks/feature-list": {"status": "compatible"},
+		"essential-blocks/flex-container": {"status": "compatible"},
+		"essential-blocks/flipbox": {"status": "compatible"},
+		"essential-blocks/fluent-forms": {"status": "untested"},
+		"essential-blocks/form": {"status": "untested"},
+		"essential-blocks/form-checkbox-field": {"status": "untested"},
+		"essential-blocks/form-email-field": {"status": "untested"},
+		"essential-blocks/form-number-field": {"status": "untested"},
+		"essential-blocks/form-radio-field": {"status": "untested"},
+		"essential-blocks/form-select-field": {"status": "untested"},
+		"essential-blocks/form-text-field": {"status": "untested"},
+		"essential-blocks/form-textarea-field": {"status": "untested"},
+		"essential-blocks/google-map": {"status": "untested"},
+		"essential-blocks/icon": {"status": "compatible"},
+		"essential-blocks/image-comparison": {"status": "untested"},
+		"essential-blocks/image-gallery": {"status": "untested"},
+		"essential-blocks/image-hotspots": {"status": "untested"},
+		"essential-blocks/infobox": {"status": "compatible"},
+		"essential-blocks/instagram-feed": {"status": "compatible"},
+		"essential-blocks/interactive-promo": {"status": "compatible"},
+		"essential-blocks/lottie-animation": {"status": "untested"},
+		"essential-blocks/nft-gallery": {"status": "untested"},
+		"essential-blocks/notice": {"status": "compatible"},
+		"essential-blocks/number-counter": {"status": "compatible"},
+		"essential-blocks/openverse": {"status": "untested"},
+		"essential-blocks/parallax-slider": {"status": "compatible"},
+		"essential-blocks/popup": {"status": "compatible"},
+		"essential-blocks/post-carousel": {"status": "compatible"},
+		"essential-blocks/post-grid": {"status": "compatible"},
+		"essential-blocks/post-meta": {"status": "compatible"},
+		"essential-blocks/price": {"status": "untested"},
+		"essential-blocks/pricing-table": {"status": "compatible"},
+		"essential-blocks/pro-advanced-search": {"status": "untested"},
+		"essential-blocks/pro-animated-wrapper": {"status": "untested"},
+		"essential-blocks/pro-business-hours": {"status": "untested"},
+		"essential-blocks/pro-data-table": {"status": "untested"},
+		"essential-blocks/pro-fancy-chart": {"status": "untested"},
+		"essential-blocks/pro-form-country-field": {"status": "untested"},
+		"essential-blocks/pro-form-datetime-picker": {"status": "untested"},
+		"essential-blocks/pro-form-phone-field": {"status": "untested"},
+		"essential-blocks/pro-form-recaptcha": {"status": "untested"},
+		"essential-blocks/pro-loop-builder": {"status": "untested"},
+		"essential-blocks/pro-loop-pagination": {"status": "untested"},
+		"essential-blocks/pro-mega-menu": {"status": "untested"},
+		"essential-blocks/pro-multicolumn-pricing-table": {"status": "untested"},
+		"essential-blocks/pro-news-ticker": {"status": "untested"},
+		"essential-blocks/pro-off-canvas": {"status": "untested"},
+		"essential-blocks/pro-one-page-navigation": {"status": "untested"},
+		"essential-blocks/pro-post-template": {"status": "untested"},
+		"essential-blocks/pro-stacked-cards": {"status": "untested"},
+		"essential-blocks/pro-testimonial-slider": {"status": "untested"},
+		"essential-blocks/pro-timeline-slider": {"status": "untested"},
+		"essential-blocks/pro-woo-product-carousel": {"status": "untested"},
+		"essential-blocks/product-details": {"status": "untested"},
+		"essential-blocks/product-images": {"status": "untested"},
+		"essential-blocks/product-price": {"status": "untested"},
+		"essential-blocks/product-rating": {"status": "untested"},
+		"essential-blocks/progress-bar": {"status": "compatible"},
+		"essential-blocks/row": {"status": "untested"},
+		"essential-blocks/shape-divider": {"status": "compatible"},
+		"essential-blocks/slider": {"status": "untested"},
+		"essential-blocks/social": {"status": "compatible"},
+		"essential-blocks/social-share": {"status": "compatible"},
+		"essential-blocks/tab": {"status": "untested"},
+		"essential-blocks/table-of-contents": {"status": "untested"},
+		"essential-blocks/taxonomy": {"status": "compatible"},
+		"essential-blocks/team-member": {"status": "compatible"},
+		"essential-blocks/testimonial": {"status": "compatible"},
+		"essential-blocks/text": {"status": "untested"},
+		"essential-blocks/timeline": {"status": "compatible"},
+		"essential-blocks/toggle-content": {"status": "compatible"},
+		"essential-blocks/typing-text": {"status": "compatible"},
+		"essential-blocks/woo-product-grid": {"status": "untested"},
+		"essential-blocks/wpforms": {"status": "untested"},
+		"essential-blocks/wrapper": {"status": "compatible"}
+	}
+}
