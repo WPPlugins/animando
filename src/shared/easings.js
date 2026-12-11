@@ -90,7 +90,7 @@ const IN = {
  *
  * @param {number} [amplitude=1] Height of the swings (at least 1).
  * @param {number} [period=0.3]  Length of one swing, in progress.
- * @return {function(number): number} Ease out.
+ * @return {(progress: number) => number} Ease out.
  */
 function elasticOut(amplitude = 1, period = 0.3) {
 	const a = Math.max(1, amplitude);
@@ -163,7 +163,7 @@ export const parseEase = (name) => {
  * plays as GSAP did: `power1.out`.
  *
  * @param {string} name e.g. "power2.out", "back.out(2)", "none".
- * @return {function(number): number} Ease.
+ * @return {(progress: number) => number} Ease.
  */
 export const easeFunction = (name) => {
 	const { family, direction, params } =

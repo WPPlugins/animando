@@ -99,7 +99,10 @@ export default function BlockPanel({ clientId }) {
 					select(blockEditorStore).getBlockAttributes(clientId);
 				return {
 					blockAnimator: select(store).getBlockAnimator(clientId),
-					className: attributes?.className,
+					// Attributes are `unknown` in block-editor 20's types.
+					className: /** @type {string|undefined} */ (
+						attributes?.className
+					),
 					// A boolean: the whole attributes object would re-render
 					// the panel on every change of the block.
 					otherBlockAttribute:
@@ -107,7 +110,9 @@ export default function BlockPanel({ clientId }) {
 					// The integrated plugin whose animation it is (an object of
 					// the printed settings, so the same one each time), or null.
 					otherPlugin: findOtherAnimationPlugin({
-						className: attributes?.className,
+						className: /** @type {string|undefined} */ (
+							attributes?.className
+						),
 						attributes,
 					}),
 				};

@@ -25,7 +25,7 @@ import { getAllowedTriggers } from '../settings';
 import { targetClassName } from '../../shared/triggers';
 
 /**
- * Thunk action: @wordpress/data calls it with `{ select, dispatch, registry }`.
+ * Thunk action: `@wordpress/data` calls it with `{ select, dispatch, registry }`.
  *
  * @typedef {(api: Object) => any} Thunk
  */

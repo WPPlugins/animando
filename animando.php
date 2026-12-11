@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Animando – The Block Animator
  * Description:       Animate blocks in the block editor: presets or your own keyframes, on load, view, click or hover.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Pedro

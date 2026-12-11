@@ -796,7 +796,7 @@ You may add additional accurate notices of copyright ownership.
     defined by the Mozilla Public License, v. 2.0.
 
 ========================================================================
-motion-dom 14.6.0 (MIT)
+motion-dom 14.14.0 (MIT)
 ========================================================================
 
 The MIT License (MIT)
@@ -822,7 +822,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-motion-utils 14.6.0 (MIT)
+motion-utils 14.7.0 (MIT)
 ========================================================================
 
 The MIT License (MIT)
@@ -848,7 +848,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-react-icons 5.5.0 (MIT)
+react-icons 5.7.0 (MIT)
 ========================================================================
 
 Copyright 2018 kamijin_fanta <kamijin@live.jp>

@@ -8,11 +8,13 @@ import { store as blockEditorStore } from '@wordpress/block-editor';
  * render (not during it) and again when the block or its inner blocks
  * change; only while `enabled`.
  *
- * @param {string}                        clientId
- * @param {boolean}                       enabled
- * @param {function(Object, string): any} check    (block, clientId) → found (or
- *                                                 what was found);
- *                                                 defined once (module level).
+ * @param {string}                                   clientId
+ * @param {boolean}                                  enabled
+ * @param {(block: Object, clientId: string) => any} check    (block, clientId) →
+ *                                                            found (or what
+ *                                                            was found);
+ *                                                            defined once
+ *                                                            (module level).
  * @return {any} The check's result; false while not enabled.
  */
 export function useBlockCheck(clientId, enabled, check) {
