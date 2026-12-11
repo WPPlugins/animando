@@ -13,23 +13,31 @@ const editorCanvas = () =>
 	);
 
 /**
+ * CSS selector of a block's wrapper in the canvas. Only the wrapper:
+ * the List View's rows carry the same `data-block`, in the admin document
+ * (B40), and so may other editor UI.
+ *
+ * @param {string} clientId
+ * @return {string} Selector.
+ */
+export const blockSelector = (clientId) =>
+	`.block-editor-block-list__block[data-block="${clientId}"]`;
+
+/**
  * Find a block's wrapper element in the editor canvas.
  * Block themes / WP 7 render the canvas inside an iframe, so the admin
- * document alone may not contain it (bug B17).
+ * document alone may not contain it (bug B17); the canvas is searched first,
+ * then the admin document (a canvas without an iframe).
  *
  * @param {string} clientId
  * @return {HTMLElement|null} Block wrapper (`[data-block]`).
  */
 export const getBlockWrapper = (clientId) => {
-	const selector = `[data-block="${clientId}"]`;
-	const inMain = /** @type {HTMLElement|null} */ (
-		document.querySelector(selector)
-	);
-	if (inMain) return inMain;
-
+	const selector = blockSelector(clientId);
 	return (
 		/** @type {HTMLElement|null} */ (
-			editorCanvas()?.contentDocument?.querySelector(selector)
+			editorCanvas()?.contentDocument?.querySelector(selector) ||
+				document.querySelector(selector)
 		) || null
 	);
 };

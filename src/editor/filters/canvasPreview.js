@@ -8,7 +8,7 @@ import { isAllowedBlock } from '../settings';
 import { store } from '../store';
 import { resolveValues } from '../../shared/properties';
 import { toCssStyle } from '../../shared/units';
-import { setBlockStyle, measureCanvas } from '../helpers/canvas';
+import { blockSelector, setBlockStyle, measureCanvas } from '../helpers/canvas';
 
 /**
  * Canvas behaviour of animatable blocks (filter `editor.BlockListBlock`):
@@ -63,7 +63,7 @@ function AnimatedBlockListBlock({ BlockListBlock, ...props }) {
 			: null;
 	const css = preview
 		? // Not while "Preview" plays (usePreview marks the block).
-			`[data-block="${clientId}"]:not([data-ba-previewing]){transform:${
+			`${blockSelector(clientId)}:not([data-ba-previewing]){transform:${
 				preview.transform || 'none'
 			} !important;opacity:${preview.opacity} !important${
 				// Only with blur: a filter changes stacking (units.js).

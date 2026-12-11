@@ -1,14 +1,14 @@
 === Animando – The Block Animator ===
 Contributors:      pdropt
-Tags:              animation, keyframes, blocks, gutenberg, motion
+Tags:              animation, animate on scroll, hover effect, keyframes, gutenberg
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.4
+Stable tag:        1.0.5
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Make your pages move without code: give any block one animation or several, from 18 presets or your own keyframes, on load, view, click or hover.
+Animate any block without code: on load or scroll into view, hover and click effects, 18 presets or your own keyframes, several animations per block.
 
 == Description ==
 
@@ -28,7 +28,7 @@ Animate your pages without writing code. Animando adds a sidebar to the block ed
 
 = Triggers =
 
-* **On page load**, or only **when the block comes into view**.
+* **On page load**, or only **when the block scrolls into view** (animate on scroll). The animation plays once the block enters the screen; it isn't tied to the scroll position.
 * **On click** and **on hover**, on the block itself or on another element (by its CSS class): a button can animate an image, for example.
 * **Repeat:** up to 10 times or endlessly, back and forth, with a pause between repeats. A hover animation can keep repeating while the pointer is over the block.
 * **Starting point:** start from the block's normal position, from custom values, or from where its last animation left it.
@@ -60,6 +60,10 @@ Visitors whose system asks for reduced motion see every block in its normal plac
 = Privacy =
 
 Animando collects no data, sets no cookies and makes no requests to external services. Everything it needs ships with the plugin.
+
+= Like Animando? =
+
+A review on WordPress.org helps other people find it, and shows what to improve.
 
 = Credits =
 
@@ -215,6 +219,9 @@ These filter names are stable. Add the filters when your plugin or theme loads (
 8. Find animations and remove them from one page or from the whole site, and choose whether uninstalling deletes all animation data.
 
 == Changelog ==
+
+= 1.0.5 =
+* Fixed: with the List View open, Preview played in the list instead of on the block.
 
 = 1.0.4 =
 * Updated the animation engine (Motion 14.14) and the editor's libraries. No changes to settings or saved animations.
