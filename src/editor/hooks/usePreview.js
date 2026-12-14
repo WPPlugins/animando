@@ -59,6 +59,11 @@ export function usePreview(clientId, animationId) {
 	};
 
 	const preview = () => {
+		// A park still waiting from the last Preview's end would fire during
+		// this one and take the block back to the open keyframe (B41). Also
+		// when this click stops a preview: it parks at once below.
+		clearTimeout(parkLater.current);
+		parkLater.current = null;
 		const el = getBlockWrapper(clientId);
 		if (!el) return;
 		if (timeline.current) {

@@ -17,6 +17,7 @@
  */
 import { registerPreset } from './presets';
 import { fillKeyframeGaps } from './model/migrate';
+import { withExt } from './model/ext';
 
 /**
  * The model of saved presets whose keyframes leave a property out on
@@ -79,12 +80,18 @@ export const presetDataFromTab = ({ from, keyframes }) => ({
 		mode: from?.mode ?? 'default',
 		values: from?.mode === 'custom' ? cloneValues(from.values) : {},
 	},
-	keyframes: keyframes.map((kf) => ({
-		duration: kf.duration,
-		delay: kf.delay,
-		ease: kf.ease,
-		values: cloneValues(kf.values),
-	})),
+	// Add-on data kept (CQ-65).
+	keyframes: keyframes.map((kf) =>
+		withExt(
+			{
+				duration: kf.duration,
+				delay: kf.delay,
+				ease: kf.ease,
+				values: cloneValues(kf.values),
+			},
+			kf
+		)
+	),
 });
 
 /**
@@ -125,16 +132,21 @@ export const adaptSavedPreset = (saved) => {
 					mode: saved.from.mode,
 					values: cloneValues(saved.from.values),
 				},
-				keyframes: saved.keyframes.map((kf, i) => ({
-					duration: round((Number(kf.duration) || 0) * scale),
-					delay: round(
-						i === 0
-							? (Number(kf.delay) || 0) + o.delay
-							: (Number(kf.delay) || 0) * scale
-					),
-					ease: o.ease || kf.ease,
-					values: cloneValues(kf.values),
-				})),
+				keyframes: saved.keyframes.map((kf, i) =>
+					withExt(
+						{
+							duration: round((Number(kf.duration) || 0) * scale),
+							delay: round(
+								i === 0
+									? (Number(kf.delay) || 0) + o.delay
+									: (Number(kf.delay) || 0) * scale
+							),
+							ease: o.ease || kf.ease,
+							values: cloneValues(kf.values),
+						},
+						kf
+					)
+				),
 			};
 		},
 	};

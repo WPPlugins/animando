@@ -4,7 +4,7 @@ Tags:              animation, animate on scroll, hover effect, keyframes, gutenb
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.5
+Stable tag:        1.0.6
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -219,6 +219,9 @@ These filter names are stable. Add the filters when your plugin or theme loads (
 8. Find animations and remove them from one page or from the whole site, and choose whether uninstalling deletes all animation data.
 
 == Changelog ==
+
+= 1.0.6 =
+* Fixed: clicking Preview again just after a preview ended could stop the new preview at the first keyframe.
 
 = 1.0.5 =
 * Fixed: with the List View open, Preview played in the list instead of on the block.

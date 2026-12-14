@@ -1,6 +1,6 @@
 {
 	"name": "animando",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"description": "Keyframe animations for blocks, edited in a block editor sidebar.",
 	"author": "Pedro",
 	"license": "GPL-2.0-or-later",
@@ -42,7 +42,7 @@
 		"check:plugin": "bin/plugin-check.sh",
 		"check:plugin-active": "bin/plugin-check-active.sh",
 		"start": "wp-scripts start",
-		"test:unit": "wp-scripts test-unit-js tests/unit",
+		"test:unit": "node bin/check-node.js && wp-scripts test-unit-js tests/unit",
 		"test:php": "composer run test",
 		"test:e2e": "playwright test -c tests/e2e/playwright.config.js",
 		"perf:runtime": "node tests/perf/measure-runtime.js",
@@ -73,6 +73,8 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
 		"@playwright/test": "^1.65.2",
+		"@testing-library/dom": "^10.4.2",
+		"@testing-library/react": "^16.3.3",
 		"@typescript/native": "npm:typescript@^7.0.2",
 		"@wordpress/api-fetch": "^8.3.0",
 		"@wordpress/block-editor": "^20.2.0",

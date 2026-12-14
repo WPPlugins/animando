@@ -32,6 +32,14 @@
  */
 
 /**
+ * Add-on data (CQ-65): one object per add-on, keyed by its name (e.g.
+ * `pro`). Reserved for add-ons: the free plugin keeps it as it is, through
+ * every edit, copy and paste, saved presets and the site's data, and never
+ * reads inside it; the engine ignores it (`./ext.js`).
+ *
+ * @typedef {Object<string, Object>} Ext
+ */
+/**
  * @typedef {Object} Keyframe
  * @property {string}     id       Generated id.
  * @property {number}     duration Seconds.
@@ -41,6 +49,7 @@
  *                                 others pass through it (model 3).
  *                                 Older keyframes get the defaults they
  *                                 played (`migrate()`).
+ * @property {Ext}        [ext]    Add-on data (CQ-65).
  */
 
 /**
@@ -88,6 +97,7 @@
  * @property {{from: StartingPoint, keyframes: Keyframe[]}} [manual]   The
  *                                                                     Keyframes tab, kept while the preset
  *                                                                     plays.
+ * @property {Ext}                                          [ext]      Add-on data (CQ-65).
  */
 
 /**

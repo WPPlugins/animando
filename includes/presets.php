@@ -42,6 +42,9 @@ const BLOCK_ANIMATOR_MAX_SAVED_PRESETS = 100;
 /** Most keyframes in a saved preset. */
 const BLOCK_ANIMATOR_PRESET_MAX_KEYFRAMES = 50;
 
+/** Add-on data (`ext`, CQ-65) kept per saved keyframe: at most this much JSON. */
+const BLOCK_ANIMATOR_EXT_MAX_BYTES = 16384;
+
 /**
  * Built-in presets, in list order (src/shared/presets.js; a Jest test keeps
  * both lists the same). Settings › Presets hides them by name.
@@ -153,6 +156,33 @@ function block_animator_sanitize_preset_ease( $ease ) {
 }
 
 /**
+ * Add-on data (CQ-65): `ext` of a keyframe, `{ [addon]: { … } }`. The free
+ * plugin keeps it and never reads inside it; only its shape is checked:
+ * add-on names of lowercase letters, digits, `-` and `_`, each with an
+ * object. At most BLOCK_ANIMATOR_EXT_MAX_BYTES of JSON (the saved presets
+ * option is loaded on every editor and site page).
+ *
+ * @param mixed $ext `ext` as sent (decoded JSON: arrays).
+ * @return object|null Null when there is nothing to keep.
+ */
+function block_animator_sanitize_ext( $ext ) {
+	if ( ! is_array( $ext ) ) {
+		return null;
+	}
+	$clean = [];
+	foreach ( $ext as $addon => $data ) {
+		if ( is_string( $addon ) && preg_match( '/^[a-z0-9_-]{1,40}$/', $addon ) && is_array( $data ) ) {
+			// (object): `{}` in JSON when empty, as the editor stores it.
+			$clean[ $addon ] = [] === $data ? (object) [] : $data;
+		}
+	}
+	if ( strlen( (string) wp_json_encode( $clean ) ) > BLOCK_ANIMATOR_EXT_MAX_BYTES ) {
+		return null;
+	}
+	return (object) $clean;
+}
+
+/**
  * The motion of a preset: starting point and keyframes, cleaned.
  *
  * @param mixed $data `{ from, keyframes }`.
@@ -174,12 +204,18 @@ function block_animator_sanitize_preset_motion( $data ) {
 		],
 		'keyframes' => array_map(
 			static function ( $kf ) {
-				return [
+				$clean = [
 					'duration' => block_animator_sanitize_preset_seconds( $kf['duration'] ?? 0 ),
 					'delay'    => block_animator_sanitize_preset_seconds( $kf['delay'] ?? 0 ),
 					'ease'     => block_animator_sanitize_preset_ease( $kf['ease'] ?? 'none' ),
 					'values'   => (object) block_animator_sanitize_preset_values( $kf['values'] ?? [] ),
 				];
+				// Add-on data (CQ-65): kept, not read.
+				$ext = block_animator_sanitize_ext( $kf['ext'] ?? null );
+				if ( null !== $ext ) {
+					$clean['ext'] = $ext;
+				}
+				return $clean;
 			},
 			array_values( $keyframes )
 		),

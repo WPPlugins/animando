@@ -9,6 +9,7 @@
  */
 import { PROPERTIES, PROPERTY_KEYS } from '../properties';
 import { setsProperty } from '../tracks';
+import { fixExt, isBrokenExt } from './ext';
 
 /**
  * The properties a starting point and its keyframes set: the custom
@@ -142,14 +143,18 @@ const asObject = (v) => (Array.isArray(v) ? {} : v);
  * @return {boolean} True if one needs repair.
  */
 const brokenKeyframes = (keyframes) =>
-	!!keyframes?.some((k) => Array.isArray(k.values));
+	!!keyframes?.some((k) => Array.isArray(k.values) || isBrokenExt(k.ext));
 
 /**
  * @param {Object[]} keyframes
  * @return {Object[]} Keyframes with `values` as objects.
  */
 const fixKeyframes = (keyframes) =>
-	keyframes.map((k) => ({ ...k, values: asObject(k.values) }));
+	keyframes.map((k) => {
+		const fixed = { ...k, values: asObject(k.values) };
+		if ('ext' in k) fixed.ext = fixExt(k.ext);
+		return fixed;
+	});
 
 /**
  * Whether one animation has an empty object printed as `[]`: the v1
@@ -160,6 +165,7 @@ const fixKeyframes = (keyframes) =>
  * @return {boolean} True if it needs repair.
  */
 const isBroken = (a) =>
+	isBrokenExt(a.ext) ||
 	Array.isArray(a.trigger?.options) ||
 	Array.isArray(a.from?.values) ||
 	brokenKeyframes(a.keyframes) ||
@@ -184,6 +190,7 @@ const fixEmptyObjects = (value) => {
 		...value,
 		animations: value.animations.map((a) => {
 			if (!isBroken(a)) return a;
+			/** @type {Object} */
 			const fixed = {
 				...a,
 				trigger: { ...a.trigger, options: asObject(a.trigger.options) },
@@ -191,6 +198,7 @@ const fixEmptyObjects = (value) => {
 				keyframes: fixKeyframes(a.keyframes),
 			};
 			if ('playback' in a) fixed.playback = asObject(a.playback);
+			if ('ext' in a) fixed.ext = fixExt(a.ext);
 			if (a.preset) {
 				fixed.preset = {
 					...a.preset,
