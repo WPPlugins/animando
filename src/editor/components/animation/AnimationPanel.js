@@ -19,17 +19,15 @@ import {
 	TbEdit,
 	TbPlayerPlay,
 	TbPlayerStop,
-	TbSettingsPlus,
 	TbTrash,
 } from 'react-icons/tb';
 // Block Animator
 import { store } from '../../store';
 import { EDITOR_TRIGGERS } from '../../triggers';
 import { usePreview } from '../../hooks/usePreview';
-import { canManagePresets, getAllowedTriggers } from '../../settings';
+import { getAllowedTriggers } from '../../settings';
 import { hasNoPreset } from '../../../shared/model/playable';
 import AnimationTabs from './AnimationTabs';
-import SavePresetModal from './SavePresetModal';
 import RenameModal from './RenameModal';
 import ChangeTriggerModal from './ChangeTriggerModal';
 import Icon from '../Icon';
@@ -61,10 +59,10 @@ export default function AnimationPanel({ clientId, animationId }) {
 	);
 	const { setActiveAnimation, removeAnimation, copyAnimation, pasteMotion } =
 		useDispatch(store);
-	const { preview, isEndlessPlaying } = usePreview(clientId, animationId);
+	const { preview, isPlaying } = usePreview(clientId, animationId);
 	// Which confirmation shows under the header: 'delete', 'paste' or null.
 	const [confirming, setConfirming] = useState(null);
-	// Which dialog is open: 'savePreset', 'rename', 'trigger' or null.
+	// Which dialog is open: 'rename', 'trigger' or null.
 	const [dialog, setDialog] = useState(null);
 
 	if (!animation) return null;
@@ -89,11 +87,6 @@ export default function AnimationPanel({ clientId, animationId }) {
 					<MoreMenu
 						onCopy={() => copyAnimation(clientId, animationId)}
 						onPaste={copied ? () => setConfirming('paste') : null}
-						onSavePreset={
-							canManagePresets
-								? () => setDialog('savePreset')
-								: null
-						}
 						onRename={() => setDialog('rename')}
 						onChangeTrigger={() => setDialog('trigger')}
 						onDelete={() => setConfirming('delete')}
@@ -157,13 +150,6 @@ export default function AnimationPanel({ clientId, animationId }) {
 						</Button>
 					</div>
 				)}
-				{dialog === 'savePreset' && (
-					<SavePresetModal
-						clientId={clientId}
-						animation={animation}
-						onClose={() => setDialog(null)}
-					/>
-				)}
 				{dialog === 'rename' && (
 					<RenameModal
 						clientId={clientId}
@@ -203,22 +189,18 @@ export default function AnimationPanel({ clientId, animationId }) {
 					onClick={preview}
 					className="btn-action action-preview"
 					variant="primary"
-					aria-pressed={isEndlessPlaying || undefined}
+					aria-pressed={isPlaying || undefined}
 					disabled={noPreset}
 					accessibleWhenDisabled
 					aria-describedby={
 						noPreset ? `${animationId}-preview-hint` : undefined
 					}
 				>
-					{isEndlessPlaying
+					{isPlaying
 						? __('Stop', 'animando')
 						: __('Preview', 'animando')}
 					<span className="text-icon-button">
-						<Icon
-							icon={
-								isEndlessPlaying ? TbPlayerStop : TbPlayerPlay
-							}
-						/>
+						<Icon icon={isPlaying ? TbPlayerStop : TbPlayerPlay} />
 					</span>
 				</Button>
 				{noPreset && (
@@ -237,29 +219,21 @@ export default function AnimationPanel({ clientId, animationId }) {
 /**
  * "⋮" menu: "Copy animation" (0.6.4; pasted from another block's "New
  * Animation" panel), "Paste animation" while something is copied (replaces
- * this animation's motion; the panel asks first), "Save as preset…" for
- * administrators (0.6.5), "Rename…" and "Change trigger…" (0.6.7, each a
- * small dialog) and "Delete" (asks too). One Tabler outline icon
+ * this animation's motion; the panel asks first), "Rename…" and "Change
+ * trigger…" (0.6.7, each a small dialog) and "Delete" (asks too). "Save as
+ * preset…" (0.6.5) moved to the Keyframes tab in 1.1.1 (KeyframeList.js). One Tabler outline icon
  * set (0.6.5). WordPress' DropdownMenu: closes on Esc and on clicks outside
  * (also in the canvas iframe), and manages the focus.
  *
  * @param {Object}        props
  * @param {() => void}    props.onCopy          Called when "Copy animation" is chosen.
  * @param {?(() => void)} props.onPaste         Called when "Paste animation" is chosen; null hides it.
- * @param {?(() => void)} props.onSavePreset    Called when "Save as preset…" is chosen; null hides it.
  * @param {() => void}    props.onRename        Called when "Rename…" is chosen.
  * @param {() => void}    props.onChangeTrigger Called when "Change trigger…" is chosen.
  * @param {() => void}    props.onDelete        Called when "Delete" is chosen.
  * @return {JSX.Element} Menu.
  */
-function MoreMenu({
-	onCopy,
-	onPaste,
-	onSavePreset,
-	onRename,
-	onChangeTrigger,
-	onDelete,
-}) {
+function MoreMenu({ onCopy, onPaste, onRename, onChangeTrigger, onDelete }) {
 	return (
 		<DropdownMenu
 			icon={moreVertical}
@@ -292,19 +266,6 @@ function MoreMenu({
 							className="float-menu-paste"
 						>
 							{__('Paste animation', 'animando')}
-						</MenuItem>
-					)}
-					{onSavePreset && (
-						<MenuItem
-							icon={<Icon icon={TbSettingsPlus} />}
-							iconPosition="left"
-							onClick={() => {
-								onSavePreset();
-								onClose();
-							}}
-							className="float-menu-save-preset"
-						>
-							{__('Save as preset…', 'animando')}
 						</MenuItem>
 					)}
 					<MenuItem

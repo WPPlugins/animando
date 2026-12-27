@@ -69,6 +69,7 @@ export default function SavePresetModal({ clientId, animation, onClose }) {
 					</Notice>
 				)}
 				<TextControl
+					className="save-preset-name"
 					label={__('Preset name', 'animando')}
 					value={name}
 					maxLength={NAME_MAX_LENGTH}

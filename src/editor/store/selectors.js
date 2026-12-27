@@ -13,11 +13,13 @@
 import { createRegistrySelector } from '@wordpress/data';
 import { store as blockEditorStore } from '@wordpress/block-editor';
 import { migrate } from '../../shared/model/migrate';
+import { readBlockAnimator } from './read';
 import { getKeyframeValues } from '../../shared/timeline';
 import {
 	getAnimation as findAnimation,
 	getMode,
 	getTab,
+	hasDeletedPreset,
 } from '../../shared/model/animations';
 import { ATTRIBUTE, START_PANEL, NO_VALUES } from './constants';
 
@@ -67,7 +69,9 @@ export const getCachedBlockAnimator = (state, clientId) =>
 /* ---- Block data -------------------------------------------------------- */
 
 /**
- * The block's animation data, or null when the animator is off.
+ * The block's animation data, or null when the animator is off: as the
+ * editor shows it (`readBlockAnimator()`: an animation whose saved preset
+ * was deleted shows as a keyframe animation, CQ-58).
  *
  * @param {Object} state
  * @param {string} clientId
@@ -75,9 +79,25 @@ export const getCachedBlockAnimator = (state, clientId) =>
  */
 export const getBlockAnimator = createRegistrySelector(
 	(select) => (state, clientId) =>
-		migrate(
+		readBlockAnimator(
 			select(blockEditorStore).getBlockAttributes(clientId)?.[ATTRIBUTE]
 		)
+);
+
+/**
+ * Whether the block's stored data has an animation whose saved preset was
+ * deleted (shown as a keyframe animation until the block's next edit
+ * stores it so; the notice, CQ-58).
+ *
+ * @param {Object} state
+ * @param {string} clientId
+ * @return {boolean} True if one has.
+ */
+export const hasStoredDeletedPreset = createRegistrySelector(
+	(select) => (state, clientId) =>
+		!!migrate(
+			select(blockEditorStore).getBlockAttributes(clientId)?.[ATTRIBUTE]
+		)?.animations.some(hasDeletedPreset)
 );
 
 /**
@@ -145,7 +165,7 @@ const shownValues = new WeakMap();
 /**
  * A conversion context as a cache key.
  *
- * @param {?Object} context `{ size, viewport }` (measureCanvas()).
+ * @param {?Object} context `{ size, viewport }` (useCanvasSize()).
  * @return {string} Key.
  */
 const contextKey = (context) =>
@@ -185,7 +205,7 @@ const keyframesShown = (tab, context) => {
  * @param {string}  clientId
  * @param {string}  animationId
  * @param {string}  keyframeId
- * @param {?Object} [context]   measureCanvas(): converts a unit change
+ * @param {?Object} [context]   useCanvasSize(): converts a unit change
  *                              inside a span as the unit switch does.
  * @return {AnimValues|null} Values, or null for an unknown keyframe.
  */
@@ -212,7 +232,7 @@ export const getKeyframeShownValues = (
  *
  * @param {Object}  state
  * @param {string}  clientId
- * @param {?Object} [context] measureCanvas() (see getKeyframeShownValues()).
+ * @param {?Object} [context] useCanvasSize() (see getKeyframeShownValues()).
  * @return {AnimValues|null} Values to preview.
  */
 export const getPreviewValues = (state, clientId, context = null) => {

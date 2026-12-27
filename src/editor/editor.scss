@@ -9,6 +9,7 @@
 @use "styles/editor/components/button" as *;
 @use "styles/editor/components/animator-toggler" as *;
 @use "styles/editor/components/radio-units" as *;
+@use "styles/editor/components/list-view-icons" as *;
 
 // Panel styles
 
@@ -20,3 +21,4 @@
 @use "styles/editor/components/actions-subpanel" as *;
 @use "styles/editor/components/animation-tabs" as *;
 @use "styles/editor/components/panel-field" as *;
+@use "styles/editor/components/input-borders" as *;

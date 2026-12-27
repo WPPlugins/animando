@@ -3,12 +3,12 @@ import { useRegistry } from '@wordpress/data';
 import { useEffect, useRef, useState } from '@wordpress/element';
 // Block Animator
 import { store } from '../store';
-import { getBlockWrapper, measureCanvas } from '../helpers/canvas';
+import { getBlockWrapper } from '../helpers/canvas';
+import { useCanvasSize } from './useCanvasSize';
 import { buildTimeline } from '../../shared/timeline';
 import { setValues, blink } from '../../shared/engine';
 import { getTab } from '../../shared/model/animations';
 import { isPlayable } from '../../shared/model/playable';
-import { isEndless } from '../../shared/playback';
 import { resolveValues } from '../../shared/properties';
 
 /** Seconds the start state is shown before the first keyframe plays. */
@@ -20,43 +20,56 @@ const HOLD_END = 0.4;
  * "Preview" button of an animation: plays the tab being viewed (Presets or
  * Keyframes, so the two can be compared before choosing) on the block in
  * the editor canvas, blinks, then parks the block on what the canvas shows
- * (open keyframe, starting point). An endless animation plays until the
- * button is clicked again ("Stop").
+ * (open keyframe, starting point).
+ *
+ * While a preview plays the button is "Stop" (1.1.0: every preview, not
+ * only endless ones). Stop returns the block to the editing view at once
+ * (open keyframe, otherwise the normal position): nothing is held or left
+ * for later. So does a change of selection while a preview plays (the
+ * panel unmounts).
  *
  * Data is read on click (not at render), so the latest values are used.
  *
  * @param {string} clientId
  * @param {string} animationId
- * @return {{preview: () => void, isEndlessPlaying: boolean}} Click handler,
- *         and whether an endless preview runs (the button shows "Stop").
+ * @return {{preview: () => void, isPlaying: boolean}} Click handler, and
+ *         whether a preview plays (the button shows "Stop").
  */
 export function usePreview(clientId, animationId) {
 	// @wordpress/data types useRegistry() as a bare Function.
 	const registry = /** @type {any} */ (useRegistry());
 	const timeline = useRef(null);
 	const parkLater = useRef(null);
-	const [isEndlessPlaying, setEndlessPlaying] = useState(false);
-
-	// Unmounted (panel closed, block deselected): stop a running preview.
-	useEffect(
-		() => () => {
-			timeline.current?.stop();
-			timeline.current = null;
-			clearTimeout(parkLater.current);
-		},
-		[]
-	);
+	const [isPlaying, setPlaying] = useState(false);
+	// The latest measurement for a park that runs later (CQ-57).
+	const canvasSize = useRef(null);
+	canvasSize.current = useCanvasSize(clientId);
 
 	const park = (el) => {
 		const select = registry.select(store);
 		setValues(
 			el,
 			resolveValues(
-				select.getPreviewValues(clientId, measureCanvas(clientId)) ?? {}
+				select.getPreviewValues(clientId, canvasSize.current) ?? {}
 			)
 		);
 		blink(el, () => delete el.dataset.baPreviewing);
 	};
+
+	// Unmounted (panel closed, block deselected): a running preview, or a
+	// park still waiting, goes back to the editing view at once.
+	useEffect(
+		() => () => {
+			const playing = timeline.current || parkLater.current;
+			timeline.current?.stop();
+			timeline.current = null;
+			clearTimeout(parkLater.current);
+			parkLater.current = null;
+			const el = playing && getBlockWrapper(clientId);
+			if (el) park(el);
+		},
+		[] // eslint-disable-line react-hooks/exhaustive-deps -- refs, and the block of this hook's lifetime
+	);
 
 	const preview = () => {
 		// A park still waiting from the last Preview's end would fire during
@@ -67,10 +80,10 @@ export function usePreview(clientId, animationId) {
 		const el = getBlockWrapper(clientId);
 		if (!el) return;
 		if (timeline.current) {
-			// "Stop" (endless), or a click while a preview plays: stop it.
+			// "Stop": back to the editing view at once.
 			timeline.current.stop();
 			timeline.current = null;
-			setEndlessPlaying(false);
+			setPlaying(false);
 			park(el);
 			return;
 		}
@@ -86,11 +99,16 @@ export function usePreview(clientId, animationId) {
 		// steps aside: it would hold the block on the open keyframe.
 		el.dataset.baPreviewing = '1';
 
+		// "Start from: Last animation" plays from the normal editing
+		// position: nothing played before it in the editor (user, 1.1.0
+		// release check round 2; the site starts where the last animation
+		// ended).
 		timeline.current = buildTimeline(el, animation, {
 			leadIn: LEAD_IN,
 			callbacks: {
 				onComplete: () => {
 					timeline.current = null;
+					setPlaying(false);
 					parkLater.current = setTimeout(
 						() => park(el),
 						HOLD_END * 1000
@@ -99,8 +117,8 @@ export function usePreview(clientId, animationId) {
 			},
 		});
 		timeline.current.play();
-		setEndlessPlaying(isEndless(animation));
+		setPlaying(true);
 	};
 
-	return { preview, isEndlessPlaying };
+	return { preview, isPlaying };
 }

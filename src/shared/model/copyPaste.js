@@ -11,6 +11,7 @@ import { canAddAnimation } from './queries';
 import { updateAnimationWith, cloneValues, fitToTrigger } from './internal';
 import { withExt } from './ext';
 import { addAnimation } from './edits';
+import { MAX_REPEAT } from '../playback';
 
 /**
  * A copy of an animation with new ids: the animation, its keyframes and
@@ -42,7 +43,13 @@ export const cloneAnimation = (anim) => {
 		keyframes: (anim.keyframes ?? []).map(cloneKeyframe),
 	};
 	copy = withExt(copy, anim);
-	if (anim.playback) copy.playback = { ...anim.playback };
+	if (anim.playback) {
+		copy.playback = { ...anim.playback };
+		// 10 repeats saved before 1.1.0: a copy is new, it gets the most that
+		// can be chosen (10×; release check 1.1.0, round 3).
+		if (copy.playback.repeat > MAX_REPEAT)
+			copy.playback.repeat = MAX_REPEAT;
+	}
 	if (anim.preset) {
 		copy.preset = { ...anim.preset, options: { ...anim.preset.options } };
 	}
@@ -106,7 +113,7 @@ export const pasteAnimation = (ba, animation, allowedTriggers) =>
  * options) and add-on data (`ext`, CQ-65). What the copy needs and this trigger doesn't allow falls back
  * like a preset does (`presetOutput()`): "start from previous" becomes the
  * default start, a preset is generated again for this trigger, and the
- * playback is cleaned for it (∞ becomes 10 repeats where it can't loop).
+ * playback is cleaned for it (∞ becomes 10 plays, 9 repeats, where it can't loop).
  *
  * @param {BlockAnimator} ba
  * @param {string}        animId

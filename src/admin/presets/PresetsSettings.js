@@ -611,7 +611,7 @@ export default function PresetsSettings({
 			{saved.length === 0 && (
 				<p className="description ba-presets-none">
 					{__(
-						'No saved presets yet: save one from an animation’s Keyframes tab in the editor (⋮ › Save as preset…).',
+						'No saved presets yet: save one from an animation’s Keyframes tab in the editor (Save as preset…, below the keyframes).',
 						'animando'
 					)}
 				</p>

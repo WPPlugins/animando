@@ -1,65 +1,61 @@
-=== Animando – The Block Animator ===
+=== Animando – Block Animations on Scroll, Hover & Click ===
 Contributors:      pdropt
-Tags:              animation, animate on scroll, hover effect, keyframes, gutenberg
+Tags:              animation, animate on scroll, hover effect, keyframes, interactions
 Requires at least: 6.7
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.6
+Stable tag:        1.1.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Animate any block without code: on load or scroll into view, hover and click effects, 18 presets or your own keyframes, several animations per block.
+Animate any block on load, on scroll, on hover or on click. One block can trigger another, in one fluid motion. Presets or your own keyframes.
 
 == Description ==
 
-Animate your pages without writing code. Animando adds a sidebar to the block editor where you can give any block one or more animations: pick one of 18 ready-made presets or make your own using keyframes.
+Animando makes your blocks interactive: a card that lifts on hover, an image that plays on click, a button that sets off an animation on another block, and animations that pick up where the last one ended. It works on the blocks you already use, and it covers the classics too: blocks that fade, slide or zoom in as they scroll into view.
 
-= Several animations on one block =
+It all happens in the block editor, without code. Select a block, open Animando in the top bar, pick a preset animation or build a brand new animation using keyframes, and press Preview. If you're happy with it, you can even save it as a new preset!
 
-* **One block, many animations:** a block can have an entrance, and one or more hover and click animations triggered by different blocks, each with its own trigger, timing and repeat.
-* **Fluid motion:** an animation can start from where the block's last animation left it, instead of jumping back to its starting position. A click can move a block, a second click can move it on from there, and a hover can play from wherever the block is: one continuous movement, not separate jumps.
-* **When animations meet:** choose whether a new trigger waits for the running animation to finish or starts at once.
+= Animate on load, scroll, hover or click, even across blocks =
 
-= Presets or your own keyframes =
+* **When it plays:** on page load, when the block scrolls into view, on hover or on click. A scroll animation plays once the block enters the screen; it isn't tied to the scroll position.
+* **Trigger another block:** a click or hover on one block plays an animation on another: a button reveals an image, a heading wakes up an icon.
+* **One block, many animations:** an entrance, plus one or more hover and click animations, each with its own timing and repeat.
+* **Fluid motion:** start an animation where the last one ended: a click moves a block, a second click moves it on from there, and a hover plays from wherever the block is: one continuous movement, not separate jumps.
+* **Repeat:** up to 10 plays, back and forth, with a pause between plays. Load animations can repeat endlessly, and hover animations for as long as the pointer is over the block.
 
-* **Presets:** 18 ready-made animations (fade, slide, zoom, flip, bounce, rotate, spin, pulse, shake). Adjust their duration, delay, easing and distance in the Presets tab. Administrators can save their own presets ("My presets") and hide the ones they don't use.
-* **Keyframes:** build your own animations in the Keyframes tab: position (%, px or viewport), scale, rotation (also 3D), opacity and blur, with duration, delay and easing for each keyframe. "Edit as keyframes" turns a preset into keyframes you can adjust.
-* **Both, side by side:** each animation keeps a preset and keyframes; one click chooses which one plays on the site.
+= Presets and keyframe animations =
 
-= Triggers =
-
-* **On page load**, or only **when the block scrolls into view** (animate on scroll). The animation plays once the block enters the screen; it isn't tied to the scroll position.
-* **On click** and **on hover**, on the block itself or on another element (by its CSS class): a button can animate an image, for example.
-* **Repeat:** up to 10 times or endlessly, back and forth, with a pause between repeats. A hover animation can keep repeating while the pointer is over the block.
-* **Starting point:** start from the block's normal position, from custom values, or from where its last animation left it.
+* **Presets:** fade, slide, zoom, flip, rotate, spin, pulse, shake and bounce, with duration, delay and easing, and a distance for those that travel.
+* **Your own presets:** administrators can save their keyframe animations as presets for the whole site, and hide the presets they don't use.
+* **Keyframes:** move, scale, rotate (also in 3D), fade and blur, step by step, each with its own timing. "Edit as keyframes" turns any preset into steps you can change.
 
 = Made for the block editor =
 
+* **Feels like part of WordPress:** Animando uses the editor's own sidebar, panels and controls, so it looks and works like the rest of the editor.
 * **Preview** every animation in the editor, and pause a block's animations on the site with one switch.
-* Animations are stored in the block itself: they are saved with the post, follow undo/redo and revisions, and work inside synced patterns, template parts and query loops.
+* **Saved with your content:** animations follow undo and revisions, and work in patterns and templates.
 * The animation script loads only on pages that have animated blocks.
 
-= Your site, your rules =
+= Works with your blocks =
 
-* **Devices:** play animations on desktop, tablet and mobile, or only on some of them (by screen width).
-* **Touch screens:** a tap can play a block's hover animation, or hover animations can be turned off on touch screens.
-* **Clean removal:** find and remove all animations from your content in one step, or have them removed when you uninstall the plugin. Off by default: your animations stay if you delete and reinstall.
+**Tested, block by block.** Animando is tested with the core WordPress blocks and with the blocks of Otter Blocks, Kadence Blocks, Spectra, CoBlocks, GenerateBlocks and Essential Blocks. Settings › Animando shows each block type's tested status with a short note, and lets you choose which block types can be animated and which triggers each one offers.
 
-= Compatibility =
-
-Animando is tested with the core WordPress blocks and with the blocks of Otter Blocks, Kadence Blocks, Spectra, CoBlocks, GenerateBlocks and Essential Blocks. Settings › Animando shows each block type's status from the latest tests (compatible, limited, incompatible or not tested yet) with a short note, and lets you choose which block types can be animated and which triggers each one offers.
-
-Blocks that react to clicks or hovers themselves (accordions, tabs, sliders, maps) start without that trigger, so two animations never fight over the same click. If a block also has an animation from another plugin, the editor warns you and, for known plugins, says where to turn it off.
+**Your blocks keep working.** Most accordions, tabs, sliders and maps keep their own clicks: Animando starts them without the click trigger, so two behaviours don't fight. If a block also has an animation from another plugin, the editor warns you and, for known plugins, says where to turn it off.
 
 Animando animates blocks made in the block editor. It doesn't animate page-builder widgets (for example Elementor's).
 
-= Accessibility =
+= Your site, your rules =
 
-Visitors whose system asks for reduced motion see every block in its normal place, without animation. If the animation script can't run (blocked, failed to load), blocks also stay in their normal place: content is never left hidden.
+* **Devices:** play animations on desktop, tablet and mobile, or only on some of them.
+* **Touch screens:** a tap can play a block's hover animation, or hover animations can be turned off on touch screens.
+* **Clean removal:** find and remove all animations in one step, or have them removed when you uninstall. Off by default: your animations stay if you delete and reinstall.
 
-= Privacy =
+= Accessible and private =
 
-Animando collects no data, sets no cookies and makes no requests to external services. Everything it needs ships with the plugin.
+Visitors whose system asks for reduced motion see every block in its normal place, without animation. If the animation script can't run, blocks stay in their normal place too: content is never left hidden.
+
+Animando collects no data, sets no cookies and makes no requests to external services.
 
 = Like Animando? =
 
@@ -67,24 +63,9 @@ A review on WordPress.org helps other people find it, and shows what to improve.
 
 = Credits =
 
-Animando includes third-party code, each under its own licence (full texts in `THIRD-PARTY-LICENSES.txt`):
+Animando uses [Motion](https://motion.dev) (MIT) as its animation engine, and icons from [@wordpress/icons](https://github.com/WordPress/gutenberg) (GPL-2.0-or-later), [react-icons](https://github.com/react-icons/react-icons) (MIT) and [Tabler Icons](https://github.com/tabler/tabler-icons) (MIT). Copyright notices and full licence texts are in `THIRD-PARTY-LICENSES.txt`.
 
-* [Motion](https://motion.dev) (the animation engine): MIT. Copyright (c) 2024 Motion B.V.
-* [@wordpress/icons](https://github.com/WordPress/gutenberg): GPL-2.0-or-later.
-* [react-icons](https://github.com/react-icons/react-icons): MIT. Copyright 2018 kamijin_fanta.
-* [Tabler Icons](https://github.com/tabler/tabler-icons), through react-icons and in the Settings page: MIT. Copyright (c) 2020-2026 Paweł Kuna.
-
-The MIT licence of Motion, react-icons and Tabler Icons:
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-= Source code and build =
-
-The scripts and styles in `build/` are compiled from the human-readable source in `src/`, which ships with the plugin together with `package.json`, `package-lock.json` and `webpack.config.js`. To build them yourself (Node.js 18.12 or later): `npm ci && npm run build`.
+The human-readable source is in `src/`, shipped with the plugin; build it with `npm ci && npm run build` (Node.js 24, from 24.15).
 
 == Installation ==
 
@@ -95,6 +76,10 @@ The scripts and styles in `build/` are compiled from the human-readable source i
 Ideally, try the plugin on a staging site first.
 
 == Frequently Asked Questions ==
+
+= How is Animando different from other animation plugins? =
+
+Most animation plugins animate blocks as they scroll into view, and Animando does that too. It adds click as well as hover animations, several on one block, one block triggering another, movements that continue from where the last one ended, and a keyframe editor with 3D rotation and blur. It's also tested block by block, and most blocks that use clicks themselves keep them.
 
 = How do I add my first animation? =
 
@@ -120,13 +105,17 @@ Every animation has both. Presets gives a ready-made animation with a few option
 
 Yes: for example an entrance, a hover and a click animation, each with its own trigger and timing. With "Last animation" ticked under "Start from…", each one continues from where the block is, for one fluid movement.
 
+= Can one block trigger another block's animation? =
+
+Yes. Give the trigger block a class in its Advanced panel › Additional CSS class(es). Then add a click or hover animation to the other block and enter that class under "Trigger element". A button can reveal an image, or a heading can wake up an icon.
+
 = What happens when an animation is triggered while another one plays? =
 
-Settings › Animando › General › "When a new animation triggers while one runs". *Let it finish* (the default) ignores the new trigger until the running animation ends; *Start immediately* stops it and starts the new one. Either way, an entrance always plays, and a click takes over from a hover.
+Settings › Animando › General › "When a new animation triggers while one runs". *Let it finish* (the default) ignores the new trigger until the running animation ends, except a click during a hover: the click waits for the hover's current cycle to end, then plays. *Start immediately* stops the running animation and starts the new one, a click during a hover included. Either way, an entrance always plays.
 
 = Can an animation repeat? =
 
-Yes, in the Repeat section: a number of repeats (up to 10) or ∞ (endless, for page load and for hover while the pointer is over the block), "back and forth", and a pause between repeats. A click or hover animation on the same block interrupts an endless one.
+Yes, in the Repeat section: the number of plays (up to 10) or ∞ (endless, for page load and for hover while the pointer is over the block), "back and forth", and a pause between repeats. A click or hover animation on the same block interrupts an endless one.
 
 = Why can't I add a hover (or click) animation to some blocks? =
 
@@ -158,11 +147,11 @@ Settings › Animando › "Prevent scrollbars caused by animations". The default
 
 = Will it slow down my site? =
 
-The animation script loads only on pages that contain an animated block; other pages get only a few lines of inline CSS and a one-line script. Animations move blocks with transforms and opacity, which browsers draw without recalculating the page layout.
+The animation script is about 17 KB compressed and loads only on pages that contain an animated block; other pages get only a few lines of inline CSS and a one-line script. Animations move blocks with transforms and opacity, which browsers draw without recalculating the page layout.
 
 = Does it affect SEO? =
 
-Your content stays in the page's HTML exactly as you wrote it; animations only change how blocks appear. Moving a block with a transform doesn't count as a layout shift.
+Your content stays in the page's HTML exactly as you wrote it; animations only change how blocks appear. Moving a block with a transform doesn't count as a layout shift. For the fastest first view, give the main image or heading at the top of the page a short entrance, or none.
 
 = My animations don't play with a caching or optimisation plugin =
 
@@ -188,10 +177,6 @@ Settings › Animando › Advanced › "Remove all animations": "Find animations
 
 Nothing, unless you turn on "Delete all animation data when the plugin is uninstalled" in Settings › Animando › Advanced. Off (the default), your animations, settings and saved presets stay, so deleting and reinstalling the plugin keeps your site as it was; without the plugin, the animations in your content are ignored. On, uninstalling removes all of them: the animations from your content (each changed post saved as a revision), the settings, your saved presets and the `uploads/block-animator` folder.
 
-= Is there a Pro version? =
-
-Not at the moment. Everything described on this page is free.
-
 = Where can I report a bug or ask for a feature? =
 
 In the plugin's support forum on WordPress.org. Please include your WordPress version, your theme, the block and what you expected to happen.
@@ -210,7 +195,7 @@ These filter names are stable. Add the filters when your plugin or theme loads (
 == Screenshots ==
 
 1. Open Animando from the editor's toolbar and create an animation: choose its trigger (on load, click or hover) and give it a name.
-2. Pick one of 18 presets and adjust its duration, delay and easing. Some presets also let you set their distance.
+2. Pick a preset and adjust its duration, delay and easing. Some presets also let you set their distance.
 3. Build your own animation in the Keyframes tab: animate the block's position, rotation (also 3D), size, opacity and blur.
 4. Set where the block starts from, or start from where its last animation left it, for one continuous movement.
 5. Set rules for all animations: whether a new animation waits for the running one to finish, which devices play animations, hover on touch screens, and more.
@@ -219,6 +204,27 @@ These filter names are stable. Add the filters when your plugin or theme loads (
 8. Find animations and remove them from one page or from the whole site, and choose whether uninstalling deletes all animation data.
 
 == Changelog ==
+
+= 1.1.1 =
+* Changed: with "Let it finish" (the default), a click during a hover animation waits for the hover's current cycle to end, then plays; a spin is no longer stopped halfway. "Start immediately" still stops the hover at once.
+* Changed: "Save as preset…" is now in the Keyframes tab, below the keyframes, and saves that tab. It's off until a keyframe has a value.
+* Changed: in "Start from…", "Last animation" and the starting properties exclude each other: with "Last animation" ticked, the properties are hidden, and while a property is listed, "Last animation" is hidden.
+* Changed: removing a property from "Start from…" also removes it from the first keyframe, if the first keyframe still has that property's default value.
+* Fixed: a click right after a hover's spin could play the spin again instead of the click animation, on a block that an earlier animation had moved.
+
+= 1.1.0 =
+* New: a "Block Animations" panel in the block's Settings tab lists the block's animations, with Edit and Preview buttons, the on/off and Playing/Paused switches, and a "Create new animation" button.
+* New: animated blocks show the Animando icon in the List View (greyed when paused).
+* New: animations are kept when a block is transformed (for example Paragraph to Heading). A List's items and the paragraphs made from them keep their own animations, both ways. When blocks are combined into one, the first animated block's animations are kept.
+* New: "Start from" in the Presets tab: an effect such as Pulse or Spin on hover or click can start from where the last animation left the block.
+* New: a new animation gets a default name ("Entrance", "Animation #2"…) when the Name field is left empty.
+* New: every Preview can be stopped. Stop returns the block to its editing view at once.
+* New: when Animando is disabled in Settings, the block's Playing/Paused button shows "Stopped".
+* New: a "Rate Animando" link at the bottom of the Settings page.
+* Changed: the Repeat list counts plays: "2 ×" plays the animation twice (it was "1 ×"), up to "10 ×". Saved animations play as before; one saved with the old maximum shows as "10 ×" and keeps playing as saved until it's edited.
+* Changed: the "Play only once" help text explains when a click or hover animation plays again.
+* Fixed: a hover animation that moves, spins or shrinks the block could stop repeating, or play again, while the pointer stayed on the block.
+* Fixed: the editor no longer re-checks the block's saved markup on every keystroke (faster typing in long posts).
 
 = 1.0.6 =
 * Fixed: clicking Preview again just after a preview ended could stop the new preview at the first keyframe.

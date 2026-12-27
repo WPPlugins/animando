@@ -11,9 +11,26 @@ import { TRIGGER_TYPES } from '../../shared/triggers';
 import { canAddAnimation, pasteBlocker } from '../../shared/model/animations';
 import { EDITOR_TRIGGERS } from '../triggers';
 import { getAllowedTriggers } from '../settings';
+import { defaultAnimationName } from '../helpers/animationName';
 
 /** `activeAnimationId` value while the "New Animation" panel is open. */
 export const NEW_ANIMATION_PANEL = 'newAnimation';
+
+/**
+ * The triggers a new animation of the block may use: those that still fit
+ * on it (e.g. no second "load") and aren't turned off for its block type
+ * (Settings › Animando). None: the block can't get another animation (B21).
+ *
+ * @param {Object|null|undefined} blockAnimator The block's data.
+ * @param {string|null}           blockName
+ * @return {string[]} Trigger types, in list order.
+ */
+export const newAnimationTriggers = (blockAnimator, blockName) => {
+	const allowed = getAllowedTriggers(blockName);
+	return TRIGGER_TYPES.filter((type) =>
+		canAddAnimation(blockAnimator, type, allowed)
+	);
+};
 
 /**
  * Collapsible "New Animation" panel: choose a trigger and a name, create.
@@ -41,12 +58,10 @@ export default function NewAnimationForm({ clientId }) {
 	);
 	const { addAnimation, setActiveAnimation } = useDispatch(store);
 
-	const triggerOptions = useMemo(() => {
-		const allowed = getAllowedTriggers(blockName);
-		return TRIGGER_TYPES.filter((type) =>
-			canAddAnimation(blockAnimator, type, allowed)
-		);
-	}, [blockAnimator, blockName]);
+	const triggerOptions = useMemo(
+		() => newAnimationTriggers(blockAnimator, blockName),
+		[blockAnimator, blockName]
+	);
 
 	// Form input (local until submitted).
 	const [name, setName] = useState('');
@@ -56,9 +71,19 @@ export default function NewAnimationForm({ clientId }) {
 	// nothing to create (B21), and nothing to paste either.
 	if (!triggerOptions.length && !copied) return null;
 
+	// The placeholder, and the name when the field is left empty (it
+	// follows the trigger).
+	const defaultName = defaultAnimationName(
+		blockAnimator?.animations,
+		triggerType
+	);
+
 	const onSubmit = (e) => {
 		e.preventDefault();
-		addAnimation(clientId, { name, triggerType });
+		addAnimation(clientId, {
+			name: name.trim() || defaultName,
+			triggerType,
+		});
 		setName('');
 		setTriggerType('');
 	};
@@ -119,9 +144,8 @@ export default function NewAnimationForm({ clientId }) {
 									hideLabelFromVision
 									value={name}
 									onChange={setName}
-									placeholder={__('Add name', 'animando')}
+									placeholder={defaultName}
 									maxLength={23}
-									required
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
 								/>

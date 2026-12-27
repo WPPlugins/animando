@@ -8,7 +8,8 @@ import { isAllowedBlock } from '../settings';
 import { store } from '../store';
 import { resolveValues } from '../../shared/properties';
 import { toCssStyle } from '../../shared/units';
-import { blockSelector, setBlockStyle, measureCanvas } from '../helpers/canvas';
+import { blockSelector, setBlockStyle } from '../helpers/canvas';
+import { useCanvasSize } from '../hooks/useCanvasSize';
 
 /**
  * Canvas behaviour of animatable blocks (filter `editor.BlockListBlock`):
@@ -35,6 +36,9 @@ import { blockSelector, setBlockStyle, measureCanvas } from '../helpers/canvas';
 function AnimatedBlockListBlock({ BlockListBlock, ...props }) {
 	const { clientId, isSelected, wrapperProps = {} } = props;
 	const { ensureUniqueBlockId } = useDispatch(store);
+	// Measured outside the selector, and only for the selected block: a
+	// measurement in the callback ran on every editor change (CQ-57).
+	const canvasSize = useCanvasSize(isSelected ? clientId : null);
 
 	// Every animatable block of the canvas runs this: only the selected one
 	// reads the preview values.
@@ -46,11 +50,11 @@ function AnimatedBlockListBlock({ BlockListBlock, ...props }) {
 				// The block measured in the canvas: a unit change inside a
 				// span (0.6.12).
 				previewValues: isSelected
-					? s.getPreviewValues(clientId, measureCanvas(clientId))
+					? s.getPreviewValues(clientId, canvasSize)
 					: null,
 			};
 		},
-		[clientId, isSelected]
+		[clientId, isSelected, canvasSize]
 	);
 
 	useEffect(() => {

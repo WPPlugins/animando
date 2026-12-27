@@ -4,7 +4,7 @@
  * values.
  */
 /** @import { BlockAnimator, Animation, Keyframe, AnimValue, StartingPoint, Playback } from './types' */
-import { PROPERTIES, isProperty } from '../properties';
+import { PROPERTIES, PROPERTY_KEYS, isProperty } from '../properties';
 import { TRIGGERS } from '../triggers';
 import { START_MODES } from './factories';
 import { updateKeyframesTabWith, without } from './internal';
@@ -53,8 +53,10 @@ export const setStartValue = (ba, animId, key, value) =>
  * Add a property to a custom starting point (0.6.12, the start panel's
  * "Add property"): the first keyframe gets it too, at its default, unless
  * it already sets it, so the block animates back to normal (rule 3 would
- * otherwise hold the start). Only when it is added: later edits and
- * removing it from the start don't touch the first keyframe.
+ * otherwise hold the start). Later edits of the start don't touch the
+ * first keyframe; removing the property from the start takes it back out
+ * of the first keyframe while it is still at its default (1.1.1, see
+ * `removeStartValue()`).
  *
  * @param {BlockAnimator} ba
  * @param {string}        animId
@@ -94,6 +96,12 @@ export const addStartValue = (ba, animId, key, value) =>
 
 /**
  * Remove one starting value: the starting point is at its default there.
+ * The first keyframe loses the property too while it holds the property's
+ * default (1.1.1, user 2026-12-16; what `addStartValue()` put there, so
+ * add then remove leaves the keyframes as they were). Any other value in
+ * the first keyframe is the user's and stays. A first keyframe left with
+ * no values stays, empty (the block passes through it). Before 1.1.1
+ * (0.6.12) removing it left the first keyframe alone.
  *
  * @param {BlockAnimator} ba
  * @param {string}        animId
@@ -103,8 +111,34 @@ export const addStartValue = (ba, animId, key, value) =>
 export const removeStartValue = (ba, animId, key) =>
 	updateKeyframesTabWith(ba, animId, (anim) => {
 		if (!(key in (anim.from.values ?? {}))) return anim;
+		const [first, ...rest] = anim.keyframes ?? [];
+		const atDefault =
+			isProperty(key) &&
+			first?.values?.[key] !== undefined &&
+			first.values[key] !== null &&
+			first.values[key].value === PROPERTIES[key].default.value;
 		return {
 			...anim,
 			from: { ...anim.from, values: without(anim.from.values, key) },
+			keyframes: atDefault
+				? [{ ...first, values: without(first.values, key) }, ...rest]
+				: anim.keyframes,
 		};
 	});
+
+/**
+ * Whether the "Start from…" panel lists properties (1.1.1): a custom
+ * starting point that sets at least one. The panel's own rule, not the
+ * stored values alone: values kept from "custom" while "Last animation" is
+ * ticked (`setStartMode()`) aren't listed. While it lists some, the
+ * "Last animation" box is hidden; while "Last animation" is ticked, the
+ * properties and "Add property" are.
+ *
+ * @param {StartingPoint} from
+ * @return {boolean} True when properties are listed.
+ */
+export const listsStartValues = (from) =>
+	from?.mode === 'custom' &&
+	PROPERTY_KEYS.some(
+		(key) => from.values?.[key] !== undefined && from.values?.[key] !== null
+	);

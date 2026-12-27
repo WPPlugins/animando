@@ -7,7 +7,7 @@
 /** @import { Thunk } from './internal' */
 import { store as blockEditorStore } from '@wordpress/block-editor';
 import * as model from '../../../shared/model/animations';
-import { migrate } from '../../../shared/model/migrate';
+import { readBlockAnimator } from '../read';
 import { ATTRIBUTE } from '../constants';
 
 /**
@@ -21,7 +21,9 @@ import { ATTRIBUTE } from '../constants';
 export const updateBlockAnimator =
 	(clientId, updater) =>
 	({ registry }) => {
-		const current = migrate(
+		// The editor's view (CQ-58): what an edit starts from is what the
+		// sidebar shows.
+		const current = readBlockAnimator(
 			registry.select(blockEditorStore).getBlockAttributes(clientId)?.[
 				ATTRIBUTE
 			]

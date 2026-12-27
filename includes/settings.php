@@ -24,6 +24,9 @@ const BLOCK_ANIMATOR_OVERFLOW_MODES = [ 'content', 'page', 'off' ];
 /** Slug of Settings › Block Animator (admin page `settings_page_{slug}`). */
 const BLOCK_ANIMATOR_SETTINGS_PAGE = 'block-animator-settings';
 
+/** "Rate Animando" in the Settings footer (1.1.0): the plugin's reviews on WordPress.org. */
+const BLOCK_ANIMATOR_REVIEW_URL = 'https://wordpress.org/support/plugin/animando/reviews/#new-post';
+
 /**
  * Tabs of the page (0.6.5), in order: `?tab=…`, General by default.
  * General, Blocks and Advanced have a form each (BLOCK_ANIMATOR_FORM_TABS);

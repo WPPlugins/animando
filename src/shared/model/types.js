@@ -74,7 +74,8 @@
  * `buildTimeline()`; rules per trigger in `../playback.js`.
  *
  * @typedef {Object} Playback
- * @property {number}  repeat      Extra cycles: 0–10, or −1 = endless.
+ * @property {number}  repeat      Extra cycles: 0–9 (2–10 plays; 10 saved
+ *                                 before 1.1.0 plays as saved), or −1 = endless.
  * @property {boolean} yoyo        Back and forth (else each cycle restarts).
  * @property {number}  repeatDelay Seconds between cycles.
  */

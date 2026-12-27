@@ -57,7 +57,7 @@ export default function ChangeTriggerModal({ clientId, animation, onClose }) {
 			'animando'
 		),
 		endless: __(
-			'∞ (endless) becomes 10 repeats: this trigger can’t repeat endlessly.',
+			'∞ (endless) becomes 10 ×: this trigger can’t repeat endlessly.',
 			'animando'
 		),
 	};

@@ -1,13 +1,9 @@
 // WP
-import {
-	RangeControl,
-	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- The field of Styles › Dimensions (Padding, Margin); unchanged since WordPress 6.7.
-	__experimentalUnitControl as UnitControl,
-} from '@wordpress/components';
+import { RangeControl } from '@wordpress/components';
 // Block Animator
+import { UnitControl } from '../../wp-compat';
 import { PROPERTIES } from '../../../shared/properties';
 import { convertValue } from '../../../shared/units';
-import { measureCanvas } from '../../helpers/canvas';
 import { useNumberInput, parseNumberInput } from '../../hooks/useNumberInput';
 
 /**
@@ -20,15 +16,16 @@ import { useNumberInput, parseNumberInput } from '../../hooks/useNumberInput';
  * box falls back to the default when it loses focus.
  *
  * @param {Object}   props
- * @param {string}   props.clientId Block (for the conversion's sizes).
- * @param {string}   props.property Property name.
- * @param {string}   props.label    Label (visually hidden: the row shows it).
- * @param {Object}   [props.value]  Stored `{ value, unit }` (default if unset).
- * @param {Function} props.onChange `( { value, unit } ) => void`.
+ * @param {Object}   props.canvasSize The block and window sizes for the
+ *                                    conversion (`useCanvasSize()`).
+ * @param {string}   props.property   Property name.
+ * @param {string}   props.label      Label (visually hidden: the row shows it).
+ * @param {Object}   [props.value]    Stored `{ value, unit }` (default if unset).
+ * @param {Function} props.onChange   `( { value, unit } ) => void`.
  * @return {JSX.Element} Field.
  */
 export default function UnitField({
-	clientId,
+	canvasSize,
 	property,
 	label,
 	value,
@@ -67,12 +64,7 @@ export default function UnitField({
 				onUnitChange={(unit) => {
 					if (unit !== current.unit) {
 						onChange(
-							convertValue(
-								property,
-								current,
-								unit,
-								measureCanvas(clientId)
-							)
+							convertValue(property, current, unit, canvasSize)
 						);
 					}
 				}}

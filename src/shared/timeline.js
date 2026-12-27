@@ -33,6 +33,29 @@ import {
 	setsProperty,
 } from './tracks';
 
+/** Rotations, in degrees. */
+const ROTATIONS = ['rotation', 'rotationX', 'rotationY'];
+
+/**
+ * Where the last animation ended, without its whole turns: 360° looks as
+ * 0°, so a Spin from the last animation turns again on the next run
+ * instead of starting at 360° and staying there (release check 1.1.0,
+ * round 1). The sign is kept: -90° stays -90°, -450° is -90°.
+ *
+ * @param {AnimValues} values Complete values.
+ * @return {AnimValues} The same values, rotations less their whole turns.
+ */
+const lessWholeTurns = (values) => {
+	const out = { ...values };
+	for (const key of ROTATIONS) {
+		const val = out[key];
+		if (val?.unit === 'deg' && Math.abs(val.value) >= 360) {
+			out[key] = { ...val, value: val.value % 360 || 0 };
+		}
+	}
+	return out;
+};
+
 /**
  * Values the animation starts from, complete (defaults filled in).
  *
@@ -45,7 +68,7 @@ export const getStartValues = (animation, previousValues) => {
 	const { mode, values } = animation.from;
 	if (mode === 'custom') return resolveValues(values);
 	if (mode === 'previous' && previousValues) {
-		return resolveValues(previousValues);
+		return lessWholeTurns(resolveValues(previousValues));
 	}
 	return resolveValues();
 };

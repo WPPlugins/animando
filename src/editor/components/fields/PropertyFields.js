@@ -19,7 +19,7 @@ import { PROPERTIES } from '../../../shared/properties';
 import { setsProperty } from '../../../shared/tracks';
 import { store, START_PANEL } from '../../store';
 import { usePanelValues } from '../../hooks/usePanelValues';
-import { measureCanvas } from '../../helpers/canvas';
+import { useCanvasSize } from '../../hooks/useCanvasSize';
 import { PROPERTY_ORDER, propertyLabel } from '../../propertyLabels';
 import UnitField from './UnitField';
 import RangeField from './RangeField';
@@ -68,6 +68,8 @@ export default function PropertyFields({ clientId, animationId, keyframeId }) {
 	);
 	// @wordpress/data types useRegistry() as a bare Function.
 	const registry = /** @type {any} */ (useRegistry());
+	// For unit conversions: measured once here, not by each field (CQ-57).
+	const canvasSize = useCanvasSize(clientId);
 	const added = PROPERTY_ORDER.filter((key) => setsProperty(values, key));
 	const available = PROPERTY_ORDER.filter((key) => !added.includes(key));
 
@@ -82,7 +84,7 @@ export default function PropertyFields({ clientId, animationId, keyframeId }) {
 							clientId,
 							animationId,
 							keyframeId,
-							measureCanvas(clientId)
+							canvasSize
 						);
 		addValue(key, shown?.[key] ?? PROPERTIES[key].default);
 	};
@@ -133,7 +135,7 @@ export default function PropertyFields({ clientId, animationId, keyframeId }) {
 						<div className={`fields-wrapper fields-${key}`}>
 							{hasUnit(key) ? (
 								<UnitField
-									clientId={clientId}
+									canvasSize={canvasSize}
 									property={key}
 									label={label}
 									value={values[key]}

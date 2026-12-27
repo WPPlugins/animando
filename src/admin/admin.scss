@@ -597,3 +597,12 @@
 	font-size: 12px;
 	font-style: italic;
 }
+
+// "Rate Animando" (1.1.0): a plain link under the settings, on every tab.
+.ba-settings-footer {
+	margin: 2em 0 0;
+	padding-top: 1em;
+	border-top: 1px solid #dcdcde;
+	color: #646970;
+	text-align: right;
+}

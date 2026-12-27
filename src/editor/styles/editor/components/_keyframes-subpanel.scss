@@ -75,6 +75,11 @@
 				.keyframe-subpanel-content {
 					padding: 0.5rem;
 
+					// "Last animation" (a p before 1.1.1: its margins).
+					.start-last-animation {
+						margin: 1em 0;
+					}
+
 					.fields-keyframe-start-state {
 						display: none;
 

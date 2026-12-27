@@ -31,6 +31,8 @@
  *                                  (each step of a multi-step preset).
  * @property {AnimValue} [distance] Presets with a direction, and Shake
  *                                  (px or %).
+ * @property {string}    [start]    'previous': "Start from: Last animation"
+ *                                  (1.1.0; applied in `presetOutput()`).
  */
 
 /**
@@ -144,9 +146,10 @@ const bounce = (o) => {
  * The presets, in list order. `distance`: default distance, for presets
  * that have the option. `retired`: no longer offered, still known, so an
  * animation that uses it keeps its options and what it plays (Bounce In,
- * replaced by Bounce in 0.6.10).
+ * replaced by Bounce in 0.6.10). `startFrom: false`: no "Start from" in
+ * the Presets tab (`offersStartFrom()`).
  *
- * @type {{name: string, group: 'entrance'|'attention', duration: number, ease: string, distance?: AnimValue, retired?: boolean, build: Function}[]}
+ * @type {{name: string, group: 'entrance'|'attention', duration: number, ease: string, distance?: AnimValue, retired?: boolean, startFrom?: boolean, build: Function}[]}
  */
 const LIST = [
 	{
@@ -287,6 +290,9 @@ const LIST = [
 		duration: 0.6,
 		ease: 'power1.inOut',
 		distance: val(10, 'px'),
+		// It sets Move X itself (around 0): it can't keep a move to the
+		// side from the last animation (release check 1.1.0, round 1).
+		startFrom: false,
 		build: (o) =>
 			attention(
 				[
@@ -305,6 +311,10 @@ const LIST = [
 		duration: 1,
 		ease: 'power2.out',
 		distance: val(24, 'px'),
+		// It sets Move Y itself (up, then back to 0): it can't keep a move
+		// up or down from the last animation (release check 1.1.0, round 2:
+		// after an entrance that ends 20vh lower, it went back up to 0).
+		startFrom: false,
 		build: bounce,
 	},
 ];
@@ -447,4 +457,34 @@ export const resolvePresetOptions = (name, options = {}) => {
 export const generatePreset = (name, options) => {
 	const preset = getPreset(name);
 	return preset ? preset.build(resolvePresetOptions(name, options)) : null;
+};
+
+/**
+ * Whether a preset's output has a start of its own: a custom start (the
+ * entrances: fade, slide, zoom… whose start is the effect) or "last
+ * animation" (a saved preset). Effects (pulse, shake…) start from the
+ * normal position.
+ *
+ * @param {?{from: Object}} out generatePreset()'s output.
+ * @return {boolean} True if it has.
+ */
+export const hasOwnStart = (out) =>
+	!!out &&
+	(out.from?.mode !== 'default' ||
+		Object.keys(out.from?.values ?? {}).length > 0);
+
+/**
+ * Whether the Presets tab offers "Start from" for a preset (1.1.0): only
+ * for presets that start from the normal position (`hasOwnStart()`); saved
+ * presets by the same rule. Not for a preset marked `startFrom: false`
+ * (Shake and Bounce: they set Move X or Move Y themselves, so a move on
+ * that axis would not be kept).
+ * Unknown presets: no.
+ *
+ * @param {string} name
+ * @return {boolean} True if offered.
+ */
+export const offersStartFrom = (name) => {
+	const out = generatePreset(name, {});
+	return !!out && !hasOwnStart(out) && getPreset(name)?.startFrom !== false;
 };

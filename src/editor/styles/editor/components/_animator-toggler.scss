@@ -3,27 +3,6 @@
 	.animator-toggler {
 		padding: 1rem;
 
-		// Playback toggle: the state ("Playing"), and on hover or keyboard
-		// focus the action a click does ("Pause").
-		.playback-toggle {
-
-			.playback-action {
-				display: none;
-			}
-
-			&:hover,
-			&:focus-visible {
-
-				.playback-state {
-					display: none;
-				}
-
-				.playback-action {
-					display: inline;
-				}
-			}
-		}
-
 		.two-cols {
 			justify-content: space-between;
 
@@ -39,4 +18,138 @@
 .block-animator .other-animation-notice,
 .interface-complementary-area .disabled-notice {
 	margin: 0.5rem 1rem;
+}
+
+// Playback toggle, in the sidebar and in "Block Animations" (1.1.0): the
+// state ("Playing"), and on hover or keyboard focus the action a click
+// does ("Pause").
+.block-animator,
+.block-animator-inspector {
+
+	.playback-toggle {
+
+		.playback-action {
+			display: none;
+		}
+
+		// The text only, not the icon (release check 1.1.0, round 3). The
+		// accessible name is the button's label, in normal case.
+		.playback-state,
+		.playback-action {
+			text-transform: uppercase;
+			font-size: 10px;
+		}
+
+		&:hover,
+		&:focus-visible {
+
+			.playback-state {
+				display: none;
+			}
+
+			.playback-action {
+				display: inline;
+			}
+		}
+
+		// Animando disabled in Settings: the state only, greyed.
+		&.is-stopped {
+			opacity: 0.6;
+			cursor: default;
+
+			&:hover {
+				text-decoration: none;
+			}
+
+			&:hover .playback-state,
+			&:focus-visible .playback-state {
+				display: inline;
+			}
+		}
+	}
+}
+
+// "Block Animations" in the block's Settings tab (1.1.0).
+// The inspector's 16px under every control but the last: not in the panel
+// (one class more than core's rule, whichever stylesheet loads last).
+.block-editor-block-inspector .block-animator-inspector .components-base-control {
+	margin-bottom: 0;
+}
+
+.block-animator-inspector {
+
+	.text-icon-button {
+		display: flex;
+		align-items: center;
+		gap: 0.2rem;
+	}
+
+	// Tabler icons are strokes: the inspector's button fill would fill them
+	// (release check 1.1.0, round 2: none of the panel's icons).
+	.components-button svg {
+		fill: none;
+	}
+
+	.components-panel__row.block-animations-switch {
+		justify-content: space-between;
+		border: 1px dotted #cfcfcf;
+		padding: 4px 12px;
+	}
+
+	.block-animations-list {
+		margin: 1rem 0 0;
+	}
+
+	.block-animations-item {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: start;
+		gap: 0.25rem 0.75rem;
+		margin: 0 0 0.75rem;
+
+		// Release check 1.1.0, round 3: a dotted line between animations.
+		&:not(:last-child) {
+			border-bottom: 1px dotted #cfcfcf;
+			padding: 0 0 0.75rem;
+		}
+	}
+
+	.block-animations-name {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.block-animations-trigger {
+		color: #757575;
+	}
+
+	.block-animations-actions {
+		display: flex;
+		gap: 0.25rem;
+
+		// Release check 1.1.0, round 3 (Icon draws them at 22).
+		svg {
+			width: 20px;
+			height: auto;
+		}
+	}
+
+	// Above the on/off row (release check 1.1.0, round 4), centred (1.1.1).
+	.block-animations-disabled {
+		margin: 0;
+		padding-bottom: 10px;
+		text-align: center;
+		color: #757575;
+	}
+
+	.block-animations-none {
+		margin: 1rem 0 0;
+	}
+
+	.block-animations-create {
+		width: 100%;
+		justify-content: center;
+		margin-top: 1rem;
+	}
 }

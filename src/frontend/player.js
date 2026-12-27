@@ -119,9 +119,10 @@ const isLoadLoop = (animation) =>
  *   click or hover animation (O5, decided 2026-10-28: a finite loop of up
  *   to 10 cycles blocked them until it ended); one that plays once still
  *   runs to its end;
- * - a hover animation, to a click animation (B29: arriving with the pointer
- *   and clicking at once, or one tap on a phone, starts the hover first;
- *   the click must still play). A hover doesn't interrupt a click.
+ * - a hover animation, to a click animation, with "Start immediately" only
+ *   (below); with "Let it finish" the click waits for the end of the
+ *   hover's cycle (`waitsForCycle()`, 1.1.1). A hover doesn't interrupt a
+ *   click.
  *
  * - any animation, to the block's load animation (0.6.10): it plays once
  *   per page, and a block entering from `opacity: 0` would stay invisible
@@ -146,8 +147,30 @@ export const givesWay = (running, next, startImmediately = false) => {
 	if (type === 'load' && getPlayback(running).repeat !== 0) {
 		return ['click', 'hover'].includes(nextType);
 	}
-	return type === 'hover' && nextType === 'click';
+	return false;
 };
+
+/**
+ * Whether a new animation waits for the running one's cycle to end, then
+ * plays (it's queued, never dropped): a click during a hover of the same
+ * block, with "Let it finish" (1.1.1, user 2026-12-16). Until 1.1.0 the
+ * click cut the hover at once (B29, 0.5.3), and a spin stopped halfway left
+ * the block tilted under the click's animation. The hover's loop (a number
+ * of repeats, ∞ or "repeat while over") ends with that cycle. B29's case
+ * still plays both: a pointer arriving and clicking at once gets the
+ * hover's first cycle, then the click. With "Start immediately" the click
+ * cuts the hover (`givesWay()`).
+ *
+ * @param {import('../shared/model/types').Animation} running
+ * @param {import('../shared/model/types').Animation} next
+ * @param {boolean}                                   [startImmediately] The site's setting.
+ * @return {boolean} True to queue `next` until `running`'s cycle ends.
+ */
+export const waitsForCycle = (running, next, startImmediately = false) =>
+	!startImmediately &&
+	running !== next &&
+	running?.trigger.type === 'hover' &&
+	next.trigger.type === 'click';
 
 /*
  * Endless loops pause while their block is off-screen (CQ-20): the loop is
@@ -200,6 +223,8 @@ export class BlockPlayer {
 		this.finishing = false;
 		/** An endless load animation to start when the device is on again. */
 		this.waitingLoop = null;
+		/** A click waiting for the running hover's cycle (`waitsForCycle()`). */
+		this.queued = null;
 	}
 
 	/**
@@ -215,6 +240,7 @@ export class BlockPlayer {
 
 	/** The device turned off (a rotation): stop, whatever runs. */
 	deviceOff() {
+		this.queued = null;
 		if (this.isRunning) {
 			if (isLoadLoop(this.current)) this.waitingLoop = this.current;
 			this.timeline.stop();
@@ -278,18 +304,28 @@ export class BlockPlayer {
 		}
 
 		if (this.isRunning) {
-			// The pointer came back while a hover loop was finishing: go on.
+			// The pointer came back while a hover loop was finishing: go on
+			// (not when a click waits for the end of the cycle).
 			if (this.current === animation && this.finishing) {
+				if (this.queued) return;
 				this.timeline.keepRepeating();
 				this.finishing = false;
 				return;
 			}
-			// The running animation gives way: the block continues from where
-			// it was.
 			const running = this.current;
-			if (!givesWay(running, animation, this.data.startImmediately)) {
+			const { startImmediately } = this.data;
+			// A click during a hover: after the hover's cycle.
+			if (waitsForCycle(running, animation, startImmediately)) {
+				this.queued = animation;
+				if (this.timeline.finishCycle()) this.finishing = true;
 				return;
 			}
+			// The running animation gives way: the block continues from where
+			// it was.
+			if (!givesWay(running, animation, startImmediately)) {
+				return;
+			}
+			this.queued = null;
 			this.lastValues = readValues(
 				this.element,
 				getEndValues(running, this.lastValues)
@@ -326,6 +362,10 @@ export class BlockPlayer {
 						? readValues(this.element, endValues)
 						: endValues;
 					this.finishRun();
+					// A click that waited for this cycle plays now.
+					const next = this.queued;
+					this.queued = null;
+					if (next) this.play(next);
 				},
 				onInterrupt: () => this.finishRun(),
 			},

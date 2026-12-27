@@ -6,9 +6,11 @@ import { Button, PanelRow, SelectControl } from '@wordpress/components';
 import { store } from '../../store';
 import {
 	offeredPresets,
+	offersStartFrom,
 	DISTANCE_UNITS,
 	resolvePresetOptions,
 } from '../../../shared/presets';
+import { TRIGGERS } from '../../../shared/triggers';
 import { getKeyframesTab } from '../../../shared/model/animations';
 import { EASE_OPTIONS } from '../../easeOptions';
 import FallbackNumberControl from '../fields/FallbackNumberControl';
@@ -92,6 +94,37 @@ export default function PresetFields({
 				value={preset.name}
 				onChange={(name) => set({ name })}
 			/>
+			{TRIGGERS[animation.trigger.type]?.allowPreviousStart &&
+				offersStartFrom(preset.name) && (
+					<SelectControl
+						className="preset-start-from"
+						label={__('Start from', 'animando')}
+						value={
+							preset.options.start === 'previous'
+								? 'previous'
+								: ''
+						}
+						options={[
+							{
+								label: __('Normal position', 'animando'),
+								value: '',
+							},
+							{
+								label: __('Last animation', 'animando'),
+								value: 'previous',
+							},
+						]}
+						onChange={(start) =>
+							setOption('start', start || undefined)
+						}
+						help={__(
+							'For more, use “Edit as keyframes” and set “Start from…” there.',
+							'animando'
+						)}
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+					/>
+				)}
 			<PanelRow className="has-cols two-cols">
 				<FallbackNumberControl
 					label={__('Duration', 'animando')}

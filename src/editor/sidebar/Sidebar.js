@@ -2,18 +2,18 @@
 import { __ } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
 import { PluginSidebar } from '@wordpress/editor';
-import { PanelBody, Notice } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { store as blockEditorStore } from '@wordpress/block-editor';
 // Block Animator
 import {
 	allowedBlocks,
 	isAllowedBlock,
-	isDisabled,
 	isOffInSettings,
 	settingsUrl,
 } from '../settings';
 import BlockPanel from './BlockPanel';
+import DisabledNotice from '../components/DisabledNotice';
 
 /**
  * The "Block Animator" sidebar: the animator for the selected block, or a
@@ -60,18 +60,8 @@ export default function Sidebar() {
 			name="block-animator/sidebar"
 			title={__('Animando', 'animando')}
 		>
-			{isDisabled && (
-				<Notice
-					status="warning"
-					isDismissible={false}
-					className="disabled-notice"
-				>
-					{__(
-						'Animando is disabled in Settings › Animando: animations are kept, but none plays on the site.',
-						'animando'
-					)}
-				</Notice>
-			)}
+			{/* Above the block's on/off row (release check 1.1.0, round 3). */}
+			<DisabledNotice />
 			{clientId && isAllowedBlock(blockName) ? (
 				// key: a new block gets a fresh panel (and closes the old one's panels)
 				<BlockPanel key={clientId} clientId={clientId} />

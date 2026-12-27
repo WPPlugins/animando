@@ -8,6 +8,7 @@
 import { store as blockEditorStore } from '@wordpress/block-editor';
 import * as model from '../../../shared/model/animations';
 import { ATTRIBUTE } from '../constants';
+import { markNextChangeAsNotPersistent } from '../../wp-compat';
 
 /** Blocks that show a saved part or pattern (see savedBlockKey). */
 const SHARED_CONTAINERS = ['core/template-part', 'core/block'];
@@ -87,7 +88,7 @@ export const ensureUniqueBlockId =
 				if (!own || firstWithId.get(own.id) === savedBlockKey(be, id)) {
 					return;
 				}
-				editor.__unstableMarkNextChangeAsNotPersistent();
+				markNextChangeAsNotPersistent(editor);
 				editor.updateBlockAttributes(id, {
 					[ATTRIBUTE]: model.regenerateBlockId(own),
 				});

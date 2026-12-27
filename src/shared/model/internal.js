@@ -6,7 +6,7 @@
 /** @import { BlockAnimator, Animation, Keyframe, AnimValue, StartingPoint, Playback } from './types' */
 import { TRIGGERS } from '../triggers';
 import { DEFAULT_PLAYBACK, sanitizePlayback } from '../playback';
-import { generatePreset } from '../presets';
+import { generatePreset, offersStartFrom } from '../presets';
 import { createKeyframe } from './factories';
 import { withExt } from './ext';
 import { getMode, getKeyframesTab } from './presets';
@@ -35,6 +35,13 @@ export const updateAnimationWith = (ba, animId, fn) => {
  * added, and `previous` as starting point only where the trigger allows it
  * (else `default`).
  *
+ * "Start from: Last animation" (1.1.0, the option `start: 'previous'`):
+ * a preset that offers it (an effect that starts from the normal position:
+ * pulse, spin, bounce…; `offersStartFrom()`) starts from where the block's last animation
+ * ended, where the trigger allows it. Any other value of `start` is
+ * ignored; an older version ignores the option (its preset output starts
+ * from the normal position, as before).
+ *
  * @param {import('./types').Trigger} trigger
  * @param {string}                    name    Preset.
  * @param {Object}                    options Preset options.
@@ -45,11 +52,16 @@ export const presetOutput = (trigger, name, options) => {
 	const out = generatePreset(name, options);
 	if (!out) return null;
 	const previousOk = !!TRIGGERS[trigger.type]?.allowPreviousStart;
+	const fromLast =
+		previousOk && options?.start === 'previous' && offersStartFrom(name);
+	let from = { mode: out.from.mode, values: cloneValues(out.from.values) };
+	if (out.from.mode === 'previous' && !previousOk) {
+		from = { mode: 'default', values: {} };
+	} else if (fromLast) {
+		from = { mode: 'previous', values: {} };
+	}
 	return {
-		from:
-			out.from.mode === 'previous' && !previousOk
-				? { mode: 'default', values: {} }
-				: { mode: out.from.mode, values: cloneValues(out.from.values) },
+		from,
 		// A saved preset's keyframes carry their add-on data (CQ-65).
 		keyframes: out.keyframes.map((kf) =>
 			withExt(
@@ -114,7 +126,7 @@ export function cloneValues(values) {
  * An animation's motion fitted to its trigger (Paste animation, Change
  * trigger): "start from previous" becomes the default start where the
  * trigger has nothing before it (Load), a preset is generated again for
- * the trigger, and the playback is cleaned for it (∞ becomes 10 repeats
+ * the trigger, and the playback is cleaned for it (∞ becomes 10 plays
  * where it can't loop; a default playback is left out).
  *
  * @param {Animation} anim

@@ -3,9 +3,10 @@ import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
 // Others
-import { TbPlayerPlay, TbPlayerPause } from 'react-icons/tb';
+import { TbPlayerPlay, TbPlayerPause, TbPlayerStop } from 'react-icons/tb';
 // Block Animator
 import { store } from '../store';
+import { isDisabled } from '../settings';
 import Icon from './Icon';
 
 /**
@@ -14,6 +15,11 @@ import Icon from './Icon';
  * keyboard focus, the action a click does — "Pause" / "Play" (CSS swaps the
  * two texts). The accessible label says the action (no `aria-pressed`:
  * WordPress' Button would then render it in its dark "pressed" style).
+ *
+ * With Animando disabled in Settings nothing plays on the site: the button
+ * shows "Stopped", greyed, with no action (1.1.0). Disabled but focusable
+ * (`accessibleWhenDisabled`), so its label can say why. The block's own
+ * Playing/Paused value is kept, and shows again when Animando is enabled.
  *
  * @param {Object} props
  * @param {string} props.clientId
@@ -25,6 +31,28 @@ export default function PlaybackToggle({ clientId }) {
 		[clientId]
 	);
 	const { setEnabled } = useDispatch(store);
+
+	if (isDisabled) {
+		return (
+			<Button
+				className="component-button playback-toggle is-stopped"
+				label={__(
+					'Stopped: Animando is disabled in Settings',
+					'animando'
+				)}
+				showTooltip
+				disabled
+				accessibleWhenDisabled
+			>
+				<span className="text-icon-button">
+					<span className="playback-state">
+						{__('Stopped', 'animando')}
+					</span>
+					<Icon icon={TbPlayerStop} />
+				</span>
+			</Button>
+		);
+	}
 
 	return (
 		<Button

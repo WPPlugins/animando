@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Animando – The Block Animator 1.0.6\n"
+"Project-Id-Version: Animando – The Block Animator 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animando\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T15:56:03+01:00\n"
+"POT-Creation-Date: 2026-12-16T19:34:23+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animando\n"
@@ -82,7 +82,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/new-blocks.php:230
-#: includes/settings.php:497
+#: includes/settings.php:500
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -99,6 +99,7 @@ msgid "Read the FAQ"
 msgstr ""
 
 #: includes/page-builders.php:84
+#: renders/settings-page.php:540
 #: build/admin.js:24
 msgid "(opens in a new tab)"
 msgstr ""
@@ -136,27 +137,27 @@ msgstr ""
 msgid "At least one preset must stay visible."
 msgstr ""
 
-#: includes/settings.php:183
+#: includes/settings.php:186
 msgid "Settings not saved: the list of blocks could not be read. Reload the page and try again."
 msgstr ""
 
 #. translators: %d: the PHP setting max_input_vars.
-#: includes/settings.php:194
+#: includes/settings.php:197
 #, php-format
 msgid "Settings not saved: the server received only part of the form. PHP accepts %d fields per request (max_input_vars) and this page has more. Allow fewer blocks, or ask your host to raise max_input_vars."
 msgstr ""
 
-#: includes/settings.php:207
-#: includes/settings.php:208
-#: build/editor.js:27
+#: includes/settings.php:210
+#: includes/settings.php:211
+#: build/editor.js:28
 msgid "Animando"
 msgstr ""
 
-#: includes/settings.php:229
+#: includes/settings.php:232
 msgid "Settings"
 msgstr ""
 
-#: includes/settings.php:510
+#: includes/settings.php:513
 msgid "Animando settings were reset to defaults."
 msgstr ""
 
@@ -234,8 +235,8 @@ msgstr ""
 #: renders/settings-page.php:143
 #: renders/settings-page.php:459
 #: build/admin.js:13
-#: build/editor.js:7
-#: build/editor.js:22
+#: build/editor.js:8
+#: build/editor.js:23
 msgid "Presets"
 msgstr ""
 
@@ -421,7 +422,7 @@ msgid "Incompatible blocks were tested and break with Animando (see the note nex
 msgstr ""
 
 #: renders/settings-page.php:461
-msgid "Save a preset from an animation’s Keyframes tab in the editor (⋮ › Save as preset…). Hidden presets leave the editor’s list, but keep playing in the animations that use them. Changes are saved at once."
+msgid "Save a preset from an animation’s Keyframes tab in the editor (Save as preset…, below the keyframes). Hidden presets leave the editor’s list, but keep playing in the animations that use them. Changes are saved at once."
 msgstr ""
 
 #: renders/settings-page.php:464
@@ -466,109 +467,114 @@ msgstr ""
 msgid "Reset Animando settings to defaults?"
 msgstr ""
 
+#: renders/settings-page.php:539
+msgid "Rate Animando on WordPress.org"
+msgstr ""
+
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Fade in"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Fade in Up"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Fade in Down"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Fade in Left"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Fade in Right"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Zoom In"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Zoom Out"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Slide In Up"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Slide In Down"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Slide In Left"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Slide In Right"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Flip X"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Flip Y"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Bounce In"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Rotate In"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Spin"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Pulse"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Shake"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:5
 #: build/editor.js:6
+#: build/editor.js:7
 msgid "Bounce"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:4
+#: build/editor.js:7
 msgid "Entrance"
 msgstr ""
 
 #: build/admin.js:1
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "Attention"
 msgstr ""
 
@@ -603,7 +609,7 @@ msgid "Built-in preset"
 msgstr ""
 
 #: build/admin.js:4
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Hidden"
 msgstr ""
 
@@ -618,9 +624,10 @@ msgid "Save"
 msgstr ""
 
 #: build/admin.js:5
-#: build/editor.js:22
+#: build/editor.js:19
 #: build/editor.js:23
 #: build/editor.js:24
+#: build/editor.js:25
 msgid "Cancel"
 msgstr ""
 
@@ -646,7 +653,7 @@ msgid "Rename “%s”"
 msgstr ""
 
 #: build/admin.js:6
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "Rename"
 msgstr ""
 
@@ -658,8 +665,8 @@ msgstr ""
 
 #: build/admin.js:7
 #: build/admin.js:10
-#: build/editor.js:18
-#: build/editor.js:25
+#: build/editor.js:19
+#: build/editor.js:26
 msgid "Delete"
 msgstr ""
 
@@ -742,12 +749,12 @@ msgid "Type"
 msgstr ""
 
 #: build/admin.js:13
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Preset"
 msgstr ""
 
 #: build/admin.js:13
-msgid "No saved presets yet: save one from an animation’s Keyframes tab in the editor (⋮ › Save as preset…)."
+msgid "No saved presets yet: save one from an animation’s Keyframes tab in the editor (Save as preset…, below the keyframes)."
 msgstr ""
 
 #. translators: %d: number of drafts.
@@ -953,30 +960,6 @@ msgid "Animation copied. Select another block to paste it."
 msgstr ""
 
 #: build/editor.js:3
-msgid "Pause the animations on the site"
-msgstr ""
-
-#: build/editor.js:3
-msgid "Play the animations on the site"
-msgstr ""
-
-#: build/editor.js:3
-msgid "Playing"
-msgstr ""
-
-#: build/editor.js:3
-msgid "Paused"
-msgstr ""
-
-#: build/editor.js:3
-msgid "Pause"
-msgstr ""
-
-#: build/editor.js:3
-msgid "Play"
-msgstr ""
-
-#: build/editor.js:3
 msgid "Leave empty to trigger the animation from this block. Or enter a class from another block's Advanced panel > Additional CSS Class(es)."
 msgstr ""
 
@@ -989,15 +972,11 @@ msgid "Not one class name: ignored, this block triggers the animation. Enter a s
 msgstr ""
 
 #: build/editor.js:3
-msgid "Repeated triggers of the same event won’t replay the animation."
-msgstr ""
-
-#: build/editor.js:3
 msgid "Play only once"
 msgstr ""
 
 #: build/editor.js:3
-msgid "Replays only after another animation on this block has played."
+msgid "Repeated triggers of the same event don’t replay the animation. It replays only after another animation on this block has played."
 msgstr ""
 
 #: build/editor.js:3
@@ -1029,315 +1008,447 @@ msgid "Hover options"
 msgstr ""
 
 #: build/editor.js:3
+msgid "Stopped: Animando is disabled in Settings"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Stopped"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Pause the animations on the site"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Play the animations on the site"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Playing"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Paused"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Pause"
+msgstr ""
+
+#: build/editor.js:3
+msgid "Play"
+msgstr ""
+
+#. translators: %d: a number, e.g. "Animation #2".
+#: build/editor.js:4
+#, js-format
+msgid "Animation #%d"
+msgstr ""
+
+#: build/editor.js:4
 msgid "New Animation"
 msgstr ""
 
-#: build/editor.js:3
-#: build/editor.js:23
+#: build/editor.js:4
+#: build/editor.js:24
 msgid "Trigger"
 msgstr ""
 
-#: build/editor.js:3
+#: build/editor.js:4
 msgid "Select trigger"
 msgstr ""
 
-#: build/editor.js:3
-#: build/editor.js:22
+#: build/editor.js:4
+#: build/editor.js:23
 msgid "Name"
 msgstr ""
 
-#: build/editor.js:3
-msgid "Add name"
-msgstr ""
-
-#: build/editor.js:3
+#: build/editor.js:4
 msgid "Create"
 msgstr ""
 
-#: build/editor.js:3
+#: build/editor.js:4
 msgid "or"
 msgstr ""
 
 #. translators: %s: trigger name, e.g. "On Mouse Hover".
-#: build/editor.js:4
-#: build/editor.js:23
+#: build/editor.js:5
+#: build/editor.js:24
 #, js-format
 msgid "%s is turned off for this block type."
 msgstr ""
 
-#: build/editor.js:4
-#: build/editor.js:23
+#: build/editor.js:5
+#: build/editor.js:24
 msgid "This block already has its Load animation."
 msgstr ""
 
 #. translators: 1: animation name, 2: trigger name, e.g. "On Page Load".
-#: build/editor.js:5
+#: build/editor.js:6
 #, js-format
 msgid "Paste “%1$s” (%2$s)"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
+msgid "Block Animations"
+msgstr ""
+
+#: build/editor.js:6
+#: build/editor.js:28
+msgid "Animations are off for this block type. Turn them on in <a>Settings › Animando</a>."
+msgstr ""
+
+#: build/editor.js:6
+msgid "Animando is disabled in <a>Settings</a>."
+msgstr ""
+
+#: build/editor.js:6
+#: build/editor.js:26
+msgid "Enabled"
+msgstr ""
+
+#: build/editor.js:6
+#: build/editor.js:26
+msgid "Disabled"
+msgstr ""
+
+#: build/editor.js:6
+msgid "No animations yet."
+msgstr ""
+
+#: build/editor.js:6
+msgid "Create new animation"
+msgstr ""
+
+#: build/editor.js:6
+msgid "Edit"
+msgstr ""
+
+#: build/editor.js:6
+#: build/editor.js:26
+msgid "Stop"
+msgstr ""
+
+#: build/editor.js:6
+#: build/editor.js:26
+msgid "Preview"
+msgstr ""
+
+#: build/editor.js:6
+msgid "Animations from other blocks were not kept."
+msgstr ""
+
+#: build/editor.js:6
+msgid "The transformed block’s animations were not kept."
+msgstr ""
+
+#: build/editor.js:6
+msgid "The group’s animations were removed."
+msgstr ""
+
+#: build/editor.js:6
 msgid "Power1"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Power2"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Power3"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Power4"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Back"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Circular"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Elastic"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Exponential"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Sine"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "Out"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "In"
 msgstr ""
 
-#: build/editor.js:5
+#: build/editor.js:6
 msgid "In-Out"
 msgstr ""
 
 #. translators: 1: ease family (e.g. "Bounce"), 2: direction ("In", "Out", "In-Out").
-#: build/editor.js:6
+#: build/editor.js:7
 #, js-format
 msgid "%1$s %2$s"
 msgstr ""
 
-#: build/editor.js:6
+#: build/editor.js:7
 msgid "None"
 msgstr ""
 
 #. translators: %s: preset name, e.g. "Bounce In".
-#: build/editor.js:7
+#: build/editor.js:8
 #, js-format
 msgid "%s (retired)"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Select a preset"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "My presets"
 msgstr ""
 
-#: build/editor.js:7
-#: build/editor.js:18
+#: build/editor.js:8
+msgid "Start from"
+msgstr ""
+
+#: build/editor.js:8
+msgid "Normal position"
+msgstr ""
+
+#: build/editor.js:8
+#: build/editor.js:11
+msgid "Last animation"
+msgstr ""
+
+#: build/editor.js:8
+msgid "For more, use “Edit as keyframes” and set “Start from…” there."
+msgstr ""
+
+#: build/editor.js:8
+#: build/editor.js:19
 msgid "Duration"
 msgstr ""
 
-#: build/editor.js:7
-#: build/editor.js:18
+#: build/editor.js:8
+#: build/editor.js:19
 msgid "Delay"
 msgstr ""
 
-#: build/editor.js:7
-#: build/editor.js:18
+#: build/editor.js:8
+#: build/editor.js:19
 msgid "Easing"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Preset default"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Distance"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Unit"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Replace the keyframes in the Keyframes tab with this preset?"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Edit as keyframes"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Move X"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Move Y"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Rotate"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Rotate X (3D)"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Rotate Y (3D)"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Size"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Opacity"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Blur"
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "Every property starts at its default. Add the ones the animation starts from."
 msgstr ""
 
-#: build/editor.js:7
+#: build/editor.js:8
 msgid "This keyframe sets nothing: the block passes through it. Add the properties it sets."
 msgstr ""
 
 #. translators: %s: a property, e.g. "Move X".
-#: build/editor.js:10
+#: build/editor.js:11
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
-#: build/editor.js:10
+#: build/editor.js:11
 msgid "Add property"
 msgstr ""
 
-#: build/editor.js:10
+#: build/editor.js:11
 msgid "Start from…"
 msgstr ""
 
-#: build/editor.js:10
-msgid "Last animation"
-msgstr ""
-
-#: build/editor.js:10
+#: build/editor.js:11
 msgid "animate on view"
 msgstr ""
 
 #. translators: %s: the Trigger element as typed, e.g. ".cta-button".
-#: build/editor.js:12
+#: build/editor.js:13
 #, js-format
 msgid "trigger %s"
 msgstr ""
 
-#: build/editor.js:12
+#: build/editor.js:13
 msgid "play once"
 msgstr ""
 
-#. translators: %s: number of repeats, e.g. "3".
-#: build/editor.js:14
+#. translators: %s: number of plays, e.g. "3".
+#: build/editor.js:15
 #, js-format
 msgid "%s×"
 msgstr ""
 
-#. translators: %s: number of repeats, e.g. "3×" or "∞".
-#: build/editor.js:16
+#. translators: %s: number of plays, e.g. "3×" or "∞".
+#: build/editor.js:17
 #, js-format
 msgid "%s back and forth"
 msgstr ""
 
 #. translators: %s: pause between repeats in seconds, e.g. "0.5".
-#: build/editor.js:18
+#: build/editor.js:19
 #, js-format
 msgid "pause %s s"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
 msgid "while over"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
 msgid "Keyframe"
 msgstr ""
 
-#: build/editor.js:18
-#: build/editor.js:20
+#: build/editor.js:19
+#: build/editor.js:21
 msgid "seconds"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
 msgid "Duplicate"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
+msgid "Save as preset"
+msgstr ""
+
+#: build/editor.js:19
+msgid "The preset couldn’t be saved."
+msgstr ""
+
+#: build/editor.js:19
+msgid "Saves the Keyframes tab (starting point and keyframes) as a preset of this site, in “My presets”."
+msgstr ""
+
+#: build/editor.js:19
+msgid "Preset name"
+msgstr ""
+
+#: build/editor.js:19
+msgid "Save preset"
+msgstr ""
+
+#: build/editor.js:19
 msgid "Set starting point"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
 msgid "Add Keyframe"
 msgstr ""
 
-#: build/editor.js:18
+#: build/editor.js:19
+msgid "Save as preset…"
+msgstr ""
+
+#: build/editor.js:19
+msgid "Set a value in a keyframe first."
+msgstr ""
+
+#: build/editor.js:19
 msgid "No repeat"
 msgstr ""
 
-#. translators: %d: number of repeats.
-#: build/editor.js:20
+#. translators: %d: number of plays (2 to 10).
+#: build/editor.js:21
 #, js-format
 msgid "%d ×"
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Endless (∞)"
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Repeat"
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Pause(s)"
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Repeat while the pointer is over the block"
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Endless: it stops when the pointer leaves, after the current cycle."
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "When the pointer leaves, it stops after the current cycle."
 msgstr ""
 
-#: build/editor.js:20
+#: build/editor.js:21
 msgid "Back and forth"
 msgstr ""
 
 #. translators: %s: the other animations' names, in quotes.
-#: build/editor.js:21
+#: build/editor.js:22
 #, js-format
 msgid "Another animation of this block, %s, also plays on a click of the same element: one click starts both, and only one of them plays. Choose another trigger element or trigger for one of them."
 msgid_plural "Other animations of this block, %s, also play on a click of the same element: one click starts them all, and only one of them plays. Choose another trigger element or trigger for them."
@@ -1345,181 +1456,137 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the other animations' names, in quotes.
-#: build/editor.js:22
+#: build/editor.js:23
 #, js-format
 msgid "Another animation of this block, %s, also plays on hover of the same element: the pointer starts both, and only one of them plays. Choose another trigger element or trigger for one of them."
 msgid_plural "Other animations of this block, %s, also play on hover of the same element: the pointer starts them all, and only one of them plays. Choose another trigger element or trigger for them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "This block has its own clickable parts (toggles, tabs or form fields): clicking them also plays this animation."
 msgstr ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "● Plays on the site"
 msgstr ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "Keyframes"
 msgstr ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "Use this one"
 msgstr ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "This animation isn’t playing on the site."
 msgstr ""
 
-#: build/editor.js:22
-msgid "Save as preset"
-msgstr ""
-
-#: build/editor.js:22
-msgid "The preset couldn’t be saved."
-msgstr ""
-
-#: build/editor.js:22
-msgid "Saves the Keyframes tab (starting point and keyframes) as a preset of this site, in “My presets”."
-msgstr ""
-
-#: build/editor.js:22
-msgid "Preset name"
-msgstr ""
-
-#: build/editor.js:22
-msgid "Save preset"
-msgstr ""
-
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "Rename animation"
 msgstr ""
 
-#: build/editor.js:22
+#: build/editor.js:23
 msgid "Current trigger"
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "“Start from previous animation” becomes the default start: nothing plays before a Load animation."
 msgstr ""
 
-#: build/editor.js:23
-msgid "∞ (endless) becomes 10 repeats: this trigger can’t repeat endlessly."
+#: build/editor.js:24
+msgid "∞ (endless) becomes 10 ×: this trigger can’t repeat endlessly."
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "Change trigger"
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "The name and the motion stay; the trigger options start at the new trigger’s defaults."
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "This also changes:"
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "off"
 msgstr ""
 
-#: build/editor.js:23
+#: build/editor.js:24
 msgid "Delete animation"
 msgstr ""
 
 #. translators: %s: name of the copied animation.
-#: build/editor.js:24
+#: build/editor.js:25
 #, js-format
 msgid "Replace this animation’s motion with “%s”?"
 msgstr ""
 
-#: build/editor.js:24
+#: build/editor.js:25
 msgid "Replace"
 msgstr ""
 
 #. translators: %s: trigger name, e.g. "On Mouse Hover".
-#: build/editor.js:25
+#: build/editor.js:26
 #, js-format
 msgid "%s is turned off for this block type (Settings › Animando). This animation is kept, but does not play on the site."
 msgstr ""
 
-#: build/editor.js:25
-msgid "Stop"
-msgstr ""
-
-#: build/editor.js:25
-msgid "Preview"
-msgstr ""
-
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "Select a preset first"
 msgstr ""
 
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "More"
 msgstr ""
 
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "Copy animation"
 msgstr ""
 
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "Paste animation"
 msgstr ""
 
-#: build/editor.js:25
-msgid "Save as preset…"
-msgstr ""
-
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "Rename…"
 msgstr ""
 
-#: build/editor.js:25
+#: build/editor.js:26
 msgid "Change trigger…"
 msgstr ""
 
-#: build/editor.js:25
-msgid "Enabled"
-msgstr ""
-
-#: build/editor.js:25
-msgid "Disabled"
-msgstr ""
-
 #. translators: 1: plugin name, e.g. "Otter Blocks"; 2: where to turn its animation off, e.g. "set it to None in the block's Animations panel".
-#: build/editor.js:26
+#: build/editor.js:27
 #, js-format
 msgid "This block also has an animation, probably from %1$s. It overrides Animando on this block: %2$s, or put the block in a Group and animate the Group."
 msgstr ""
 
 #. translators: 1: plugin name, e.g. "Otter Blocks"; 2: where to turn its animation off, e.g. "set it to None in the block's Animations panel".
-#: build/editor.js:27
+#: build/editor.js:28
 #, js-format
 msgid "This block also has an animation from %1$s. It overrides Animando on this block: %2$s, or put the block in a Group and animate the Group."
 msgstr ""
 
-#: build/editor.js:27
+#: build/editor.js:28
 msgid "This block also has an animation from another plugin (e.g. Otter \"Animations\", AOS). It overrides Animando on this block: remove one of them, or put the block in a Group and animate the Group."
 msgstr ""
 
-#: build/editor.js:27
-msgid "Animations are off for this block type. Turn them on in <a>Settings › Animando</a>."
+#: build/editor.js:28
+msgid "Animando is disabled in Settings › Animando: animations are kept, but none plays on the site."
 msgstr ""
 
-#: build/editor.js:27
+#: build/editor.js:28
 msgid "This block can't be animated. Select another one."
 msgstr ""
 
-#: build/editor.js:27
+#: build/editor.js:28
 msgid "Select a block to animate it."
 msgstr ""
 
-#: build/editor.js:27
+#: build/editor.js:28
 msgid "No block types can be animated. Activate some at Settings › Animando."
-msgstr ""
-
-#: build/editor.js:27
-msgid "Animando is disabled in Settings › Animando: animations are kept, but none plays on the site."
 msgstr ""

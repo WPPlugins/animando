@@ -8,13 +8,14 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { store as noticesStore } from '@wordpress/notices';
 import apiFetch from '@wordpress/api-fetch';
+import { store as blockEditorStore } from '@wordpress/block-editor';
 import * as model from '../../../shared/model/animations';
 import {
 	presetDataFromTab,
 	registerSavedPresets,
 } from '../../../shared/savedPresets';
-import { updateBlockAnimator } from './update';
 import { modelAction } from './internal';
+import { ATTRIBUTE } from '../constants';
 
 export const setPreset = modelAction(model.setPreset);
 
@@ -62,23 +63,27 @@ export const saveAsPreset =
 		return preset;
 	};
 
+/** Stored values whose deleted-preset notice was shown (CQ-58). */
+const noticed = new WeakSet();
+
 /**
- * Animations of the block whose saved preset was deleted become keyframe
- * animations (0.6.5, `keepDeletedPresetsAsKeyframes`), with a notice. Runs
- * when the block's panel shows; afterwards they are plain keyframe
- * animations, so the notice shows once.
+ * The notice for animations of the block whose saved preset was deleted
+ * (0.6.5): they show as keyframe animations (`readBlockAnimator()`, a view:
+ * nothing is written until the block's next edit, CQ-58). Once per stored
+ * value: when the block is shown again unedited, not again.
  *
  * @param {string} clientId
  * @return {Thunk} Thunk.
  */
-export const keepDeletedPresetsAsKeyframes =
+export const noticeDeletedPresets =
 	(clientId) =>
-	({ select, dispatch, registry }) => {
-		const ba = select.getBlockAnimator(clientId);
-		if (ba === model.keepDeletedPresetsAsKeyframes(ba)) return;
-		dispatch(
-			updateBlockAnimator(clientId, model.keepDeletedPresetsAsKeyframes)
-		);
+	({ select, registry }) => {
+		if (!select.hasStoredDeletedPreset(clientId)) return;
+		const stored = registry
+			.select(blockEditorStore)
+			.getBlockAttributes(clientId)?.[ATTRIBUTE];
+		if (noticed.has(stored)) return;
+		noticed.add(stored);
 		registry
 			.dispatch(noticesStore)
 			.createInfoNotice(

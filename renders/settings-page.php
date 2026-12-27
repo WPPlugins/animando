@@ -458,7 +458,7 @@ function block_animator_print_settings_page() {
 		<div id="ba-presets-notices" aria-live="polite"></div>
 		<h2 id="ba-presets-title"><?php esc_html_e( 'Presets', 'animando' ); ?></h2>
 		<p class="description">
-			<?php esc_html_e( 'Save a preset from an animation’s Keyframes tab in the editor (⋮ › Save as preset…). Hidden presets leave the editor’s list, but keep playing in the animations that use them. Changes are saved at once.', 'animando' ); ?>
+			<?php esc_html_e( 'Save a preset from an animation’s Keyframes tab in the editor (Save as preset…, below the keyframes). Hidden presets leave the editor’s list, but keep playing in the animations that use them. Changes are saved at once.', 'animando' ); ?>
 		</p>
 		<div id="ba-presets-settings" class="ba-presets-settings" aria-labelledby="ba-presets-title">
 			<p class="description"><?php esc_html_e( 'Loading…', 'animando' ); ?></p>
@@ -529,6 +529,17 @@ function block_animator_print_settings_page() {
 			</section>
 		</div>
 		<?php endif; ?>
+		<?php
+		// "Rate Animando" (1.1.0): a plain, fixed link on every tab. Never a
+		// notice: not dismissible, not counted or repeated, no incentive
+		// (WordPress.org guidelines).
+		?>
+		<p class="ba-settings-footer">
+			<a href="<?php echo esc_url( BLOCK_ANIMATOR_REVIEW_URL ); ?>" target="_blank" rel="noopener noreferrer">
+				<?php esc_html_e( 'Rate Animando on WordPress.org', 'animando' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'animando' ); ?></span>
+			</a>
+		</p>
 	</div>
 	<?php
 }

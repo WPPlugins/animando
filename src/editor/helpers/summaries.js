@@ -7,7 +7,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 // Block Animator
 import { targetClassName } from '../../shared/triggers';
-import { getPlayback, ENDLESS } from '../../shared/playback';
+import { getPlayback, playsOf, ENDLESS } from '../../shared/playback';
 import { setsProperty } from '../../shared/tracks';
 import { PROPERTY_ORDER, propertyLabel } from '../propertyLabels';
 
@@ -58,7 +58,8 @@ export const triggerSummary = (trigger) => {
 };
 
 /**
- * Repeat: the count with "back and forth" when set ("3× back and forth",
+ * Repeat: the number of plays (release check 1.1.0, round 3: "2×" is one
+ * repeat) with "back and forth" when set ("3× back and forth",
  * "∞"), "pause 0.5 s", and for a hover "while over". Nothing when it plays
  * once.
  *
@@ -71,13 +72,13 @@ export const repeatSummary = (animation, locale) => {
 	if (!playback.repeat) return '';
 	let count = '∞';
 	if (playback.repeat !== ENDLESS) {
-		const n = formatNumber(playback.repeat, locale);
-		// translators: %s: number of repeats, e.g. "3".
+		const n = formatNumber(playsOf(playback.repeat), locale);
+		// translators: %s: number of plays, e.g. "3".
 		count = sprintf(__('%s×', 'animando'), n);
 	}
 	let first = count;
 	if (playback.yoyo) {
-		// translators: %s: number of repeats, e.g. "3×" or "∞".
+		// translators: %s: number of plays, e.g. "3×" or "∞".
 		first = sprintf(__('%s back and forth', 'animando'), count);
 	}
 	const parts = [first];

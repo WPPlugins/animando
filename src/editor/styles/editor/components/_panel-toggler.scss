@@ -84,10 +84,10 @@
 	}
 
 	// The open animation's header, and the open "New Animation" panel's:
-	// #f9f9f9, as the open panel's content (user, 2026-11-12).
+	// black text. No background since 1.1.1 (user, 2026-12-16; #f9f9f9
+	// from 2026-11-12).
 	.animation-panel.is-selected > .panel-toggler,
 	.new-animation-panel.is-selected > .panel-toggler {
-		background: #f9f9f9;
 
 		.panel-toggler-header .components-button {
 
@@ -114,10 +114,10 @@
 		}
 	}
 
-	// An open panel's content (an animation, "New Animation").
+	// An open panel's content (an animation, "New Animation"); no
+	// background since 1.1.1.
 	.panel-toggler-target {
 		display: none;
-		background: #f9f9f9;
 	}
 
 	// The trigger label next to the name ("onclick"): regular weight.
@@ -139,8 +139,8 @@
 	}
 }
 
-// "Copy animation", "Paste animation", "Save as preset…", "Rename…" and
-// "Change trigger…" (0.6.7) in the ⋮ menu
+// "Copy animation", "Paste animation", "Rename…" and "Change trigger…"
+// (0.6.7) in the ⋮ menu
 // (user, 2026-11-01): the default text colour, WordPress blue on hover
 // and keyboard focus; Delete stays red (WordPress' destructive item). The
 // menu is a popover, outside the sidebar. `:focus-visible`, not `:focus`:
@@ -150,7 +150,6 @@
 // of the editor: that highlight wins there, on purpose (1.0.3).
 .components-menu-item__button.float-menu-copy,
 .components-menu-item__button.float-menu-paste,
-.components-menu-item__button.float-menu-save-preset,
 .components-menu-item__button.float-menu-rename,
 .components-menu-item__button.float-menu-change-trigger {
 	color: #1e1e1e;
@@ -167,7 +166,6 @@
 // off here, for every item of the menu.
 .float-menu-copy,
 .float-menu-paste,
-.float-menu-save-preset,
 .float-menu-rename,
 .float-menu-change-trigger,
 .float-menu-delete {
@@ -190,6 +188,11 @@
 	.modal-actions {
 		margin-top: 16px;
 	}
+}
+
+// Save as preset…: room between the name field and the buttons (1.1.1).
+.save-preset-modal .save-preset-name {
+	margin-bottom: 10px;
 }
 
 .change-trigger-choices {

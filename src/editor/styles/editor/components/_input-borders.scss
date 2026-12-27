@@ -1,0 +1,25 @@
+// WordPress' own border on the sidebar's selects and number fields, as on
+// its text fields (the Name field). Spectra (2.20) gives every
+// `.components-panel` select and number field a light border, 3px
+// corners, with `!important`; the Name field (a plain input) kept
+// WordPress' look, so the two didn't match (release check 1.1.0, round 1).
+// The values are core's own declarations for its text fields, hover and
+// disabled too. The fallbacks stay: core's CSS has them, and our build
+// doesn't add them (WordPress before 7.2 has no design tokens).
+/* stylelint-disable plugin-wpds/no-token-fallback-values */
+.components-panel .block-animator .components-input-control__container {
+
+	.components-input-control__backdrop {
+		border-color: var(--wpds-color-stroke-interactive-neutral, #8d8d8d) !important;
+		border-radius: var(--wpds-border-radius-sm, 2px) !important;
+	}
+
+	&:hover .components-input-control__backdrop {
+		border-color: var(--wpds-color-stroke-interactive-neutral-active, #6e6e6e) !important;
+	}
+
+	&:has(:disabled) .components-input-control__backdrop {
+		border-color: var(--wpds-color-stroke-interactive-neutral-disabled, #dbdbdb) !important;
+	}
+}
+/* stylelint-enable plugin-wpds/no-token-fallback-values */

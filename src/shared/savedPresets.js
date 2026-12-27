@@ -70,6 +70,18 @@ const cloneValues = (values) =>
 const round = (n) => Math.round(n * 1000) / 1000;
 
 /**
+ * Whether a Keyframes tab has nothing to save as a preset (1.1.1): no
+ * keyframe sets a value and it doesn't start from values of its own. The
+ * Keyframes tab's "Save as preset…" link is off then, with the reason.
+ *
+ * @param {{from: StartingPoint, keyframes: Object[]}} tab `getKeyframesTab()`.
+ * @return {boolean} True when there's nothing to save.
+ */
+export const isEmptyTab = ({ from, keyframes }) =>
+	!(from?.mode === 'custom' && Object.keys(from.values ?? {}).length > 0) &&
+	keyframes.every((kf) => Object.keys(kf.values ?? {}).length === 0);
+
+/**
  * What "Save as preset…" saves: a Keyframes tab without ids.
  *
  * @param {{from: StartingPoint, keyframes: Object[]}} tab `getKeyframesTab()`.

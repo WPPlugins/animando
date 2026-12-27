@@ -5,7 +5,12 @@
  */
 /** @import { BlockAnimator, Animation, Keyframe, AnimValue, StartingPoint, Playback } from './types' */
 import { createId } from './ids';
-import { DEFAULT_PLAYBACK, ENDLESS, sanitizePlayback } from '../playback';
+import {
+	DEFAULT_PLAYBACK,
+	ENDLESS,
+	MAX_REPEAT,
+	sanitizePlayback,
+} from '../playback';
 import { getAnimation, canAddAnimation } from './queries';
 import { updateAnimationWith } from './internal';
 
@@ -105,3 +110,28 @@ export const setPlayback = (ba, animId, changes) =>
 		const { playback: old, ...rest } = { ...anim, trigger };
 		return isDefault ? rest : { ...rest, playback };
 	});
+
+/**
+ * More repeats than can be chosen (10, saved before 1.1.0's "10×" = 9
+ * repeats) shown as the most that can (release check 1.1.0, round 3): the
+ * editor's view (`readBlockAnimator`), stored with the block's next real
+ * edit; the site plays what's saved until then.
+ *
+ * @param {BlockAnimator} ba
+ * @return {BlockAnimator} The same object when nothing is above the limit.
+ */
+export const limitRepeats = (ba) => {
+	const over = (anim) => anim.playback?.repeat > MAX_REPEAT;
+	if (!ba?.animations?.some(over)) return ba;
+	return {
+		...ba,
+		animations: ba.animations.map((anim) =>
+			over(anim)
+				? {
+						...anim,
+						playback: { ...anim.playback, repeat: MAX_REPEAT },
+					}
+				: anim
+		),
+	};
+};

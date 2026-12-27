@@ -68,7 +68,7 @@ export const triggerChangeBlocker = (
  * What changes when an animation moves to another trigger, besides the
  * trigger options (they start at the new trigger's defaults): `'previous'`
  * ("start from previous animation" becomes the default start: nothing
- * plays before Load) and `'endless'` (∞ becomes 10 repeats: the trigger
+ * plays before Load) and `'endless'` (∞ becomes 10 plays: the trigger
  * can't loop). The editor asks first when the list isn't empty.
  *
  * @param {Animation} anim

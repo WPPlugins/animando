@@ -13,6 +13,7 @@ import SectionTitle from './SectionTitle';
 import { repeatSummary } from '../../helpers/summaries';
 import {
 	getPlayback,
+	playsOf,
 	allowsEndless,
 	ENDLESS,
 	MAX_REPEAT,
@@ -21,8 +22,8 @@ import {
 import FallbackNumberControl from '../fields/FallbackNumberControl';
 
 /**
- * Repeat section (the `playback` data), shared by both tabs: repeat (0–10, or ∞ for load and
- * hover), pause between repeats, back and forth, and for hover "Repeat
+ * Repeat section (the `playback` data), shared by both tabs: No repeat,
+ * 2–10 plays (stored as 1–9 repeats), or ∞ for load and hover, pause between repeats, back and forth, and for hover "Repeat
  * while the pointer is over the block" (locked on with ∞). Collapsible,
  * collapsed by default (AnimationTabs keeps the state).
  *
@@ -41,9 +42,11 @@ export default function PlaybackRow({ clientId, animation, isOpen, onToggle }) {
 
 	const repeatOptions = [
 		{ label: __('No repeat', 'animando'), value: '0' },
+		// Labels count plays: "2 ×" is one repeat (release check 1.1.0,
+		// round 3); the value is the stored number of repeats.
 		...Array.from({ length: MAX_REPEAT }, (_, i) => ({
-			/* translators: %d: number of repeats. */
-			label: sprintf(__('%d ×', 'animando'), i + 1),
+			/* translators: %d: number of plays (2 to 10). */
+			label: sprintf(__('%d ×', 'animando'), playsOf(i + 1)),
 			value: String(i + 1),
 		})),
 		// Hover: ∞ is always offered (it turns "while over" on, below).

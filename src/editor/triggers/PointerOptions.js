@@ -43,24 +43,19 @@ export default function PointerOptions({ options, onChange }) {
 				</Tooltip>
 			</div>
 			<div className="panel-field">
-				<Tooltip
-					text={__(
-						'Repeated triggers of the same event won’t replay the animation.',
+				{/* Help text, not a Tooltip: CheckboxControl takes no ref, so a
+				    tooltip around it had no anchor (B42). */}
+				<CheckboxControl
+					label={__('Play only once', 'animando')}
+					checked={!!options.once}
+					onChange={(once) => onChange({ once })}
+					className="controller-element"
+					__nextHasNoMarginBottom
+					help={__(
+						'Repeated triggers of the same event don’t replay the animation. It replays only after another animation on this block has played.',
 						'animando'
 					)}
-				>
-					<CheckboxControl
-						label={__('Play only once', 'animando')}
-						checked={!!options.once}
-						onChange={(once) => onChange({ once })}
-						className="controller-element"
-						__nextHasNoMarginBottom
-						help={__(
-							'Replays only after another animation on this block has played.',
-							'animando'
-						)}
-					/>
-				</Tooltip>
+				/>
 			</div>
 		</>
 	);
